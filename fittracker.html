@@ -4,16 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>FitTracker Special G - Selim Talha | AI Beslenme & Makro Takibi</title>
-    <meta name="description" content="FitTracker Special G - Selim Talha Çağlar tarafından Gemini Pro AI yardımlarıyla geliştirilmiş yapay zeka destekli beslenme ve makro takip uygulaması.">
+    <meta name="description" content="FitTracker Special G - Selim Talha Çağlar tarafından geliştirilmiş Cloudflare Workers ve Google AI Search altyapılı beslenme ve makro takip uygulaması.">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="FitTracker">
     
+    <!-- Scripts & CSS Libraries -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-    <link rel="stylesheet" href="css/styles.css">
     <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+
+    <link rel="stylesheet" href="css/styles.css">
 
     <script>
         tailwind.config = {
@@ -77,9 +83,15 @@
                         <i class="fa-solid fa-dumbbell text-accent text-xl"></i>
                         <span class="font-black text-base sm:text-lg tracking-wider">FIT<span class="text-accent">TRACKER</span></span>
                     </div>
-                    <span class="bg-purple-900/60 text-purple-300 text-[11px] font-semibold px-2.5 py-1 rounded-full border border-purple-500/40 flex items-center gap-1.5 shrink-0">
-                        <i class="fa-solid fa-wand-magic-sparkles text-purple-400"></i> Special G AI
-                    </span>
+                    <div class="flex items-center gap-2">
+                        <button onclick="openWorkerConfigModal()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs px-2.5 py-1 rounded-full border border-slate-700 flex items-center gap-1.5 transition-colors" title="Cloudflare Worker API Adresi">
+                            <i class="fa-solid fa-server text-emerald-400"></i>
+                            <span class="hidden sm:inline">Worker API</span>
+                        </button>
+                        <span class="bg-purple-900/60 text-purple-300 text-[11px] font-semibold px-2.5 py-1 rounded-full border border-purple-500/40 flex items-center gap-1.5 shrink-0">
+                            <i class="fa-solid fa-globe text-purple-400"></i> Google Search AI
+                        </span>
+                    </div>
                 </div>
 
                 <!-- Date Controls -->
@@ -116,7 +128,7 @@
                     </div>
                 </div>
                 
-                <button onclick="openProfileModal()" class="absolute top-3.5 right-3.5 sm:top-5 sm:right-5 p-2.5 sm:p-3 bg-slate-800/80 hover:bg-slate-700 rounded-full transition-all-ease text-slate-300 hover:text-accent shadow-md border border-slate-700/50 active:scale-95" title="Profil Bilgilerini Güncelle ve AI Makro Hesapla">
+                <button onclick="openProfileModal()" class="absolute top-3.5 right-3.5 sm:top-5 sm:right-5 p-2.5 sm:p-3 bg-slate-800/80 hover:bg-slate-700 rounded-full transition-all-ease text-slate-300 hover:text-accent shadow-md border border-slate-700/50 active:scale-95" title="Profil Bilgilerini Güncelle ve Google AI Makro Hesapla">
                     <i class="fa-solid fa-pen text-xs sm:text-sm"></i>
                 </button>
 
@@ -210,12 +222,13 @@
                         <i class="fa-solid fa-chart-column text-lg"></i>
                     </div>
                     <h3 class="text-slate-300 font-semibold text-xs sm:text-sm mb-2 z-10">Günlük Başarı Puanı</h3>
-                    <div class="relative flex items-center justify-center my-1 z-10">
-                        <svg class="w-28 h-28 transform -rotate-90">
-                            <circle cx="56" cy="56" r="48" stroke="currentColor" stroke-width="10" fill="transparent" class="text-slate-800" />
-                            <circle id="scoreCircle" cx="56" cy="56" r="48" stroke="currentColor" stroke-width="10" fill="transparent" stroke-dasharray="301.59" stroke-dashoffset="301.59" class="text-accent transition-all duration-1000 ease-out" />
+                    
+                    <div class="relative flex items-center justify-center my-2 z-10">
+                        <svg class="w-28 h-28 sm:w-36 sm:h-36 transform -rotate-90 group-hover:scale-105 transition-transform" viewBox="0 0 120 120">
+                            <circle cx="60" cy="60" r="50" stroke="currentColor" stroke-width="10" fill="transparent" class="text-slate-800" />
+                            <circle id="scoreCircle" cx="60" cy="60" r="50" stroke="currentColor" stroke-width="10" fill="transparent" stroke-dasharray="314.16" stroke-dashoffset="314.16" stroke-linecap="round" class="text-accent transition-all duration-1000 ease-out" />
                         </svg>
-                        <div class="absolute text-2xl font-black" id="scoreText">0%</div>
+                        <div class="absolute text-2xl sm:text-3xl font-black" id="scoreText">0%</div>
                     </div>
                     <p id="scoreMessage" class="text-xs text-center text-slate-300 font-medium z-10 mt-1">Güne başlamaya hazırsın!</p>
                 </div>
@@ -237,10 +250,10 @@
                         <h3 class="text-base sm:text-xl font-bold text-purple-300 flex items-center gap-2">
                             <i class="fa-solid fa-brain text-purple-400 text-xl"></i> Special G - Google AI Öğün Asistanı
                         </h3>
-                        <p class="text-xs text-slate-400 mt-1">1. Öğün besinlerinizi girin; Google AI belirlenen güncel makro hedefinize uygun kalan öğünleri anında dengeler.</p>
+                        <p class="text-xs text-slate-400 mt-1">1. Öğün besinlerinizi girin; Cloudflare Worker & Google Search AI güncel makro hedefinize uygun kalan öğünleri canlı aramayla dengeler.</p>
                     </div>
                     <div class="bg-purple-950/90 border border-purple-700/60 px-3 py-1 rounded-lg text-[11px] text-purple-200 shrink-0 flex items-center gap-1.5">
-                        <i class="fa-solid fa-globe text-purple-400"></i> Google Search AI
+                        <i class="fa-solid fa-cloud text-purple-400"></i> Cloudflare Proxy Active
                     </div>
                 </div>
 
@@ -251,7 +264,7 @@
                             placeholder="Örn: 100 gr tavuk sote, 2 yumurta, 50 gr lor peyniri..." 
                             class="w-full bg-darkBg border border-purple-500/40 rounded-xl pl-10 pr-4 py-3 text-base sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-purple-400">
                     </div>
-                    <button onclick="generateSpecialGMeals()" id="btnGenerateAI" class="w-full sm:w-auto px-5 py-3 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 active:scale-95 text-white font-bold text-sm rounded-xl shadow-lg shadow-purple-600/30 flex items-center justify-center gap-2 shrink-0 min-h-[48px]">
+                    <button onclick="generateSpecialGMeals()" id="btnGenerateAI" class="w-full sm:w-auto px-5 py-3 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 active:scale-95 text-white font-bold text-sm rounded-xl shadow-lg shadow-purple-600/30 flex items-center justify-center gap-2 shrink-0 min-h-[48px] transition-all">
                         <i class="fa-solid fa-wand-magic-sparkles"></i>
                         <span>Google AI ile Oluştur</span>
                     </button>
@@ -271,7 +284,7 @@
                     </div>
                     <div>
                         <h4 class="font-bold text-purple-300 text-sm sm:text-base">Google AI Besin & Kalori Dengesi Analiz Raporu</h4>
-                        <p class="text-[11px] text-slate-400">Öğün değişimleri ve zincirleme makro güncellemeleri</p>
+                        <p class="text-[11px] text-slate-400">Canlı Google Search verileriyle öğün değişimi ve zincirleme makro güncellemeleri</p>
                     </div>
                 </div>
                 <div id="specialGSummaryText" class="text-xs sm:text-sm text-slate-300 leading-relaxed space-y-2">
@@ -283,8 +296,8 @@
             <div class="bg-darkBg/80 p-4 rounded-xl border border-slate-800 text-xs sm:text-sm text-slate-300 leading-relaxed max-w-3xl mx-auto text-center mt-8">
                 <p>
                     <i class="fa-solid fa-circle-info text-purple-400 mr-1.5"></i>
-                    <strong class="text-purple-300 font-semibold">Uygulama Selim Talha Çağlar Tarafından Gemini Pro Uzatılmış Model yardımları ile tasarlanmış ve oluşturulmuştur.</strong> 
-                    FitTracker Special G; Google AI entegrasyonu ile yapay zeka destekli dinamik makro ve kalori takibi yapmanızı sağlar.
+                    <strong class="text-purple-300 font-semibold">Uygulama Selim Talha Çağlar Tarafından tasarlanmış ve oluşturulmuştur.</strong> 
+                    FitTracker Special G; Cloudflare Workers sunucusuz mimarisi üzerinden Google Search AI ile %100 güvenli, gizli ve ücretsiz canlı besin takibi sunar. Manuel düzenlenen hazır menüler cihazınızda saklanır.
                 </p>
             </div>
 
@@ -306,15 +319,35 @@
                 <div class="flex flex-col sm:flex-row justify-between items-center gap-3 bg-slate-800/40 p-2 rounded-xl border border-slate-700">
                     <div class="flex bg-slate-900 rounded-lg p-1 w-full sm:w-auto">
                         <button onclick="setChartType('bar')" id="btnTypeBar" class="flex-1 sm:flex-none px-4 py-1.5 rounded-md text-xs font-semibold bg-accent text-white">Sütun</button>
-                        <button onclick="setChartType('doughnut')" id="btnTypeDonut" class="flex-1 sm:flex-none px-4 py-1.5 rounded-md text-xs font-semibold text-slate-400">Halka</button>
+                        <button onclick="setChartType('doughnut')" id="btnTypeDonut" class="flex-1 sm:flex-none px-4 py-1.5 rounded-md text-xs font-semibold text-slate-400 hover:text-white">Halka</button>
                     </div>
                     <div class="flex bg-slate-900 rounded-lg p-1 w-full sm:w-auto">
                         <button onclick="setChartRange('weekly')" id="btnRangeWeek" class="flex-1 sm:flex-none px-3.5 py-1.5 rounded-md text-xs font-semibold bg-blue-500 text-white">Haftalık</button>
-                        <button onclick="setChartRange('monthly')" id="btnRangeMonth" class="flex-1 sm:flex-none px-3.5 py-1.5 rounded-md text-xs font-semibold text-slate-400">Aylık</button>
-                        <button onclick="setChartRange('yearly')" id="btnRangeYear" class="flex-1 sm:flex-none px-3.5 py-1.5 rounded-md text-xs font-semibold text-slate-400">Yıllık</button>
+                        <button onclick="setChartRange('monthly')" id="btnRangeMonth" class="flex-1 sm:flex-none px-3.5 py-1.5 rounded-md text-xs font-semibold text-slate-400 hover:text-white">Aylık</button>
+                        <button onclick="setChartRange('yearly')" id="btnRangeYear" class="flex-1 sm:flex-none px-3.5 py-1.5 rounded-md text-xs font-semibold text-slate-400 hover:text-white">Yıllık</button>
                     </div>
                 </div>
-                <div class="relative w-full h-[280px] sm:h-[380px] bg-darkBg rounded-xl border border-slate-800 p-3 flex items-center justify-center">
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
+                    <div class="bg-darkBg p-2 rounded-lg border border-slate-800">
+                        <span class="text-slate-400 block">Ortalama Skor</span>
+                        <span id="statAvgScore" class="font-bold text-accent text-base">%0</span>
+                    </div>
+                    <div class="bg-darkBg p-2 rounded-lg border border-slate-800">
+                        <span class="text-slate-400 block">%100 Tamamlanan</span>
+                        <span id="statPerfectDays" class="font-bold text-blue-400 text-base">0 Gün</span>
+                    </div>
+                    <div class="bg-darkBg p-2 rounded-lg border border-slate-800">
+                        <span class="text-slate-400 block">Kayıtlı Gün</span>
+                        <span id="statTotalDays" class="font-bold text-purple-400 text-base">0 Gün</span>
+                    </div>
+                    <div class="bg-darkBg p-2 rounded-lg border border-slate-800">
+                        <span class="text-slate-400 block">En Yüksek</span>
+                        <span id="statMaxScore" class="font-bold text-yellow-400 text-base">%0</span>
+                    </div>
+                </div>
+
+                <div class="relative w-full h-[280px] sm:h-[360px] bg-darkBg rounded-xl border border-slate-800 p-3 flex items-center justify-center">
                     <canvas id="statsChartCanvas"></canvas>
                 </div>
             </div>
@@ -331,7 +364,7 @@
             <div class="p-5 overflow-y-auto flex-1">
                 <div class="bg-purple-950/40 border border-purple-500/30 rounded-xl p-3 mb-4 text-xs text-purple-300 flex items-start gap-2">
                     <i class="fa-solid fa-wand-magic-sparkles text-purple-400 text-sm mt-0.5 shrink-0"></i>
-                    <span>Bilgilerinizi kaydettiğinizde <b>Google Search AI</b> hedefinize özel günlük makro değerlerinizi otomatik hesaplar.</span>
+                    <span>Bilgilerinizi kaydettiğinizde <b>Cloudflare + Google Search AI</b> hedefinize özel günlük makro hedeflerinizi anında hesaplar. Hata olursa standart vücut formülü kullanılır.</span>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div class="sm:col-span-2">
@@ -361,7 +394,7 @@
                 </div>
                 <div class="mt-6 flex flex-col-reverse sm:flex-row justify-end gap-2.5">
                     <button onclick="closeProfileModal()" class="px-4 py-2.5 rounded-xl font-semibold text-xs text-slate-300 hover:bg-slate-800">İptal</button>
-                    <button onclick="saveProfile()" id="btnSaveProfile" class="px-5 py-2.5 rounded-xl font-semibold text-xs bg-gradient-to-r from-purple-600 to-emerald-600 text-white shadow-lg shadow-purple-600/30 flex items-center justify-center gap-2">
+                    <button onclick="saveProfile()" id="btnSaveProfile" class="px-5 py-2.5 rounded-xl font-semibold text-xs bg-gradient-to-r from-purple-600 to-emerald-600 hover:from-purple-500 hover:to-emerald-500 text-white shadow-lg shadow-purple-600/30 flex items-center justify-center gap-2">
                         <i class="fa-solid fa-wand-magic-sparkles"></i>
                         <span>Kaydet & Google AI ile Makro Hesapla</span>
                     </button>
@@ -370,17 +403,17 @@
         </div>
     </div>
 
-    <!-- Meal Edit Modal -->
+    <!-- Special G AI Meal Edit Modal -->
     <div id="mealEditModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center z-[100] p-3 sm:p-4 opacity-0 transition-opacity duration-300">
         <div class="bg-cardBg rounded-2xl shadow-2xl border border-purple-500/40 w-full max-w-lg overflow-hidden transform scale-95 transition-transform duration-300" id="mealEditModalContent">
             <div class="px-5 py-4 border-b border-slate-800 flex justify-between items-center bg-slate-900/50">
                 <h3 class="text-base sm:text-lg font-bold text-purple-300 flex items-center gap-2">
-                    <i class="fa-solid fa-pen-to-square text-purple-400"></i> Öğün Düzenle (Special G AI)
+                    <i class="fa-solid fa-pen-to-square text-purple-400"></i> Öğün Düzenle (Google Search AI)
                 </h3>
                 <button onclick="closeMealEditModal()" class="w-8 h-8 rounded-full hover:bg-slate-800 flex items-center justify-center text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
             <div class="p-5">
-                <p class="text-xs text-slate-400 mb-3" id="editMealModalSubtitle">Bu öğünü değiştirdiğinizde sonraki öğünler kalori dengesini korumak için güncellenir.</p>
+                <p class="text-xs text-slate-400 mb-3" id="editMealModalSubtitle">Bu öğünü değiştirdiğinizde sonraki öğünler kalori dengesini korumak için Google Search AI tarafından güncellenir.</p>
                 <input type="hidden" id="editingMealIndex">
                 <label class="block text-xs font-semibold text-slate-300 mb-1.5">Yeni Yiyecekler ve Gramajları:</label>
                 <textarea id="editMealInput" rows="3" class="w-full bg-darkBg border border-purple-500/40 rounded-xl p-3 text-base sm:text-sm text-white focus:outline-none focus:border-purple-400 mb-4" placeholder="Örn: 150g Izgara Köfte, 100g Bulgur Pilavı, Salata"></textarea>
@@ -388,24 +421,93 @@
                     <button onclick="closeMealEditModal()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800">İptal</button>
                     <button onclick="saveMealAndCascade()" id="btnSaveCascade" class="w-full sm:w-auto px-5 py-2.5 rounded-xl text-xs font-semibold bg-purple-600 hover:bg-purple-500 text-white flex items-center justify-center gap-2">
                         <i class="fa-solid fa-wand-magic-sparkles"></i>
-                        <span>Kaydet ve Sonraki Öğünleri Güncelle</span>
+                        <span>Kaydet ve AI ile Güncelle</span>
                     </button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Site Scripts -->
+    <!-- Manual Custom Menu Edit Modal (NEW) -->
+    <div id="manualMealEditModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center z-[100] p-3 sm:p-4 opacity-0 transition-opacity duration-300">
+        <div class="bg-cardBg rounded-2xl shadow-2xl border border-slate-600 w-full max-w-lg overflow-hidden transform scale-95 transition-transform duration-300" id="manualMealEditModalContent">
+            <div class="px-5 py-4 border-b border-slate-800 flex justify-between items-center bg-slate-900/50">
+                <h3 class="text-base sm:text-lg font-bold text-slate-100 flex items-center gap-2">
+                    <i class="fa-solid fa-sliders text-blue-400"></i> Hazır Menü Öğününü Manuel Düzenle
+                </h3>
+                <button onclick="closeManualEditModal()" class="w-8 h-8 rounded-full hover:bg-slate-800 flex items-center justify-center text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div class="p-5">
+                <p class="text-xs text-slate-400 mb-3">Bu öğünün içerik ve makro değerlerini kendi hedefinize göre serbestçe değiştirebilirsiniz. Yaptığınız değişiklik cihazınıza kaydedilecektir.</p>
+                <input type="hidden" id="manualEditIndex">
+                
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Öğün Yiyecekleri ve Açıklaması:</label>
+                <textarea id="manualEditDesc" rows="2" class="w-full bg-darkBg border border-slate-700 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-blue-500 mb-4" placeholder="Örn: 200g Tavuk, 100g Pilav..."></textarea>
+                
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+                    <div>
+                        <label class="block text-[11px] text-slate-400 mb-1 text-center">Kalori (kcal)</label>
+                        <input type="number" id="manualEditCal" class="w-full bg-darkBg border border-slate-700 rounded-lg p-2.5 text-sm text-center text-blue-400 font-bold focus:border-blue-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-slate-400 mb-1 text-center">Protein (g)</label>
+                        <input type="number" id="manualEditPro" class="w-full bg-darkBg border border-slate-700 rounded-lg p-2.5 text-sm text-center text-accent font-bold focus:border-accent outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-slate-400 mb-1 text-center">Karb (g)</label>
+                        <input type="number" id="manualEditCarb" class="w-full bg-darkBg border border-slate-700 rounded-lg p-2.5 text-sm text-center text-orange-400 font-bold focus:border-orange-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-slate-400 mb-1 text-center">Yağ (g)</label>
+                        <input type="number" id="manualEditFat" class="w-full bg-darkBg border border-slate-700 rounded-lg p-2.5 text-sm text-center text-yellow-400 font-bold focus:border-yellow-500 outline-none">
+                    </div>
+                </div>
+
+                <div class="flex flex-col-reverse sm:flex-row justify-end gap-2.5">
+                    <button onclick="closeManualEditModal()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800">İptal</button>
+                    <button onclick="saveManualMeal()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-check"></i>
+                        <span>Değişiklikleri Kaydet</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cloudflare Worker Config Modal -->
+    <div id="workerConfigModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center z-[100] p-3 sm:p-4 opacity-0 transition-opacity duration-300">
+        <div class="bg-cardBg rounded-2xl shadow-2xl border border-emerald-500/40 w-full max-w-md overflow-hidden transform scale-95 transition-transform duration-300">
+            <div class="px-5 py-4 border-b border-slate-800 flex justify-between items-center bg-slate-900/50">
+                <h3 class="text-base sm:text-lg font-bold text-emerald-300 flex items-center gap-2">
+                    <i class="fa-solid fa-server text-emerald-400"></i> Cloudflare Worker API URL
+                </h3>
+                <button onclick="closeWorkerConfigModal()" class="w-8 h-8 rounded-full hover:bg-slate-800 flex items-center justify-center text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div class="p-5">
+                <p class="text-xs text-slate-300 mb-3">Google AI Search isteklerini yönlendiren Cloudflare Worker API adresiniz:</p>
+                <input type="text" id="inputWorkerUrl" class="w-full bg-darkBg border border-slate-700 rounded-xl p-3 text-xs text-white mb-4 focus:border-emerald-400 focus:outline-none" placeholder="https://fittracker-api.selimtalha26.workers.dev">
+                <div class="flex justify-end gap-2">
+                    <button onclick="closeWorkerConfigModal()" class="px-4 py-2 rounded-xl text-xs text-slate-300 hover:bg-slate-800">İptal</button>
+                    <button onclick="saveWorkerUrl()" class="px-4 py-2 rounded-xl text-xs bg-emerald-600 hover:bg-emerald-500 text-white font-bold">Kaydet</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="js/components.js"></script>
     <script src="js/main.js"></script>
 
     <script>
+        const DEFAULT_WORKER_URL = "https://fittracker-api.selimtalha26.workers.dev";
+        function getWorkerUrl() { return localStorage.getItem('fitTrackerWorkerUrl') || DEFAULT_WORKER_URL; }
+
         let appState = {
             profile: { name: "Selim", height: 193, weight: 105, neck: 42, waist: 100, hip: 102 },
             targetMacros: { cal: 1900, pro: 180, carb: 180, fat: 50 },
             currentDate: new Date().toISOString().split('T')[0],
             selectedPlan: 'special_g',
-            history: {},
+            history: {}, 
+            customPlans: null, // Will hold user's customized 1-7 menus
             specialG: {
                 userInput: "100 gr tavuk sote, 2 yumurta, 50 gr lor peyniri",
                 meals: [
@@ -414,7 +516,7 @@
                     { id: 'sg_m3', title: '3. Öğün (Öğle)', desc: '200g Izgara Hindi Göğsü, 80g Karabuğday Pilavı, Mevsim Salata', cal: 650, pro: 62, carb: 58, fat: 10 },
                     { id: 'sg_m4', title: '4. Öğün (Akşam)', desc: '200g Fırın Somon, 150g Haşlanmış Tatlı Patates, Roka Salatası', cal: 630, pro: 50, carb: 40, fat: 18 }
                 ],
-                summary: "Google AI Search Modu: 1. Öğünde tavuk sote, yumurta ve lor peyniri ile başlandı. Kalan öğünler günlük makro hedefine uygun olarak dengelendi."
+                summary: "Google Search AI Modu: 1. Öğünde tavuk sote, yumurta ve lor peyniri ile başlandı. Kalan öğünler günlük makro hedefinize tam uyacak şekilde dengelendi."
             }
         };
 
@@ -430,6 +532,36 @@
                 { id: 'p2_m2', title: 'Ara Öğün', desc: '60g Yulaf, 1 Bardak Yarım Yağlı Süt', cal: 280, pro: 12, carb: 45, fat: 5 },
                 { id: 'p2_m3', title: 'Öğle (Anadolu)', desc: '250g Tavuk, 80g Bulgur, 150g Yoğurt, Roka', cal: 710, pro: 75, carb: 72, fat: 10 },
                 { id: 'p2_m4', title: 'Akşam', desc: '220g Tavuk, 60g Bulgur, Çoban Salata', cal: 550, pro: 62, carb: 50, fat: 8 }
+            ],
+            3: [
+                { id: 'p3_m1', title: 'Kahvaltı', desc: '150g Lor Peyniri, 2 Dilim Tam Buğday Ekmek, Zeytin', cal: 310, pro: 28, carb: 35, fat: 8 },
+                { id: 'p3_m2', title: 'Ara Öğün', desc: 'Muz, 30g Badem veya Ceviz', cal: 290, pro: 7, carb: 30, fat: 15 },
+                { id: 'p3_m3', title: 'Öğle (Tokluk)', desc: '250g Hindi Göğüs, 300g Haşlanmış Patates, Taze Fasulye Sote', cal: 610, pro: 65, carb: 70, fat: 6 },
+                { id: 'p3_m4', title: 'Akşam', desc: '250g Hindi Göğüs, 200g Haşlanmış Patates, Roka Salatası', cal: 510, pro: 65, carb: 45, fat: 5 }
+            ],
+            4: [
+                { id: 'p4_m1', title: 'Kahvaltı', desc: '4 Yumurta, Ispanak Sote, 1 Tatlı Kaşığı Zeytinyağı', cal: 330, pro: 25, carb: 4, fat: 24 },
+                { id: 'p4_m2', title: 'Ara Öğün', desc: '70g Yulaf, 200g Yoğurt', cal: 330, pro: 17, carb: 55, fat: 5 },
+                { id: 'p4_m3', title: 'Öğle (Pratik)', desc: '2 Kutu Ton Balığı (Süzülmüş), 100g Makarna, Mısır', cal: 620, pro: 48, carb: 80, fat: 10 },
+                { id: 'p4_m4', title: 'Akşam', desc: '200g Tavuk Göğsü, Yeşil Salata, 1 Kaşık Yağ', cal: 400, pro: 55, carb: 5, fat: 15 }
+            ],
+            5: [
+                { id: 'p5_m1', title: 'Kahvaltı', desc: '3 Yumurta, 50g Yulaf (Pankek)', cal: 380, pro: 26, carb: 35, fat: 16 },
+                { id: 'p5_m2', title: 'Öğle (Ekonomi)', desc: '150g Tavuk, 100g Yeşil Mercimek, Yoğurt', cal: 620, pro: 65, carb: 65, fat: 8 },
+                { id: 'p5_m3', title: 'Ara Öğün', desc: '200g Yoğurt, 20g Fıstık Ezmesi', cal: 220, pro: 12, carb: 10, fat: 12 },
+                { id: 'p5_m4', title: 'Akşam', desc: '250g Tavuk, 80g Pirinç, Fırın Kabak & Kuşkonmaz', cal: 640, pro: 65, carb: 70, fat: 8 }
+            ],
+            6: [
+                { id: 'p6_m1', title: 'Kahvaltı', desc: '4 Haşlanmış Yumurta, 2 Salatalık, Roka', cal: 280, pro: 24, carb: 2, fat: 20 },
+                { id: 'p6_m2', title: 'Ara Öğün', desc: '80g Yulaf, 150g Süt, Tarçın', cal: 350, pro: 15, carb: 60, fat: 6 },
+                { id: 'p6_m3', title: 'Öğle (Kırmızı Et)', desc: '200g Yağsız Kıyma, Bezelye-Havuç, 70g Pirinç', cal: 680, pro: 55, carb: 75, fat: 16 },
+                { id: 'p6_m4', title: 'Akşam', desc: '200g Tavuk Göğsü, Bol Yeşillik Salatası (Zeytinyağlı)', cal: 410, pro: 55, carb: 5, fat: 15 }
+            ],
+            7: [
+                { id: 'p7_m1', title: 'Kahvaltı (Hafta Sonu)', desc: 'Menemen (3 Yumurta, Domates, Biber), 1 Dilim Ekmek', cal: 350, pro: 22, carb: 20, fat: 18 },
+                { id: 'p7_m2', title: 'Ara Öğün', desc: '250g Yoğurt, 1 Meyve', cal: 200, pro: 12, carb: 25, fat: 4 },
+                { id: 'p7_m3', title: 'Öğle', desc: '250g Tavuk Sote (Mantar/Biber), 250g Fırın Patates', cal: 600, pro: 65, carb: 60, fat: 8 },
+                { id: 'p7_m4', title: 'Akşam', desc: '200g Tavuk Göğsü, 60g Makarna, Haşlanmış Bezelye', cal: 580, pro: 58, carb: 65, fat: 7 }
             ]
         };
 
@@ -441,8 +573,15 @@
                     appState = { ...appState, ...parsed };
                     if (!appState.selectedPlan) appState.selectedPlan = 'special_g';
                     if (!appState.targetMacros) appState.targetMacros = { cal: 1900, pro: 180, carb: 180, fat: 50 };
+                    if (!appState.history) appState.history = {};
                 } catch(e) {}
             }
+            
+            // Eğer daha önceden manuel düzenlenen plan yoksa hazır planları kopyala
+            if (!appState.customPlans) {
+                appState.customPlans = JSON.parse(JSON.stringify(predefinedPlans));
+            }
+
             appState.currentDate = new Date().toISOString().split('T')[0];
             updateDateDisplay();
             renderProfile();
@@ -450,10 +589,9 @@
             selectPlan(appState.selectedPlan);
 
             if (typeof VANTA !== 'undefined') {
-                VANTA.NET({
-                    el: "#vanta-bg",
-                    mouseControls: true, touchControls: true, scale: 1.0, color: 0x5b21b6, shininess: 100.0
-                });
+                try {
+                    VANTA.NET({ el: "#vanta-bg", mouseControls: true, touchControls: true, scale: 1.0, color: 0x5b21b6, shininess: 100.0 });
+                } catch(e){}
             }
         }
 
@@ -512,7 +650,7 @@
             const container = document.getElementById('planTabsContainer');
             let html = '';
             const isSpecialG = appState.selectedPlan === 'special_g';
-            const specialGClasses = isSpecialG ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold shadow-md' : 'bg-purple-950/50 text-purple-300';
+            const specialGClasses = isSpecialG ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold shadow-md' : 'bg-purple-950/50 text-purple-300 hover:text-white';
             
             html += `<button onclick="selectPlan('special_g')" class="px-3.5 py-2 rounded-lg text-xs transition-all flex items-center gap-1.5 shrink-0 ${specialGClasses}"><i class="fa-solid fa-wand-magic-sparkles text-purple-300"></i> Special G (AI)</button>`;
 
@@ -536,7 +674,7 @@
                 specialPanel.classList.remove('hidden');
                 summaryBox.classList.remove('hidden');
                 document.getElementById('specialGInput').value = appState.specialG.userInput || '';
-                document.getElementById('specialGSummaryText').innerText = appState.specialG.summary || 'Google AI analizi bekleniyor...';
+                document.getElementById('specialGSummaryText').innerText = appState.specialG.summary || 'Öğün yazıp butonla dengeli menü oluşturabilirsiniz.';
             } else {
                 specialPanel.classList.add('hidden');
                 summaryBox.classList.add('hidden');
@@ -546,7 +684,7 @@
 
         function getActiveMeals() {
             if(appState.selectedPlan === 'special_g') return appState.specialG.meals || [];
-            return predefinedPlans[appState.selectedPlan] || predefinedPlans[1];
+            return appState.customPlans[appState.selectedPlan] || appState.customPlans[1];
         }
 
         function renderMeals() {
@@ -561,19 +699,24 @@
                 const borderClass = isEaten ? 'border-accent bg-slate-800/90 shadow-neon' : (isSpecialG ? 'border-purple-500/30 bg-cardBg' : 'border-slate-800 bg-cardBg');
                 const checkIcon = isEaten ? '<i class="fa-solid fa-circle-check text-accent text-2xl"></i>' : '<i class="fa-regular fa-circle text-slate-500 text-2xl hover:text-accent"></i>';
 
-                const editBtn = isSpecialG ? `<button onclick="event.stopPropagation(); openMealEditModal(${index})" class="text-[11px] bg-purple-900/60 hover:bg-purple-800 text-purple-200 px-2.5 py-1 rounded-md border border-purple-500/40"><i class="fa-solid fa-pen text-[10px]"></i> Değiştir</button>` : '';
+                let editBtn = '';
+                if (isSpecialG) {
+                    editBtn = `<button onclick="event.stopPropagation(); openMealEditModal(${index})" class="text-[11px] bg-purple-900/60 hover:bg-purple-800 text-purple-200 px-2.5 py-1 rounded-md border border-purple-500/40 transition-colors"><i class="fa-solid fa-pen text-[10px]"></i> AI ile Değiştir</button>`;
+                } else {
+                    editBtn = `<button onclick="event.stopPropagation(); openManualEditModal(${index})" class="text-[11px] bg-slate-700/60 hover:bg-slate-600 text-slate-200 px-2.5 py-1 rounded-md border border-slate-600 transition-colors"><i class="fa-solid fa-sliders text-[10px]"></i> Manuel Düzenle</button>`;
+                }
 
                 grid.innerHTML += `
-                    <div class="rounded-2xl p-4 border ${borderClass} flex flex-col justify-between">
+                    <div class="rounded-2xl p-4 border ${borderClass} flex flex-col justify-between transition-all group">
                         <div>
                             <div class="flex justify-between items-start mb-2">
-                                <div>
-                                    <span class="text-[10px] font-bold uppercase tracking-wider text-purple-400">${meal.title}</span>
+                                <div class="pr-2">
+                                    <span class="text-[10px] font-bold uppercase tracking-wider ${isSpecialG ? 'text-purple-400' : 'text-slate-400'}">${meal.title}</span>
                                     <h3 class="font-bold text-xs sm:text-sm text-slate-100 mt-1">${meal.desc}</h3>
                                 </div>
-                                <div onclick="toggleMeal('${meal.id}')" class="cursor-pointer p-1">${checkIcon}</div>
+                                <div onclick="toggleMeal('${meal.id}')" class="cursor-pointer p-1 active:scale-90 transition-transform">${checkIcon}</div>
                             </div>
-                            <div class="flex justify-between items-center mt-3">${editBtn}</div>
+                            <div class="flex justify-between items-center mt-3 opacity-80 group-hover:opacity-100">${editBtn}</div>
                             <div class="grid grid-cols-4 gap-1.5 mt-3 text-center">
                                 <div class="bg-darkBg p-1.5 rounded-lg border border-slate-800"><div class="text-[9px] text-slate-400">Kalori</div><div class="font-bold text-xs text-blue-400">${meal.cal}</div></div>
                                 <div class="bg-darkBg p-1.5 rounded-lg border border-slate-800"><div class="text-[9px] text-slate-400">Pro</div><div class="font-bold text-xs text-accent">${meal.pro}g</div></div>
@@ -599,10 +742,18 @@
         function calculateAndRenderProgress() {
             const historyToday = appState.history[appState.currentDate] || [];
             let totalCal=0, totalPro=0, totalCarb=0, totalFat=0;
-            const meals = getActiveMeals();
+            
+            // Generate pool of all meals including custom ones
+            const allPossibleMeals = [];
+            Object.values(appState.customPlans).forEach(planMeals => {
+                allPossibleMeals.push(...planMeals);
+            });
+            if(appState.specialG && appState.specialG.meals) {
+                allPossibleMeals.push(...appState.specialG.meals);
+            }
 
             historyToday.forEach(mId => {
-                const found = meals.find(m => m.id === mId);
+                const found = allPossibleMeals.find(m => m.id === mId);
                 if(found) { totalCal += found.cal; totalPro += found.pro; totalCarb += found.carb; totalFat += found.fat; }
             });
 
@@ -613,31 +764,128 @@
             document.getElementById('progFat').innerText = `${totalFat} / ${target.fat} g`;
 
             const pCal = Math.min((totalCal / target.cal) * 100, 100);
+            const pPro = Math.min((totalPro / target.pro) * 100, 100);
+            const pCarb = Math.min((totalCarb / target.carb) * 100, 100);
+            const pFat = Math.min((totalFat / target.fat) * 100, 100);
+
             document.getElementById('barCal').style.width = pCal + '%';
-            document.getElementById('barPro').style.width = Math.min((totalPro / target.pro) * 100, 100) + '%';
-            document.getElementById('barCarb').style.width = Math.min((totalCarb / target.carb) * 100, 100) + '%';
-            document.getElementById('barFat').style.width = Math.min((totalFat / target.fat) * 100, 100) + '%';
+            document.getElementById('barPro').style.width = pPro + '%';
+            document.getElementById('barCarb').style.width = pCarb + '%';
+            document.getElementById('barFat').style.width = pFat + '%';
 
-            const score = Math.round(pCal);
+            const score = historyToday.length > 0 ? Math.round((pCal + pPro + pCarb + pFat) / 4) : 0;
             document.getElementById('scoreText').innerText = score + '%';
-            const circ = 2 * Math.PI * 48; 
-            document.getElementById('scoreCircle').style.strokeDashoffset = circ - (score / 100) * circ;
-        }
+            
+            const circ = 2 * Math.PI * 50; 
+            const offset = circ - (score / 100) * circ;
+            const circleEl = document.getElementById('scoreCircle');
+            if(circleEl) {
+                circleEl.style.strokeDasharray = circ;
+                circleEl.style.strokeDashoffset = offset;
+            }
 
-        function smartCascadeRebalance(index, newDesc) {
-            const target = appState.targetMacros || { cal: 1900, pro: 180, carb: 180, fat: 50 };
-            const meals = [...appState.specialG.meals];
-            meals[index] = { ...meals[index], desc: newDesc, cal: 380, pro: 40, carb: 20, fat: 12 };
-            appState.specialG.meals = meals;
-            appState.specialG.summary = `Öğün güncellendi ve kalan 4 öğün toplamı ${target.cal} kcal hedefini aşmayacak şekilde yeniden hesaplandı.`;
+            const msgEl = document.getElementById('scoreMessage');
+            if (msgEl) {
+                if(score === 0) msgEl.innerText = "Güne başlamaya hazırsın!";
+                else if (score < 40) msgEl.innerText = "Biraz daha yemelisin, devam!";
+                else if (score < 80) msgEl.innerText = "İyi gidiyorsun, hedefe az kaldı!";
+                else if (score < 100) msgEl.innerText = "Harika! Neredeyse tamamlandı.";
+                else msgEl.innerText = "Tebrikler! Günlük hedefler tamamlandı 🎉";
+            }
         }
 
         async function generateSpecialGMeals() {
             const inputVal = document.getElementById('specialGInput').value.trim();
-            if(!inputVal) return;
-            smartCascadeRebalance(0, inputVal);
-            saveStateToStorage();
-            selectPlan('special_g');
+            if(!inputVal) { showToast("Lütfen 1. öğün içeriğini girin.", "warning"); return; }
+
+            const btn = document.getElementById('btnGenerateAI');
+            const origText = btn.innerHTML;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Google Search AI Taranıyor...</span>`;
+            btn.disabled = true;
+
+            const workerUrl = getWorkerUrl();
+            
+            // Zaman Aşımı (Timeout) Kontrolü - 15 Saniye
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 15000);
+
+            try {
+                const res = await fetch(workerUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: "generate_meals", userInput: inputVal, targetMacros: appState.targetMacros }),
+                    signal: controller.signal
+                });
+                
+                clearTimeout(timeoutId);
+                const data = await res.json();
+                
+                if (!res.ok) {
+                    throw new Error(data.message || data.error || "Bilinmeyen Sunucu Hatası");
+                }
+                
+                if (data && data.meals) {
+                    appState.specialG.meals = data.meals;
+                    appState.specialG.summary = data.summary || "Google AI ile menü oluşturuldu.";
+                    appState.specialG.userInput = inputVal;
+                    showToast("Google Search AI öğünlerinizi başarıyla dengeledi! 🎉", "info");
+                }
+            } catch(err) {
+                // FALLBACK KALDIRILDI. Sadece Uyarı Veriyoruz.
+                if (err.name === 'AbortError') {
+                    showToast("Google AI şu an yoğun (Zaman Aşımı). Lütfen Menü 1-7 arası hazır menüleri seçip kendi hedeflerinize göre manuel düzenleyin.", "error");
+                } else {
+                    showToast("Google AI şu an yanıt veremiyor. Lütfen Menü 1-7 arası hazır menüleri seçip manuel düzenleyin.", "error");
+                }
+            } finally {
+                btn.innerHTML = origText;
+                btn.disabled = false;
+                saveStateToStorage();
+                selectPlan('special_g');
+            }
+        }
+
+        async function saveMealAndCascade() {
+            const idx = parseInt(document.getElementById('editingMealIndex').value, 10);
+            const desc = document.getElementById('editMealInput').value.trim();
+            if(!desc || isNaN(idx)) return;
+
+            const btn = document.getElementById('btnSaveCascade');
+            const origText = btn.innerHTML;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Dengeleniyor...</span>`;
+            btn.disabled = true;
+
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 15000);
+
+            try {
+                const res = await fetch(getWorkerUrl(), {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: "cascade_meal", editingIndex: idx, newDesc: desc, currentMeals: appState.specialG.meals, targetMacros: appState.targetMacros }),
+                    signal: controller.signal
+                });
+
+                clearTimeout(timeoutId);
+                const data = await res.json();
+                
+                if (!res.ok) {
+                    throw new Error(data.message || data.error);
+                }
+                if(data && data.meals) {
+                    appState.specialG.meals = data.meals;
+                    appState.specialG.summary = data.summary;
+                    showToast("Sonraki öğünler başarıyla dengelendi.", "info");
+                }
+            } catch(err) {
+                showToast("Google AI şu an yoğun. Değişiklik yapılamadı. Manuel düzenleme için diğer menüleri (Menü 1-7) kullanabilirsiniz.", "error");
+            } finally {
+                btn.innerHTML = origText;
+                btn.disabled = false;
+                closeMealEditModal();
+                saveStateToStorage();
+                selectPlan('special_g');
+            }
         }
 
         function openMealEditModal(idx) {
@@ -649,26 +897,280 @@
         }
         function closeMealEditModal() { document.getElementById('mealEditModal').classList.add('hidden'); }
 
-        function saveMealAndCascade() {
-            const idx = parseInt(document.getElementById('editingMealIndex').value, 10);
-            const desc = document.getElementById('editMealInput').value.trim();
-            if(desc) smartCascadeRebalance(idx, desc);
-            closeMealEditModal();
-            saveStateToStorage();
-            selectPlan('special_g');
+        function openManualEditModal(idx) {
+            const currentPlan = appState.selectedPlan;
+            const meal = appState.customPlans[currentPlan][idx];
+            
+            document.getElementById('manualEditIndex').value = idx;
+            document.getElementById('manualEditDesc').value = meal.desc;
+            document.getElementById('manualEditCal').value = meal.cal;
+            document.getElementById('manualEditPro').value = meal.pro;
+            document.getElementById('manualEditCarb').value = meal.carb;
+            document.getElementById('manualEditFat').value = meal.fat;
+            
+            document.getElementById('manualMealEditModal').classList.remove('hidden');
+            document.getElementById('manualMealEditModal').classList.add('flex');
+            setTimeout(() => document.getElementById('manualMealEditModal').classList.remove('opacity-0'), 10);
+        }
+
+        function closeManualEditModal() {
+            document.getElementById('manualMealEditModal').classList.add('opacity-0');
+            setTimeout(() => {
+                document.getElementById('manualMealEditModal').classList.add('hidden');
+                document.getElementById('manualMealEditModal').classList.remove('flex');
+            }, 300);
+        }
+
+        function saveManualMeal() {
+            const idx = parseInt(document.getElementById('manualEditIndex').value, 10);
+            const currentPlan = appState.selectedPlan;
+            
+            const desc = document.getElementById('manualEditDesc').value.trim();
+            const cal = parseInt(document.getElementById('manualEditCal').value, 10) || 0;
+            const pro = parseInt(document.getElementById('manualEditPro').value, 10) || 0;
+            const carb = parseInt(document.getElementById('manualEditCarb').value, 10) || 0;
+            const fat = parseInt(document.getElementById('manualEditFat').value, 10) || 0;
+
+            if(desc && !isNaN(idx)) {
+                appState.customPlans[currentPlan][idx].desc = desc;
+                appState.customPlans[currentPlan][idx].cal = cal;
+                appState.customPlans[currentPlan][idx].pro = pro;
+                appState.customPlans[currentPlan][idx].carb = carb;
+                appState.customPlans[currentPlan][idx].fat = fat;
+                
+                saveStateToStorage();
+                renderMeals(); // Re-render grid & progress
+                closeManualEditModal();
+                showToast("Hazır menü içeriği başarıyla değiştirildi ve cihazınıza kaydedildi.", "info");
+            }
         }
 
         function openProfileModal() { document.getElementById('profileModal').classList.remove('hidden'); document.getElementById('profileModal').classList.add('flex'); setTimeout(() => document.getElementById('profileModal').classList.remove('opacity-0'), 10); }
         function closeProfileModal() { document.getElementById('profileModal').classList.add('hidden'); }
-        function saveProfile() {
-            appState.profile.name = document.getElementById('editName').value || 'Selim';
-            renderProfile();
-            saveStateToStorage();
-            closeProfileModal();
+        
+        async function saveProfile() {
+            appState.profile = {
+                name: document.getElementById('editName').value || 'Selim',
+                height: Number(document.getElementById('editHeight').value) || 193,
+                weight: Number(document.getElementById('editWeight').value) || 105,
+                neck: Number(document.getElementById('editNeck').value) || 42,
+                waist: Number(document.getElementById('editWaist').value) || 100,
+                hip: Number(document.getElementById('editHip').value) || 102
+            };
+
+            const btn = document.getElementById('btnSaveProfile');
+            const origText = btn.innerHTML;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Hesaplanıyor...</span>`;
+            btn.disabled = true;
+            
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 15000);
+
+            try {
+                const res = await fetch(getWorkerUrl(), {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: "calculate_profile", profile: appState.profile }),
+                    signal: controller.signal
+                });
+                clearTimeout(timeoutId);
+                const data = await res.json();
+                if (!res.ok) {
+                    throw new Error("Worker_Error");
+                }
+                if (data && data.cal) {
+                    appState.targetMacros = { cal: Math.round(data.cal), pro: Math.round(data.pro), carb: Math.round(data.carb), fat: Math.round(data.fat) };
+                    if(appState.specialG) appState.specialG.summary = `Google AI Makro Analizi: ${data.summary}`;
+                    showToast("Makro hedefleri AI tarafından başarıyla güncellendi!", "info");
+                }
+            } catch(e) {
+                // Standart Matematiksel Vücut Formülü (Sadece Profil Kaydı İçin)
+                const hM = appState.profile.height / 100;
+                let bFat = 20;
+                if(appState.profile.waist > appState.profile.neck) {
+                    const step1 = Math.log10(appState.profile.waist - appState.profile.neck);
+                    const step2 = Math.log10(appState.profile.height);
+                    bFat = Math.max(5, Math.min(50, ((495 / (1.0324 - (0.19077 * step1) + (0.15456 * step2))) - 450)));
+                }
+                const leanMass = appState.profile.weight * (1 - (bFat / 100));
+                const targetCal = Math.round((370 + (21.6 * leanMass)) * 1.35 - 450); 
+                appState.targetMacros = { cal: Math.max(1300, targetCal), pro: Math.round(appState.profile.weight * 1.8), carb: Math.round((targetCal - (appState.profile.weight*1.8 * 4) - (appState.profile.weight*0.6 * 9))/4), fat: Math.round(appState.profile.weight * 0.6) };
+                if(appState.specialG) appState.specialG.summary = `Bağlantı sağlanamadı. Yeni kilo verilerinize göre günlük makro hedefleriniz standart vücut formülüyle yenilendi.`;
+                showToast("Makrolarınız bilimsel formülle yerel olarak hesaplandı.", "warning");
+            } finally {
+                btn.innerHTML = origText;
+                btn.disabled = false;
+                renderProfile();
+                saveStateToStorage();
+                closeProfileModal();
+                selectPlan(appState.selectedPlan);
+            }
         }
 
-        function openStatsModal() { document.getElementById('statsModal').classList.remove('hidden'); document.getElementById('statsModal').classList.add('flex'); setTimeout(() => document.getElementById('statsModal').classList.remove('opacity-0'), 10); }
-        function closeStatsModal() { document.getElementById('statsModal').classList.add('hidden'); }
+        function openWorkerConfigModal() {
+            document.getElementById('inputWorkerUrl').value = getWorkerUrl();
+            document.getElementById('workerConfigModal').classList.remove('hidden');
+            document.getElementById('workerConfigModal').classList.add('flex');
+            setTimeout(() => document.getElementById('workerConfigModal').classList.remove('opacity-0'), 10);
+        }
+        function closeWorkerConfigModal() {
+            document.getElementById('workerConfigModal').classList.add('opacity-0');
+            setTimeout(() => { document.getElementById('workerConfigModal').classList.add('hidden'); document.getElementById('workerConfigModal').classList.remove('flex'); }, 300);
+        }
+        function saveWorkerUrl() {
+            const url = document.getElementById('inputWorkerUrl').value.trim();
+            if(url) localStorage.setItem('fitTrackerWorkerUrl', url); else localStorage.removeItem('fitTrackerWorkerUrl');
+            closeWorkerConfigModal();
+            showToast("Worker API adresi güncellendi.", "info");
+        }
+
+        function showToast(message, type = 'info') {
+            let container = document.getElementById('toastContainer');
+            if(!container) {
+                container = document.createElement('div');
+                container.id = 'toastContainer';
+                container.className = 'fixed top-20 left-1/2 transform -translate-x-1/2 z-[200] flex flex-col gap-2 w-[90%] max-w-lg pointer-events-none';
+                document.body.appendChild(container);
+            }
+            const toast = document.createElement('div');
+            const bg = type === 'error' ? 'bg-red-900/95 border-red-500 text-red-100' : type === 'warning' ? 'bg-amber-900/95 border-amber-500 text-amber-100' : 'bg-slate-800/95 border-purple-500 text-purple-200';
+            const icon = type === 'error' ? 'fa-triangle-exclamation' : type === 'warning' ? 'fa-circle-exclamation' : 'fa-circle-info';
+            
+            toast.className = `${bg} border px-5 py-4 rounded-xl shadow-2xl text-xs sm:text-sm font-medium flex items-center gap-3 transition-all duration-500 pointer-events-auto transform -translate-y-4 opacity-0`;
+            toast.innerHTML = `<i class="fa-solid ${icon} text-xl shrink-0"></i><span class="flex-1 leading-relaxed">${message}</span>`;
+            
+            container.appendChild(toast);
+            setTimeout(() => toast.classList.remove('-translate-y-4', 'opacity-0'), 50);
+            
+            // Error toasts stay slightly longer to allow reading the timeout instructions
+            const duration = type === 'error' ? 8000 : 4000;
+            
+            setTimeout(() => { 
+                toast.classList.add('opacity-0', '-translate-y-4'); 
+                setTimeout(() => toast.remove(), 500); 
+            }, duration);
+        }
+
+        let statsChartInstance = null;
+        let chartConfig = { type: 'bar', range: 'weekly' };
+
+        function openStatsModal() {
+            document.getElementById('statsModal').classList.remove('hidden'); document.getElementById('statsModal').classList.add('flex');
+            setTimeout(() => { document.getElementById('statsModal').classList.remove('opacity-0'); renderStatsChart(); }, 10);
+        }
+        function closeStatsModal() {
+            document.getElementById('statsModal').classList.add('opacity-0');
+            setTimeout(() => { document.getElementById('statsModal').classList.add('hidden'); document.getElementById('statsModal').classList.remove('flex'); }, 300);
+        }
+
+        function setChartType(type) {
+            chartConfig.type = type;
+            document.getElementById('btnTypeBar').className = type === 'bar' ? "flex-1 sm:flex-none px-4 py-1.5 rounded-md text-xs font-semibold bg-accent text-white" : "flex-1 sm:flex-none px-4 py-1.5 rounded-md text-xs font-semibold text-slate-400 hover:text-white";
+            document.getElementById('btnTypeDonut').className = type === 'doughnut' ? "flex-1 sm:flex-none px-4 py-1.5 rounded-md text-xs font-semibold bg-accent text-white" : "flex-1 sm:flex-none px-4 py-1.5 rounded-md text-xs font-semibold text-slate-400 hover:text-white";
+            renderStatsChart();
+        }
+
+        function setChartRange(range) {
+            chartConfig.range = range;
+            ['Week', 'Month', 'Year'].forEach(r => {
+                const btn = document.getElementById('btnRange' + r);
+                if (range.startsWith(r.toLowerCase())) btn.className = "flex-1 sm:flex-none px-3.5 py-1.5 rounded-md text-xs font-semibold bg-blue-500 text-white";
+                else btn.className = "flex-1 sm:flex-none px-3.5 py-1.5 rounded-md text-xs font-semibold text-slate-400 hover:text-white";
+            });
+            renderStatsChart();
+        }
+
+        function calculateHistoricalScore(dateStr) {
+            const eatenMeals = appState.history[dateStr] || [];
+            if(eatenMeals.length === 0) return 0;
+            
+            // Collect all possible meals for scoring accurately
+            let totalCal=0, totalPro=0, totalCarb=0, totalFat=0;
+            const allPossibleMeals = [];
+            if(appState.customPlans) {
+                Object.values(appState.customPlans).forEach(planMeals => { allPossibleMeals.push(...planMeals); });
+            }
+            if(appState.specialG && appState.specialG.meals) {
+                allPossibleMeals.push(...appState.specialG.meals);
+            }
+
+            eatenMeals.forEach(mId => {
+                const found = allPossibleMeals.find(m => m.id === mId);
+                if(found) { totalCal += found.cal; totalPro += found.pro; totalCarb += found.carb; totalFat += found.fat; }
+            });
+
+            const target = appState.targetMacros || { cal: 1900, pro: 180, carb: 180, fat: 50 };
+            const pCal = Math.min((totalCal / target.cal) * 100, 100);
+            const pPro = Math.min((totalPro / target.pro) * 100, 100);
+            const pCarb = Math.min((totalCarb / target.carb) * 100, 100);
+            const pFat = Math.min((totalFat / target.fat) * 100, 100);
+            
+            return Math.round((pCal + pPro + pCarb + pFat) / 4);
+        }
+
+        function renderStatsChart() {
+            const canvas = document.getElementById('statsChartCanvas');
+            if(!canvas || typeof Chart === 'undefined') return;
+
+            if(statsChartInstance) statsChartInstance.destroy();
+            const ctx = canvas.getContext('2d');
+            
+            const daysToLookBack = chartConfig.range === 'weekly' ? 7 : (chartConfig.range === 'monthly' ? 30 : 365);
+            const endDate = new Date(appState.currentDate);
+            
+            const labels = [], dataScores = [], bgColors = [];
+            let totalScore = 0, loggedDays = 0, perfectDays = 0, maxScore = 0;
+
+            for (let i = daysToLookBack - 1; i >= 0; i--) {
+                const d = new Date(endDate); d.setDate(d.getDate() - i);
+                const score = calculateHistoricalScore(d.toISOString().split('T')[0]);
+                
+                if (chartConfig.range !== 'yearly') {
+                    labels.push(d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' }));
+                    dataScores.push(score);
+                    bgColors.push(score === 100 ? '#60a5fa' : (score >= 70 ? '#10b981' : (score >= 40 ? '#fb923c' : '#334155')));
+                }
+                if(score > 0) { totalScore += score; loggedDays++; if(score > maxScore) maxScore = score; }
+                if(score === 100) perfectDays++;
+            }
+
+            if (chartConfig.range === 'yearly') {
+                const mScores = {}, mCounts = {};
+                for (let i = 364; i >= 0; i--) {
+                    const d = new Date(endDate); d.setDate(d.getDate() - i);
+                    const key = d.toLocaleDateString('tr-TR', { month: 'short' });
+                    if(!mScores[key]) { mScores[key] = 0; mCounts[key] = 0; }
+                    const s = calculateHistoricalScore(d.toISOString().split('T')[0]);
+                    if(s > 0) { mScores[key] += s; mCounts[key]++; }
+                }
+                Object.keys(mScores).forEach(m => {
+                    labels.push(m);
+                    const avg = mCounts[m] > 0 ? Math.round(mScores[m] / mCounts[m]) : 0;
+                    dataScores.push(avg);
+                    bgColors.push(avg === 100 ? '#60a5fa' : (avg >= 70 ? '#10b981' : (avg >= 40 ? '#fb923c' : '#334155')));
+                });
+            }
+
+            document.getElementById('statAvgScore').innerText = `%${loggedDays > 0 ? Math.round(totalScore / loggedDays) : 0}`;
+            document.getElementById('statPerfectDays').innerText = `${perfectDays} Gün`;
+            document.getElementById('statTotalDays').innerText = `${Object.keys(appState.history).length} Gün`;
+            document.getElementById('statMaxScore').innerText = `%${maxScore}`;
+
+            Chart.defaults.color = '#94a3b8'; Chart.defaults.font.family = 'Inter';
+
+            let optionsObj = {};
+            if (chartConfig.type === 'bar') {
+                optionsObj = {
+                    type: 'bar', data: { labels: labels, datasets: [{ data: dataScores, backgroundColor: bgColors, borderRadius: 6 }] },
+                    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { max: 100, grid: { color: '#1e293b' } }, x: { grid: { display: false } } } }
+                };
+            } else {
+                optionsObj = {
+                    type: 'doughnut', data: { labels: ['Kusursuz', 'İyi', 'Boş'], datasets: [{ data: [perfectDays, loggedDays - perfectDays, daysToLookBack - loggedDays], backgroundColor: ['#60a5fa', '#10b981', '#334155'], borderWidth: 2, borderColor: '#0f172a' }] },
+                    options: { responsive: true, maintainAspectRatio: false, cutout: '72%', plugins: { legend: { position: 'right' } } }
+                };
+            }
+            statsChartInstance = new Chart(ctx, optionsObj);
+        }
 
         window.onload = initFitTracker;
     </script>
