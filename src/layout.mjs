@@ -154,6 +154,7 @@ export function layout(o, ctx) {
 <title>${esc(o.title)}</title>
 <meta name="description" content="${esc(o.description)}">
 <meta name="author" content="${esc(site.name)}">
+<meta name="google-site-verification" content="bxsMKm27ak5nuFn6PaTHYH7i5j2dFLIo1hPRBmCY3zc">
 <meta name="keywords" content="${esc((o.keywords || site.keywords).join(', '))}">
 <meta name="robots" content="${o.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'}">
 <link rel="canonical" href="${canonical}">
