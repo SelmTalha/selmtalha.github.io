@@ -44,10 +44,11 @@ export default {
   // FIDM: derleme sırasında GitHub'dan son sürüm okunur; okunamazsa bu değerler kullanılır.
   fidm: {
     repo: 'SelmTalha/FIDM',
-    version: '0.5.1',
-    setupSize: 57377313,
-    zipSize: 82009093,
-    setupSha256: '3bec14d28fac09cb7962497f83b47e2dbac191201a66227e6879c2486136ffaa',
+    version: '2.5.0',
+    label: 'LTS',
+    setupSize: 57650039,
+    zipSize: 82485242,
+    setupSha256: 'c1b55070f7dda778a2cb4f504ed106fb3196de13dcdc569543e10807de5ddbb2',
     publishedAt: '2026-12-17',
   },
 

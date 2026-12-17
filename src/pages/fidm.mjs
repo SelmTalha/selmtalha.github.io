@@ -49,7 +49,7 @@ export default ({ site, fidm }) => {
     <p class="fidm-sub" data-reveal style="--d:120ms">Windows için ücretsiz ve açık kaynak <span class="grad">indirme yöneticisi.</span></p>
     <p class="lead" data-reveal style="--d:180ms">Çok bağlantılı hızlı indirme, Chrome · Brave · Edge · Firefox eklentisi, YouTube ve HLS/DASH videoları kaynağın gerçekten sunduğu kalitelerde (4K'ya kadar), zamanlayıcı ve hız sınırı.</p>
     <div class="fidm-badges" data-reveal style="--d:240ms">
-      <span class="badge badge-live"><span class="status-dot"></span><span data-fidm-version>v${fidm.version}</span></span>
+      <span class="badge badge-live"><span class="status-dot"></span><span data-fidm-version>${fidm.display}</span></span>
       <span class="badge">${icon('windows')}Windows 10 · 11 (64-bit)</span>
       <span class="badge">${icon('code')}Python · PySide6</span>
       <span class="badge">${icon('shield')}MIT Lisansı</span>
@@ -286,7 +286,8 @@ export default ({ site, fidm }) => {
         ['FFmpeg gerekli mi?', '<p>YouTube\'da 1080p ve üstü ile görüntü ve sesi ayrı gelen çoğu akış için evet: <code>winget install Gyan.FFmpeg</code>. FIDM onu FIDM klasöründe, PATH\'te, <code>C:\\ffmpeg\\bin</code>\'de, Program Files\'ta ve WinGet\'te kendiliğinden arar. FFmpeg olmadan tek parça akışlar yine kaydedilir.</p>'],
         ['Windows SmartScreen uyarı veriyor, güvenli mi?', '<p>Kurulum dosyası henüz kod imzalı değil, bu yüzden SmartScreen <em>tanınmayan uygulama</em> uyarısı gösterebilir: <strong>Ek bilgi → Yine de çalıştır</strong>. İndirdiğin dosyanın SHA-256 değerini yukarıdaki değerle ya da sürümdeki <code>SHA256SUMS.txt</code> ile karşılaştırabilirsin.</p>'],
         ['Hangi sistemlerde çalışır?', '<p>64-bit Windows 10 ve 11. Kaynak koddan çalıştırmak için Python 3.11+ gerekir.</p>'],
-        ['Verilerim nerede, nasıl kaldırırım?', '<p>Ayarlar, veritabanı ve günlükler <code>%APPDATA%\\FIDM</code> içindedir (<code>FIDM_DATA_DIR</code> ile değiştirilebilir). Kaldırmak için <strong>Ayarlar → Uygulamalar → FIDM</strong> ya da Başlat menüsü → FIDM → <em>Uninstall FIDM</em>.</p>'],
+        ['Verilerim nerede, nasıl kaldırırım?', '<p>Ayarlar, veritabanı ve günlükler <code>%APPDATA%\\FIDM</code> içindedir (<code>FIDM_DATA_DIR</code> ile değiştirilebilir). Kaldırmak için <strong>Ayarlar → Uygulamalar → FIDM</strong>, Başlat menüsü ya da kurulum klasöründeki <em>FIDM\'i kaldır</em> kısayolu. Kaldırıcı önce neyin silineceğini söyler; programı, ayarları, indirme listesini, logları ve tarayıcı bağlantısını iz bırakmadan siler. <strong>İndirdiğin dosyalar silinmez.</strong></p>'],
+        ['FIDM nasıl güncellenir?', '<p>FIDM yeni sürümü kendisi fark eder. <strong>Yardım → Güncelleştirmeleri denetle</strong> penceresinde sürümü ve notları görürsün; <strong>Şimdi güncelleştir</strong> kurulumu GitHub\'dan indirir, SHA-256 ile doğrular, kurar ve FIDM\'i yeniden açar.</p>'],
       ].map(([q, a]) => `<details data-reveal><summary>${q}${icon('chevronDown')}</summary><div class="faq-body">${a}</div></details>`).join('')}
     </div>
   </div>
@@ -297,7 +298,7 @@ export default ({ site, fidm }) => {
     <div class="cta-final card" data-reveal>
       <img src="/img/fidm/fidm.svg" alt="" width="64" height="64" style="margin:0 auto 24px;filter:drop-shadow(0 10px 30px rgba(157,255,60,.4))">
       <h2 class="h-xl">İndirmelerini <span class="grad">hızlandır.</span></h2>
-      <p class="lead">Ücretsiz, açık kaynak ve gizliliğe saygılı. <span data-fidm-version>v${fidm.version}</span> · <span data-fidm-date>${new Date(fidm.publishedAt + 'T12:00:00Z').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })}</span></p>
+      <p class="lead">Ücretsiz, açık kaynak ve gizliliğe saygılı. <span data-fidm-version>${fidm.display}</span> · <span data-fidm-date>${new Date(fidm.publishedAt + 'T12:00:00Z').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })}</span></p>
       <div class="dl-group">
         <a class="btn btn-primary btn-lg magnetic" href="${fidm.setupUrl}" data-fidm-setup rel="nofollow">${icon('download')}<span class="btn-sub">Windows için indir<small><span data-fidm-size>${setupMb}</span> · .exe</small></span></a>
         <a class="btn btn-ghost btn-lg" href="${fidm.repoUrl}" target="_blank" rel="noopener">${icon('star')}<span>GitHub'da yıldızla</span></a>

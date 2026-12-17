@@ -133,6 +133,7 @@ async function fetchFidm() {
     ]);
     if (rel?.tag_name) {
       f.version = rel.tag_name.replace(/^v/, '');
+      f.label = /\bLTS\b/i.test(rel.name || '') ? 'LTS' : '';
       f.publishedAt = rel.published_at.slice(0, 10);
       const setup = rel.assets.find((a) => /^FIDM-Setup-.*\.exe$/i.test(a.name));
       const zip = rel.assets.find((a) => /Portable\.zip$/i.test(a.name));
@@ -146,6 +147,7 @@ async function fetchFidm() {
   }
   const base = `https://github.com/${f.repo}/releases`;
   f.tag = 'v' + f.version;
+  f.display = f.tag + (f.label ? ' ' + f.label : '');
   f.setupName = `FIDM-Setup-${f.version}.exe`;
   f.setupUrl = `${base}/download/${f.tag}/${f.setupName}`;
   f.zipUrl = `${base}/latest/download/FIDM-Portable.zip`;

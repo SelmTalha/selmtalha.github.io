@@ -27,7 +27,7 @@ export default (ctx) => {
       </a>
       <a class="announce" href="/fidm/" data-reveal style="--d:60ms">
         <span class="announce-tag">Yeni</span>
-        <span>FIDM <span data-fidm-version>v${fidm.version}</span> yayında — Windows için ücretsiz indirme yöneticisi</span>
+        <span>FIDM <span data-fidm-version>${fidm.display}</span> yayında — Windows için ücretsiz indirme yöneticisi</span>
         ${icon('arrowRight')}
       </a>
     </div>
@@ -47,7 +47,7 @@ export default (ctx) => {
     <dl class="hero-stats" data-reveal style="--d:440ms">
       <div><dt>Yazı</dt><dd class="mono" data-count="${posts.length}">${posts.length}</dd></div>
       <div><dt>Açık kaynak repo</dt><dd class="mono" data-gh-repos>—</dd></div>
-      <div><dt>Son sürüm</dt><dd class="mono" data-fidm-version>v${fidm.version}</dd></div>
+      <div><dt>Son sürüm</dt><dd class="mono" data-fidm-version>${fidm.display}</dd></div>
     </dl>
   </div>
   <a class="scroll-hint mono" href="#hakkimda" aria-label="Aşağı kaydır"><span></span>kaydır</a>
@@ -76,7 +76,7 @@ export default (ctx) => {
             ['$ ', 'cat ilgi-alanlari.txt'],
             ['', 'masaüstü uygulamalar · araçlar · web · linux · satranç'],
             ['$ ', 'git log --oneline -1 ~/projeler/FIDM'],
-            ['', `v${fidm.version}  FIDM yayında: çok bağlantılı indirme, 4K video, eklenti`],
+            ['', `${fidm.display}  FIDM yayında: çok bağlantılı indirme, 4K video, eklenti`],
             ['$ ', 'echo $MOTTO'],
             ['', '"sade, hızlı, sağlam."'],
           ]).replace(/</g, '\\u003c')}</script>
@@ -94,7 +94,7 @@ export default (ctx) => {
     </header>
     <div class="feature-card card" data-reveal>
       <div class="feature-copy">
-        <div class="feature-logo"><img src="/img/fidm/fidm.svg" alt="FIDM logosu" width="56" height="56"><div><p class="mono muted">Windows 10 · 11 · MIT</p><p class="feature-ver mono" data-fidm-version>v${fidm.version}</p></div></div>
+        <div class="feature-logo"><img src="/img/fidm/fidm.svg" alt="FIDM logosu" width="56" height="56"><div><p class="mono muted">Windows 10 · 11 · MIT</p><p class="feature-ver mono" data-fidm-version>${fidm.display}</p></div></div>
         <p class="lead">Windows için ücretsiz ve açık kaynak indirme yöneticisi.</p>
         <ul class="ticks">
           <li>${icon('zap')} Çok bağlantılı, duraklat/devam et, bütünlük kontrolü</li>

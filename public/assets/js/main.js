@@ -239,7 +239,7 @@
   if ($('[data-gh-repos]')) gh('users/SelmTalha').then((u) => $$('[data-gh-repos]').forEach((el) => countUp(el, u.public_repos))).catch(() => {});
   if ($('[data-fidm-version], [data-fidm-stars], [data-fidm-setup]')) {
     gh('repos/SelmTalha/FIDM/releases/latest').then((rel) => {
-      const v = rel.tag_name; const setup = rel.assets.find((a) => /^FIDM-Setup-.*\.exe$/i.test(a.name));
+      const v = rel.tag_name + (/\bLTS\b/i.test(rel.name || '') ? ' LTS' : ''); const setup = rel.assets.find((a) => /^FIDM-Setup-.*\.exe$/i.test(a.name));
       $$('[data-fidm-version]').forEach((el) => (el.textContent = v));
       if (setup) {
         $$('[data-fidm-setup]').forEach((a) => (a.href = setup.browser_download_url));
