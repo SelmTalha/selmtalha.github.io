@@ -54,9 +54,9 @@ export default {
   // Photo AI: derleme sırasında GitHub'dan son sürüm okunur; okunamazsa bu değerler kullanılır.
   photoai: {
     repo: 'SelmTalha/PhotoAI',
-    version: '1.0.1',
-    setupSize: 23831261,
-    setupSha256: '23bc655c094cb326291082429ddb6b382a69d5f5bd3ad000151c1ed3bb82c1c1',
+    version: '1.0.0',
+    setupSize: 23828562,
+    setupSha256: 'd18642be1bbfc51b3e5a8d2b82d7c6e48c8614ea0890c70d0342609461bd8e77',
     publishedAt: '2026-12-17',
   },
 };
