@@ -16,7 +16,7 @@ export default {
     "Selim Talha Çağlar'ın kişisel sitesi. Yazılım geliştirici; açık kaynak FIDM indirme yöneticisinin geliştiricisi. Python, masaüstü uygulamalar, web, Linux ve satranç üzerine yazılar.",
   keywords: [
     'Selim Talha Çağlar', 'Selim Talha Caglar', 'Selim Talha', 'SelmTalha',
-    'yazılım geliştirici', 'FIDM', 'Free Internet Download Manager', 'Python', 'blog', 'Linux', 'satranç',
+    'yazılım geliştirici', 'FIDM', 'Photo AI', 'Free Internet Download Manager', 'Python', 'blog', 'Linux', 'satranç',
   ],
   ogImage: '/og.png',
   themeColor: '#08090b',
@@ -34,6 +34,7 @@ export default {
   nav: [
     { id: 'home',     label: 'Ana Sayfa', href: '/' },
     { id: 'fidm',     label: 'FIDM',      href: '/fidm/', badge: true },
+    { id: 'photoai',  label: 'Photo AI',  href: '/photoai/', badge: true },
     { id: 'projects', label: 'Projeler',  href: '/projeler/' },
     { id: 'blog',     label: 'Blog',      href: '/blog/' },
     { id: 'about',    label: 'Hakkımda',  href: '/#hakkimda' },
@@ -47,6 +48,15 @@ export default {
     setupSize: 57377313,
     zipSize: 82009093,
     setupSha256: '3bec14d28fac09cb7962497f83b47e2dbac191201a66227e6879c2486136ffaa',
+    publishedAt: '2026-12-17',
+  },
+
+  // Photo AI: derleme sırasında GitHub'dan son sürüm okunur; okunamazsa bu değerler kullanılır.
+  photoai: {
+    repo: 'SelmTalha/PhotoAI',
+    version: '1.0.0',
+    setupSize: 23818162,
+    setupSha256: 'cabd92e10578a46d3cd7865c4d93a85abda228640fc85572e7f1d07a5ae7a2ab',
     publishedAt: '2026-12-17',
   },
 };

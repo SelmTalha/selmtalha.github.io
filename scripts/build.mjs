@@ -157,6 +157,39 @@ async function fetchFidm() {
   return f;
 }
 
+// ── GitHub'dan Photo AI sürümü ─────────────────────────────────
+async function fetchPhotoai() {
+  const f = { ...site.photoai, stars: null, live: false };
+  const headers = { 'User-Agent': 'selmtalha-site-build', Accept: 'application/vnd.github+json' };
+  if (process.env.GITHUB_TOKEN) headers.Authorization = 'Bearer ' + process.env.GITHUB_TOKEN;
+  try {
+    const ctl = AbortSignal.timeout(8000);
+    const [rel, repo] = await Promise.all([
+      fetch(`https://api.github.com/repos/${f.repo}/releases/latest`, { headers, signal: ctl }).then((r) => (r.ok ? r.json() : null)),
+      fetch(`https://api.github.com/repos/${f.repo}`, { headers, signal: ctl }).then((r) => (r.ok ? r.json() : null)),
+    ]);
+    if (rel?.tag_name) {
+      f.version = rel.tag_name.replace(/^v/, '');
+      f.publishedAt = rel.published_at.slice(0, 10);
+      const setup = rel.assets.find((a) => /^PhotoAI-Setup-.*\.exe$/i.test(a.name));
+      if (setup) { f.setupSize = setup.size; f.setupSha256 = (setup.digest || '').replace(/^sha256:/, '') || f.setupSha256; }
+      f.live = true;
+    }
+    if (repo) f.stars = repo.stargazers_count;
+  } catch (e) {
+    console.warn('  ! GitHub API (Photo AI) okunamadı, config değerleri kullanılıyor:', e.message);
+  }
+  const base = `https://github.com/${f.repo}/releases`;
+  f.tag = 'v' + f.version;
+  f.setupName = `PhotoAI-Setup-${f.version}.exe`;
+  f.setupUrl = `${base}/download/${f.tag}/${f.setupName}`;
+  f.sumsUrl = `${base}/latest/download/SHA256SUMS.txt`;
+  f.releasesUrl = `${base}/latest`;
+  f.repoUrl = `https://github.com/${f.repo}`;
+  f.mb = (n) => (n / 1048576).toFixed(1).replace('.', ',') + ' MB';
+  return f;
+}
+
 // ── derleme ────────────────────────────────────────────────────
 async function build() {
   fs.rmSync(OUT, { recursive: true, force: true });
@@ -172,6 +205,7 @@ async function build() {
     site, hash,
     buildTime: now.toISOString().slice(0, 16).replace('T', ' ') + ' UTC',
     fidm: await fetchFidm(),
+    photoai: await fetchPhotoai(),
     projects: JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/projects.json'), 'utf8')),
   };
 
@@ -235,6 +269,7 @@ async function build() {
     ...site.nav.filter((n) => !n.href.includes('#')).map((n) => ({ k: 'Sayfa', t: n.label, u: n.href })),
     { k: 'Bölüm', t: 'Hakkımda', u: '/#hakkimda' }, { k: 'Bölüm', t: 'İletişim', u: '/#iletisim' },
     { k: 'İndir', t: `FIDM ${ctx.fidm.version} — Setup (.exe)`, u: ctx.fidm.setupUrl },
+    { k: 'İndir', t: `Photo AI ${ctx.photoai.version} — Setup (.exe)`, u: ctx.photoai.setupUrl },
     ...posts.map((p) => ({ k: p.category, t: p.title, u: p.url, d: p.description, g: p.tags.join(' ') })),
   ]));
 
@@ -276,14 +311,14 @@ ${posts.map((p) => `<item>
     icons: [{ src: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }, { src: '/favicon.svg', sizes: 'any', type: 'image/svg+xml' }],
   }, null, 2));
 
-  console.log(`✓ ${posts.length} yazı, ${pages.length} sayfa → _site/  (${Date.now() - t0} ms, FIDM v${ctx.fidm.version}${ctx.fidm.live ? ' canlı' : ' config'})`);
+  console.log(`✓ ${posts.length} yazı, ${pages.length} sayfa → _site/  (${Date.now() - t0} ms, FIDM v${ctx.fidm.version}${ctx.fidm.live ? ' canlı' : ' config'}, Photo AI v${ctx.photoai.version}${ctx.photoai.live ? ' canlı' : ' config'})`);
 }
 
 await build();
 
 // ── yerel önizleme ─────────────────────────────────────────────
 if (args.has('--serve')) {
-  const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.xml': 'application/xml', '.txt': 'text/plain', '.webmanifest': 'application/manifest+json' };
+  const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.mp4': 'video/mp4', '.gif': 'image/gif', '.xml': 'application/xml', '.txt': 'text/plain', '.webmanifest': 'application/manifest+json' };
   const port = Number(process.env.PORT) || 4321;
   http.createServer((req, res) => {
     let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);

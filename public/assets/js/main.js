@@ -252,6 +252,128 @@
     gh('repos/SelmTalha/FIDM').then((r) => $$('[data-fidm-stars]').forEach((el) => (el.textContent = r.stargazers_count))).catch(() => {});
   }
 
+  /* ── Photo AI: GitHub verisi, videolar, difüzyon, önce/sonra, sihirbaz ── */
+  if ($('[data-pai-version], [data-pai-stars], [data-pai-setup]')) {
+    gh('repos/SelmTalha/PhotoAI/releases/latest').then((rel) => {
+      const setup = rel.assets.find((a) => /^PhotoAI-Setup-.*\.exe$/i.test(a.name));
+      $$('[data-pai-version]').forEach((el) => (el.textContent = rel.tag_name));
+      if (setup) {
+        $$('[data-pai-setup]').forEach((a) => (a.href = setup.browser_download_url));
+        $$('[data-pai-size]').forEach((el) => (el.textContent = (setup.size / 1048576).toFixed(1).replace('.', ',') + ' MB'));
+        $$('[data-pai-file]').forEach((el) => (el.textContent = setup.name));
+        if (setup.digest) $$('[data-pai-sha]').forEach((el) => (el.textContent = setup.digest.replace(/^sha256:/, '')));
+      }
+      $$('[data-pai-date]').forEach((el) => (el.textContent = new Date(rel.published_at).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })));
+    }).catch(() => {});
+    gh('repos/SelmTalha/PhotoAI').then((r) => $$('[data-pai-stars]').forEach((el) => (el.textContent = r.stargazers_count))).catch(() => {});
+  }
+
+  // Videolar yalnızca görünürken oynar (pil ve veri dostu)
+  const vids = $$('[data-pai-video]');
+  if (vids.length) {
+    if (reduce) vids.forEach((v) => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
+    else {
+      const vo = new IntersectionObserver((es) => es.forEach(({ target: v, isIntersecting }) => {
+        if (isIntersecting) { if (v.preload !== 'auto') v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
+      }), { threshold: 0.35 });
+      vids.forEach((v) => vo.observe(v));
+    }
+  }
+
+  // Gürültüden görsele: difüzyon adımlarını canlandırır
+  const escH = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  $$('[data-diffuse]').forEach((box) => {
+    const cv = $('canvas', box), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    const out = (k) => box.querySelector(`[data-d="${k}"]`);
+    const img = new Image(); img.decoding = 'async'; img.src = box.dataset.src;
+    const small = document.createElement('canvas'), sctx = small.getContext('2d');
+    const noises = Array.from({ length: 4 }, () => {
+      const c = document.createElement('canvas'); c.width = c.height = 128;
+      const x = c.getContext('2d'), d = x.createImageData(128, 128);
+      for (let i = 0; i < d.data.length; i += 4) { d.data[i] = Math.random() * 255; d.data[i + 1] = Math.random() * 255; d.data[i + 2] = Math.random() * 255; d.data[i + 3] = 255; }
+      x.putImageData(d, 0, 0); return c;
+    });
+    const tr = 'gün doğumunda sisli bir dağ gölü, karlı dağlar, altın ışık';
+    const en = 'misty alpine lake at sunrise, snowy peaks, golden light';
+    const STEPS = 30, RUN = 5600, HOLD = 2600, TYPE = 1700;
+    let t0 = 0, raf = 0, visible = false, frame = 0, lastTyped = -1;
+    const draw = (p) => {
+      const n = Math.pow(1 - p, 1.5);
+      const res = Math.max(6, Math.round(8 + p * p * (W - 8)));
+      small.width = small.height = res;
+      sctx.imageSmoothingQuality = 'high'; sctx.drawImage(img, 0, 0, res, res);
+      ctx.imageSmoothingEnabled = true; ctx.filter = n > 0.02 ? `blur(${(n * 10).toFixed(1)}px) saturate(${(0.6 + 0.4 * p).toFixed(2)})` : 'none';
+      ctx.drawImage(small, 0, 0, W, H); ctx.filter = 'none';
+      if (n > 0.01) {
+        ctx.globalAlpha = Math.min(1, n * 1.08); ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(noises[(frame >> 1) % noises.length], 0, 0, W, H);
+        ctx.globalAlpha = 1;
+      }
+    };
+    const setMeta = (p, typed) => {
+      out('step').textContent = `${Math.round(p * STEPS)}/${STEPS}`;
+      out('noise').textContent = Math.round(Math.pow(1 - p, 1.5) * 100) + '%';
+      out('bar').style.width = (p * 100).toFixed(1) + '%';
+      if (typed === lastTyped) { box.classList.toggle('is-done', p >= 1); return; }
+      lastTyped = typed;
+      out('prompt').innerHTML = `<span class="tr">${escH(tr.slice(0, typed))}</span>${typed >= tr.length ? `<span class="en">→ ${escH(en)}</span>` : '<span class="caret"></span>'}`;
+      box.classList.toggle('is-done', p >= 1);
+    };
+    const loop = (now) => {
+      if (!visible) { raf = 0; return; }
+      frame++;
+      const el = (now - t0) % (TYPE + RUN + HOLD);
+      const typed = Math.min(tr.length, Math.floor((el / TYPE) * tr.length));
+      const p = el < TYPE ? 0 : Math.min(1, (el - TYPE) / RUN);
+      const q = Math.floor(p * STEPS) / STEPS;
+      draw(q); setMeta(q, typed);
+      raf = requestAnimationFrame(loop);
+    };
+    img.onload = () => {
+      if (reduce) { draw(1); setMeta(1, tr.length); return; }
+      draw(0); setMeta(0, 0);
+      new IntersectionObserver(([e]) => {
+        visible = e.isIntersecting;
+        if (visible && !raf) { t0 = performance.now(); raf = requestAnimationFrame(loop); }
+      }, { threshold: 0.3 }).observe(box);
+    };
+  });
+
+  // Önce / sonra sürgüsü
+  $$('[data-ba]').forEach((ba) => {
+    const r = $('input', ba), set = () => ba.style.setProperty('--x', r.value + '%');
+    r.addEventListener('input', () => { ba.classList.add('is-touched'); set(); });
+    set();
+    if (!reduce) {
+      let shown = false;
+      new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting || shown || ba.classList.contains('is-touched')) return;
+        shown = true; const s0 = performance.now();
+        const f = (now) => {
+          if (ba.classList.contains('is-touched')) return;
+          const k = Math.min(1, (now - s0) / 2600);
+          r.value = 50 + Math.sin(k * Math.PI * 2) * 32 * (1 - k * 0.3); set();
+          if (k < 1) requestAnimationFrame(f); else { r.value = 50; set(); }
+        };
+        requestAnimationFrame(f);
+      }, { threshold: 0.6 }).observe(ba);
+    }
+  });
+
+  // Kurulum sihirbazı slaytları
+  $$('[data-wizard]').forEach((wz) => {
+    const imgs = $$('.wizard-frame img', wz), dots = $$('.wizard-dots button', wz);
+    let i = 0, timer = 0, visible = false, hold = 0;
+    const go = (n) => { i = (n + imgs.length) % imgs.length; imgs.forEach((im, k) => im.classList.toggle('is-on', k === i)); dots.forEach((d, k) => d.setAttribute('aria-pressed', k === i)); };
+    const tick = () => { if (visible && !reduce && Date.now() > hold) go(i + 1); };
+    dots.forEach((d, k) => d.addEventListener('click', () => { go(k); hold = Date.now() + 9000; }));
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible && !timer) timer = setInterval(tick, 2600);
+      else if (!visible) { clearInterval(timer); timer = 0; }
+    }, { threshold: 0.4 }).observe(wz);
+  });
+
   /* ── Kopyalama düğmeleri ─────────────────────────────────────── */
   document.addEventListener('click', async (e) => {
     const btn = e.target.closest('.copy, [data-copy], [data-copy-link]');
