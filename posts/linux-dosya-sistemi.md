@@ -1,10 +1,10 @@
 ---
-title: Linux Dosya Sistemi Rehberi
+title: "Linux Dosya Sistemi Rehberi"
+description: "Linux dosya sistemi hiyerarşisi, temel dizinler ve günlük kullanımda işinize yarayacak komutlar."
 date: 2025-03-08
-reading: 14 dk okuma
-tag: Linux
-tags: Linux, Dosya Sistemi, Sistem, Yönetim
-subtitle: Linux dosya sistemi yapısı, komutları ve pratik kullanım örnekleri
+category: Linux
+tags: [Linux, Dosya Sistemi, Terminal]
+cover: /img/blog/linux-dosya-sistemi.jpg
 ---
 
 ## Linux Dosya Sistemi Yapısı
@@ -54,4 +54,3 @@ chown user:group   # Sahiplik değiştir
 ## Sonuç
 
 Linux dosya sistemi, güçlü ve esnek bir yapıya sahiptir.
-

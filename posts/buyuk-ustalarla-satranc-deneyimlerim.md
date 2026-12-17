@@ -1,10 +1,10 @@
 ---
-title: Büyük Ustalarla Satranç Deneyimlerim
+title: "Büyük Ustalarla Satranç Deneyimlerim"
+description: "Pandemi döneminde Anish Giri, Vahap Şanal ve diğer büyük ustalarla oynadığım oyunlar, aldığım dersler ve anılarım."
 date: 2025-03-18
-reading: 12 dk okuma
-tag: Satranç
-tags: Satranç, Turnuva, Büyük Usta, Deneyim
-subtitle: Büyük ustalarla oynadığım oyunlardan öğrendiklerim ve anılarım
+category: Satranç
+tags: [Satranç, Turnuva, Büyük Usta, Deneyim]
+cover: /img/blog/buyuk-ustalarla-satranc.jpg
 ---
 
 Pandemi süreci, sosyal hayatı ciddi şekilde kısıtlarken, satranç dünyasında çevrimiçi oyunların yaygınlaşmasını hızlandırdı. Turnuvaların iptal edilmesi ve kulüp etkinliklerinin askıya alınması, oyuncuların internet üzerinden mücadele etmeye yönelmesine neden oldu. Bu dönemde, satranç platformları büyük bir ivme kazandı ve birçok büyükusta çevrimiçi simultane gösteriler ve dostluk maçları düzenlemeye başladı.

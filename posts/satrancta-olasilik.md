@@ -1,10 +1,10 @@
 ---
-title: Satrançta Olasılık Hesaplamaları
+title: "Satrançta Olasılık Hesaplamaları"
+description: "Bir satranç oyununda kaç farklı olasılık vardır? Shannon sayısından ilk hamlelerin kombinasyonlarına satrancın matematiği."
 date: 2025-03-12
-reading: 10 dk okuma
-tag: Satranç
-tags: Satranç, Matematik, Olasılık, Analiz
-subtitle: Satranç pozisyonlarında olasılık hesaplamaları ve pratik uygulamaları
+category: Satranç
+tags: [Satranç, Matematik, Olasılık]
+cover: /img/blog/satrancta-olasilik.jpg
 ---
 
 Satrançtaki olası hamle kombinasyonu sayısının, evrendeki yıldız sayısından fazla olduğu ya da toplam atom sayısından fazla olduğu söylenir.Öğrenmesi kolay bir oyundur.Bir yıllık tecrübe ve pratikle iyi bir oyuncu olunabilir.

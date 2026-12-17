@@ -1,10 +1,10 @@
 ---
-title: José Raúl Capablanca: Satranç Makinesi
+title: "José Raúl Capablanca: Satranç Makinesi"
+description: "Küba'nın efsanevi dünya şampiyonu Capablanca'nın kariyeri, oyun tarzı ve satranç stratejisine bıraktığı miras."
 date: 2025-03-15
-reading: 15 dk okuma
-tag: Satranç
-tags: Satranç, Capablanca, Tarih, Büyük Usta
-subtitle: Küba'nın efsanevi dünya şampiyonu Capablanca'nın oyun tarzı ve etkisi
+category: Satranç
+tags: [Satranç, Capablanca, Tarih, Büyük Usta]
+cover: /img/blog/capablanca.jpg
 ---
 
 José Raúl Capablanca, satranç tarihinin en büyük oyuncularından biri olarak kabul edilir. Küba doğumlu olan Capablanca, doğal yeteneği ve akıcı oyun tarzı ile satrancın gelişimine büyük katkılarda bulunmuştur. 19 Kasım 1888'de Havana'da doğan Capablanca, küçük yaşlardan itibaren satranca olan ilgisini ve üstün yeteneğini göstermeye başlamıştır. Satranç tahtasında yaptığı hamleler, diğer oyunculara kıyasla inanılmaz bir akıcılık ve sadelik içermekteydi. Pek çok satranç uzmanı, onun oyunlarını "mürekkep gibi akıcı ve hatasız" olarak tanımlamıştır.

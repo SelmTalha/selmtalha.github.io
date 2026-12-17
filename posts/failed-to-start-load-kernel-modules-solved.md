@@ -1,13 +1,11 @@
 ---
-title: "Failed to Start Load Kernel Modules" Hatası Çözümü
+title: "\"Failed to Start Load Kernel Modules\" Hatası Çözümü"
+description: "Linux'ta systemd'nin kernel modüllerini yükleyememesiyle ortaya çıkan hatanın tespiti ve adım adım çözümü."
 date: 2025-03-10
-reading: 6 dk okuma
-tag: Linux
-tags: Linux, Sistem, Hata, Çözüm
-subtitle: Linux sistemlerde kernel modül yükleme hatasının çözüm yöntemleri
+category: Linux
+tags: [Linux, systemd, Kernel, Hata Çözümü]
+cover: /img/blog/kernel-modules.jpg
 ---
-
-# Linux’ta "Failed to Start Load Kernel Modules" Hatasının Çözümü
 
 ## Giriş
 

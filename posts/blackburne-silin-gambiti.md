@@ -1,13 +1,10 @@
 ---
 title: "Blackburne Şilin Gambiti"
-layout: post
-date: 2020-02-26 19:23
-image: "https://selmtalha.github.io/assets/blog/blackburne.png"
-headerImage: true   
-tag: [joseph henry blackburne , kara ölüm , şilin gambiti ,satranç , chess ,chess master , chess history, büyük usta ,mindsport , gameofkings]
+description: "\"Kara Ölüm\" lakaplı Joseph Henry Blackburne'ün kahvehanelerde amatörlere kurduğu tuzak: Şilin Gambiti'nin kökeni, analizi ve örnek oyunlar."
+date: 2020-02-26
 category: Satranç
-tag: Satranç
-author: SelmTalha
+tags: [Satranç, Açılış, Blackburne, Tarih]
+cover: /img/blog/blackburne-silin-gambiti.jpg
 ---
 
 Joseph Henry Blackburne, 10 Aralık 1841'de Manchester, İngiltere'de doğdu. Genç yaşlarda dama oyununda ustalaştı, ancak 1858'de Paul Morphy'nin Avrupa'daki başarılarından etkilenerek satranca yöneldi. Satranç öğrenmeye 17-18 yaşlarında başlamasına rağmen, hızla ilerleyerek 1861'de Manchester Satranç Kulübü'ne katıldı ve kısa sürede kulübün şampiyonu oldu. Kariyeri boyunca İngiliz satrancının önde gelen isimlerinden biri haline geldi ve "Kara Ölüm" lakabıyla tanındı. Ayrıca, simultane ve körleme oyunlardaki yeteneğiyle de dikkat çekti.Aynı zamanda kahvehanelerde amatör rakiplerini yenmek için bulmuş olduğu "Şilin Gambiti" ile de çokça anılmaktadır.
@@ -61,5 +58,3 @@ Onun bu stratejisi, özellikle simultane gösterilerde ve kahvehane oyunlarında
 
 > **J.H Blackburne - Boulaye**
 {: .prompt-info }
-
-

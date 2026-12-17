@@ -1,15 +1,10 @@
 ---
-title: "🎮 SelTCraft Tanıtımı"
-layout: post
-date: 2018-08-09 22:22
-headerImage: false
-projects: true
-hidden: true # don't count this post in blog pagination
-description: "SelTCraft Oyun Tanıtımı"
-category: Projelerim
-author: SelmTalha
-externalLink: false
-img: "img/selcraft.jpg"
+title: "SelTCraft: İlk Oyunumun Hikâyesi"
+description: "GameMaker ile 6 ayda geliştirdiğim, Minecraft'tan ilham alan 2D oyun SelTCraft'ın yapım süreci."
+date: 2018-08-09
+category: Yazılım
+tags: [GameMaker, Oyun Geliştirme, Proje]
+cover: /img/blog/seltcraft.jpg
 ---
 
 Üniversiteye hazırlandığım dönemde başladığım ve bitirmek için herşeyi erteleyip üzerinde yoğunlaştığım 6 aylık game maker tecrübemin meyvesini sizlere sunuyorum.
@@ -38,4 +33,3 @@ Buraya kadar anlattığım herşeyin kısa bir video tanıtımını da aşağıy
 <iframe width="560" height="315" src="https://www.youtube.com/embed/mmWk3dlJ5Pc" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 [SelTCraft - 6.1.0.2](https://github.com/SelmTalha/seltcraft/blob/master/SelTCraft-6.1.0.2.exe?raw=true)
-

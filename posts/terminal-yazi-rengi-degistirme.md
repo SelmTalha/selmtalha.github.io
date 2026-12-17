@@ -1,10 +1,10 @@
 ---
-title: Terminal Yazı Rengi Değiştirme Rehberi
+title: "Terminal Yazı Rengi Değiştirme Rehberi"
+description: ".bashrc ve LS_COLORS ile Linux terminalinde yazı ve arka plan renklerini özelleştirme rehberi."
 date: 2025-03-03
-reading: 7 dk okuma
-tag: Linux
-tags: Linux, Terminal, Renk, Özelleştirme
-subtitle: Linux terminalinde yazı renklerini değiştirme ve özelleştirme yöntemleri
+category: Linux
+tags: [Linux, Terminal, Bash, Özelleştirme]
+cover: /img/blog/terminal-renk.jpg
 ---
 
 Bu yazımda terminal yazı rengini kendi görsel zevkinize göre değiştirebileceğiniz ayarları göstermeye çalışacağım.

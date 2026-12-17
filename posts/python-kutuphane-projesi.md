@@ -1,19 +1,11 @@
 ---
-title: "📚 Kütüphane Projesi"
-layout: post
-date: 2018-09-23 22:10
-headerImage: false
-projects: true
-hidden: true # don't count this post in blog pagination
-description: "Vize Proje Ödevim: Kütüphane projesi"
-category: Projelerim
-author: SelmTalha
-externalLink: false
+title: "Python ile Kütüphane Projesi"
+description: "PyQt5 ve MySQL ile geliştirdiğim ilk veritabanı uygulaması: kullanıcı ve kitap kayıtlarını, teslim sürelerini yöneten bir kütüphane sistemi."
+date: 2018-09-23
+category: Yazılım
+tags: [Python, PyQt5, MySQL, Proje]
+cover: /img/blog/kutuphane-projesi.jpg
 ---
-
-
-
-# Vize için python ile geliştirdiğim ilk database uygulaması !
 
 ## Projenin kısaca tanımı: 
 
@@ -65,5 +57,3 @@ tasarlanmıştır.
 sonrasında mysql bağlantısına geçiş yapılmıştır.
 
 #### Coder: Selim Talha Çağlar
-
-
