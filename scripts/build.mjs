@@ -147,7 +147,7 @@ async function fetchFidm() {
   }
   const base = `https://github.com/${f.repo}/releases`;
   f.tag = 'v' + f.version;
-  f.display = f.tag + (f.label ? ' ' + f.label : '');
+  f.display = f.tag + (f.label === 'LTS' ? ' LTS · Uzun Süreli Destek' : f.label ? ' ' + f.label : '');
   f.setupName = `FIDM-Setup-${f.version}.exe`;
   f.setupUrl = `${base}/download/${f.tag}/${f.setupName}`;
   f.zipUrl = `${base}/latest/download/FIDM-Portable.zip`;
