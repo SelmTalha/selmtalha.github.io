@@ -24,15 +24,15 @@ export default (ctx) => {
       <span>FIDM <span data-fidm-version>v${fidm.version}</span> yayında — Windows için ücretsiz indirme yöneticisi</span>
       ${icon('arrowRight')}
     </a>
-    <p class="hero-kicker mono" data-reveal style="--d:80ms"><span class="status-dot"></span>Merhaba, ben</p>
-    <h1 class="hero-title" aria-label="${esc(site.name)}">
-      <span class="hero-line" data-scramble="Selim Talha">Selim Talha</span>
-      <span class="hero-line hero-line-2" data-scramble="Çağlar.">Çağlar<span class="accent">.</span></span>
+    <p class="hero-kicker mono" data-reveal style="--d:80ms"><span class="status-dot"></span>~/ çevrimiçi</p>
+    <h1 class="hero-title" aria-label="Merhaba, hoş geldin.">
+      <span class="hero-line" data-scramble="Merhaba,">Merhaba,</span>
+      <span class="hero-line hero-line-2" data-scramble="hoş geldin.">hoş geldin<span class="accent">.</span></span>
     </h1>
     <p class="hero-role" data-reveal style="--d:200ms">
       <span class="mono hero-prompt">~/</span><span class="typed" data-typed='["Yazılım geliştirici.","Masaüstü uygulamalar yapıyorum.","Açık kaynağa katkı veriyorum.","Python · Qt · Web · Linux.","Satranç oynuyorum ♞"]'>Yazılım geliştirici.</span><span class="caret" aria-hidden="true"></span>
     </p>
-    <p class="hero-lead" data-reveal style="--d:280ms">Sade, hızlı ve gerçekten işe yarayan yazılımlar geliştiriyorum. Son projem <a href="/fidm/">FIDM</a>: çok bağlantılı indirme, tarayıcı eklentisi ve 4K video desteğiyle Windows için açık kaynak bir indirme yöneticisi.</p>
+    <p class="hero-lead" data-reveal style="--d:280ms">Sade, hızlı ve işe yarayan yazılımlar geliştiriyorum. Son projem: <a href="/fidm/">FIDM</a>.</p>
     <div class="hero-cta" data-reveal style="--d:360ms">
       <a class="btn btn-primary magnetic" href="/fidm/">${icon('download')}<span>FIDM'i indir</span></a>
       <a class="btn btn-ghost magnetic" href="/blog/"><span>Yazılarımı oku</span>${icon('arrowRight')}</a>
@@ -55,18 +55,17 @@ export default (ctx) => {
     <div class="about-grid">
       <figure class="portrait card" data-reveal data-tilt>
         <img src="/img/selim-talha-caglar.jpg" alt="${esc(site.name)} satranç tahtasının başında" width="800" height="1000" loading="lazy" decoding="async">
-        <figcaption class="mono"><span class="status-dot"></span>${esc(site.name)} · ${esc(site.role)}</figcaption>
+        <figcaption class="mono"><span class="status-dot"></span>kod &amp; satranç</figcaption>
       </figure>
       <div class="about-text" data-reveal style="--d:120ms">
-        <p class="lead">Ben <strong>${esc(site.name)}</strong>; bilgisayar programcısıyım. Yazılım geliştirirken her şeyin temelinde <em>sade, anlaşılır ve sürdürülebilir</em> bir yapı kurmaya çalışıyorum.</p>
-        <p>Bir fikri koda dökerken hem teknik hem de düşünsel olarak tutarlı olmasına önem veriyorum. Yeni teknolojileri denerken amacım hep aynı: daha verimli, daha temiz ve gerçekten işe yarayan şeyler üretmek. Açık kaynak kültürünü, birlikte öğrenmeyi ve bilgiyi paylaşmayı değerli buluyorum.</p>
-        <p>Satranç benim için düşünme biçimimi şekillendiren bir alan: sabırlı olmayı, ihtimalleri okumayı ve doğru anda risk almayı öğretiyor. Bu disiplini yazılımda da hissediyorum — bazen en iyi çözüm, doğru zamanda gelen sade bir fikir oluyor.</p>
+        <p class="lead">Ben <strong>Selim</strong>, bilgisayar programcısıyım. Her işte <em>sade, anlaşılır ve sürdürülebilir</em> bir yapı kurmaya çalışıyorum.</p>
+        <p>Açık kaynağı ve bilgiyi paylaşmayı seviyorum. Satranç bana sabrı ve doğru anda risk almayı öğretti; bu disiplini koda da taşıyorum.</p>
         <div class="terminal card" data-terminal>
           <div class="term-bar"><span></span><span></span><span></span><p class="mono">selim@dev: ~</p></div>
           <pre class="term-body mono" aria-label="Terminal"><code></code></pre>
           <script type="application/json" class="term-script">${JSON.stringify([
             ['$ ', 'whoami'],
-            ['', `${site.name.toLowerCase().replace(/ /g, '-')} — ${site.role.toLowerCase()}`],
+            ['', `selim — ${site.role.toLowerCase()}`],
             ['$ ', 'cat ilgi-alanlari.txt'],
             ['', 'masaüstü uygulamalar · araçlar · web · linux · satranç'],
             ['$ ', 'git log --oneline -1 ~/projeler/FIDM'],
@@ -89,7 +88,7 @@ export default (ctx) => {
     <div class="feature-card card" data-reveal>
       <div class="feature-copy">
         <div class="feature-logo"><img src="/img/fidm/fidm.svg" alt="FIDM logosu" width="56" height="56"><div><p class="mono muted">Windows 10 · 11 · MIT</p><p class="feature-ver mono" data-fidm-version>v${fidm.version}</p></div></div>
-        <p class="lead">Ücretsiz ve açık kaynak. Dosya başına 32 bağlantıya kadar hızlı indirme, Chrome/Brave/Edge/Firefox eklentisi, YouTube ve HLS/DASH videolarını kaynağın gerçekten sunduğu kalitelerde indirme.</p>
+        <p class="lead">Windows için ücretsiz ve açık kaynak indirme yöneticisi.</p>
         <ul class="ticks">
           <li>${icon('zap')} Çok bağlantılı, duraklat/devam et, bütünlük kontrolü</li>
           <li>${icon('puzzle')} Videoların üstünde <em>FIDM ile indir</em> düğmesi</li>
@@ -126,9 +125,9 @@ export default (ctx) => {
   <div class="container">
     <div class="pillars">
       ${[
-        ['layers', 'Masaüstü uygulamalar', 'PySide6/Qt ile hızlı, karanlık temalı ve Windows ile bütünleşik uygulamalar; PyInstaller + Inno Setup ile tek tıkla kurulum.'],
-        ['globe', 'Web & ağ', 'HTTP/Range, HLS/DASH, tarayıcı eklentileri ve native messaging: ağ katmanında ayrıntıya inmeyi seviyorum.'],
-        ['terminal', 'Linux & araçlar', 'Terminal, sistem hataları, otomasyon betikleri. Sorunun kökünü bulup kalıcı çözmek.'],
+        ['layers', 'Masaüstü uygulamalar', 'PySide6/Qt ile hızlı, tek tıkla kurulan Windows uygulamaları.'],
+        ['globe', 'Web & ağ', 'HTTP, video akışları ve tarayıcı eklentileri.'],
+        ['terminal', 'Linux & araçlar', 'Terminal, otomasyon ve kalıcı hata çözümleri.'],
       ].map(([i, h, t], k) => `<div class="pillar card" data-reveal style="--d:${k * 90}ms"><span class="pillar-icon">${icon(i)}</span><h3>${h}</h3><p>${t}</p></div>`).join('')}
     </div>
   </div>
@@ -153,7 +152,7 @@ export default (ctx) => {
       <div class="contact-copy">
         <p class="eyebrow mono"><span>05</span> İletişim</p>
         <h2 class="h-xl">Birlikte bir şey<br><span class="grad">inşa edelim.</span></h2>
-        <p class="lead">Bir proje fikri, iş birliği ya da sadece bir satranç maçı için — bana sosyal hesaplarımdan ulaşabilirsin.</p>
+        <p class="lead">Bir proje fikri, iş birliği ya da sadece bir satranç maçı için — bana sosyal medya hesaplarımdan ulaşabilirsin.</p>
       </div>
       <ul class="socials">
         ${site.socials.map((s, i) => `<li data-reveal style="--d:${i * 60}ms"><a class="social" href="${s.url}" target="_blank" rel="noopener me"><span class="social-icon">${icon(s.id)}</span><span class="social-text"><strong>${s.label}</strong><span class="mono">${esc(s.handle)}</span></span>${icon('arrowUpRight', 'i social-arrow')}</a></li>`).join('')}

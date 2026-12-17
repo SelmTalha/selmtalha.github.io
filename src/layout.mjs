@@ -42,7 +42,7 @@ function navHtml(active) {
   <div class="nav-inner">
     <a href="/" class="brand" aria-label="${esc(site.name)} — Ana sayfa">
       <span class="brand-mark" aria-hidden="true"><span>s</span><span>t</span><span class="brand-c">ç</span></span>
-      <span class="brand-name">${esc(site.name)}</span>
+      <span class="brand-name mono">selmtalha</span>
     </a>
     <nav class="nav-links" aria-label="Ana menü">
       <span class="nav-pill" aria-hidden="true"></span>
@@ -74,8 +74,8 @@ function footerHtml(buildTime) {
   <div class="container">
     <div class="footer-top">
       <div class="footer-brand">
-        <p class="footer-name">${esc(site.name)}</p>
-        <p class="footer-sub">${esc(site.role)} · Açık kaynak, sade ve sağlam yazılım.</p>
+        <a href="/" class="brand" aria-label="Ana sayfa"><span class="brand-mark" aria-hidden="true"><span>s</span><span>t</span><span class="brand-c">ç</span></span></a>
+        <p class="footer-sub">Sade, hızlı, sağlam yazılım.</p>
       </div>
       <div class="footer-cols">
         <div>
@@ -100,7 +100,6 @@ function footerHtml(buildTime) {
       <button class="to-top" type="button" data-to-top aria-label="Yukarı çık">${icon('arrowUp')}</button>
     </div>
   </div>
-  <div class="footer-giant" aria-hidden="true">${esc(site.shortName)}</div>
 </footer>`;
 }
 

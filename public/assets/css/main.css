@@ -118,7 +118,7 @@ body.has-pointer .cursor-glow { opacity: 1; }
 .brand:hover .brand-mark { transform: rotate(-8deg) scale(1.06); }
 .brand-mark span { display: inline-block; transition: transform .4s var(--ease-out); }
 .brand:hover .brand-mark span:nth-child(2) { transform: translateY(-2px); }
-.brand-name { font-size: 15px; }
+.brand-name { font-size: 13.5px; color: var(--muted); font-weight: 500; }
 .nav-links { position: relative; display: flex; align-items: center; gap: 2px; margin-inline: auto; }
 .nav-link { position: relative; z-index: 1; padding: 8px 14px; border-radius: 999px; font-size: 14px; color: var(--muted); transition: color .25s; display: inline-flex; align-items: center; gap: 6px; }
 .nav-link:hover, .nav-link.is-active { color: var(--text); }
@@ -605,10 +605,10 @@ figure.code pre { margin: 0; padding: 18px 20px; overflow-x: auto; font: 13.5px/
 .nf .row-btns { justify-content: center; }
 
 /* 9 ─ Alt bilgi & komut paleti ──────────────────────────────────── */
-.footer { position: relative; margin-top: 60px; padding: 80px 0 0; border-top: 1px solid var(--line); overflow: hidden; }
+.footer { position: relative; margin-top: 60px; padding: 70px 0 10px; border-top: 1px solid var(--line); overflow: hidden; }
 .footer-top { display: flex; justify-content: space-between; gap: 50px; flex-wrap: wrap; }
 .footer-name { font-size: 1.35rem; font-weight: 600; letter-spacing: -0.03em; }
-.footer-sub { color: var(--dim); margin-top: 8px; font-size: 14.5px; }
+.footer-sub { color: var(--dim); margin-top: 14px; font-size: 14.5px; }
 .footer-cols { display: flex; gap: clamp(30px, 6vw, 80px); flex-wrap: wrap; }
 .footer-cols div { display: flex; flex-direction: column; gap: 9px; font-size: 14px; }
 .footer-cols a { color: var(--muted); transition: color .2s; width: fit-content; }
