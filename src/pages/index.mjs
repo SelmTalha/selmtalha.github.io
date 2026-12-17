@@ -10,7 +10,7 @@ const stack = [
 ];
 
 export default (ctx) => {
-  const { site, posts, fidm } = ctx;
+  const { site, posts, fidm, photoai } = ctx;
   const latest = posts.slice(0, 3);
   const chips = (list) => list.map(([n, i]) => `<span class="stack-chip">${icon(i)}${esc(n)}</span>`).join('');
   const half = Math.ceil(stack.length / 2);
@@ -19,11 +19,18 @@ export default (ctx) => {
 <section class="hero" id="top">
   <canvas class="hero-canvas" aria-hidden="true"></canvas>
   <div class="container hero-inner">
-    <a class="announce" href="/fidm/" data-reveal>
-      <span class="announce-tag">Yeni</span>
-      <span>FIDM <span data-fidm-version>v${fidm.version}</span> yayında — Windows için ücretsiz indirme yöneticisi</span>
-      ${icon('arrowRight')}
-    </a>
+    <div class="announce-stack">
+      <a class="announce announce-pai" href="/photoai/" data-reveal>
+        <span class="announce-tag">Yeni</span>
+        <span>Photo AI <span data-pai-version>v${photoai.version}</span> yayında — kendi ekran kartında çalışan yapay zekâ fotoğraf stüdyosu</span>
+        ${icon('arrowRight')}
+      </a>
+      <a class="announce" href="/fidm/" data-reveal style="--d:60ms">
+        <span class="announce-tag">Yeni</span>
+        <span>FIDM <span data-fidm-version>v${fidm.version}</span> yayında — Windows için ücretsiz indirme yöneticisi</span>
+        ${icon('arrowRight')}
+      </a>
+    </div>
     <p class="hero-kicker mono" data-reveal style="--d:80ms"><span class="status-dot"></span>~/ çevrimiçi</p>
     <h1 class="hero-title" aria-label="Merhaba, hoş geldin.">
       <span class="hero-line" data-scramble="Merhaba,">Merhaba,</span>

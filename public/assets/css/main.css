@@ -236,6 +236,10 @@ a.chip:hover { background: rgba(var(--accent-rgb), .14); }
 .announce:hover { border-color: rgba(var(--accent-rgb), .45); background: rgba(var(--accent-rgb), .06); }
 .announce .i { width: 15px; height: 15px; color: var(--muted); transition: transform .35s var(--ease-out); }
 .announce:hover .i { transform: translateX(3px); color: var(--accent); }
+.announce-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-bottom: 34px; }
+.announce-stack .announce { margin-bottom: 0; }
+.announce-pai { --accent: #a99bff; --accent-rgb: 139, 124, 255; --ink: #0d0920; }
+.announce-pai .announce-tag { background: linear-gradient(100deg, #a99bff, #ffcf6b); }
 .announce-tag { padding: 3px 9px; border-radius: 999px; background: var(--accent); color: var(--ink); font: 600 11.5px var(--mono); }
 .hero-kicker { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--muted); margin-bottom: 18px; }
 .hero-title { font-size: clamp(3.3rem, 12.5vw, 10.5rem); font-weight: 650; letter-spacing: -0.065em; line-height: .88; margin-left: -0.05em; }
