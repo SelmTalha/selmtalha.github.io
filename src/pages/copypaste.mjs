@@ -6,7 +6,7 @@ const features = [
   ['copy', 'Her kopyayı yakalar', 'Ctrl+C, sağ tık → Kopyala, ekran alıntısı ya da dosya: panoya giren her şey Metin, Bağlantı, Görsel, Video ve Dosya bölümlerine ayrılır.', true],
   ['refresh', 'Orijinalini geri verir', 'Eski bir öğeyi yeniden panoya koy ya da farklı kaydet. Asıl dosya silinmiş olsa bile kopyası durur.'],
   ['code', 'Altında git var', 'Geçmiş, bilgisayarındaki gerçek bir git deposunda tutulur. Çöpe attığın öğe git geçmişinden geri gelir.'],
-  ['puzzle', 'Chrome eklentisi', 'Kopyaladığını sayfa adresiyle kaydeder; sağ tıkla görsel ve video ekler. Uygulama kapalıysa bekletir, açılınca gönderir.'],
+  ['puzzle', 'Chrome eklentisi', 'Tüm geçmişini tarayıcıda canlı gösterir, tek tıkla yeniden kopyalatır. Kopyaladığını sayfa adresiyle kaydeder; sağ tıkla görsel ve video ekler.'],
   ['calendar', 'Kendini temizler', 'Varsayılan 3 gün saklar. Süreyi ve günlük temizlik saatini sen seçersin; sabitlediklerin silinmez.'],
   ['gauge', 'Boyut uyarısı', 'Depo sınırı aşınca haber verir, neyin ne kadar yer tuttuğunu gösterir ve yer açmayı önerir.'],
   ['lock', 'Yerel kalır', 'Hesap yok, telemetri yok. Eklentiyle konuşan sunucu yalnızca kendi bilgisayarından erişilebilir ve onayını ister.'],
@@ -14,8 +14,9 @@ const features = [
 ];
 
 const themes = [
-  ['neon', 'Neon Yeşil', 'Siyaha yakın zemin, parlak yeşil vurgular, köşesi kesik kartlar ve ikaz şeritleri.'],
+  ['neon', 'Neon Yeşil', 'Siyaha yakın zemin, neon yeşili vurgular, köşesi kesik kartlar ve ikaz şeritleri.'],
   ['yilbasi', 'Yılbaşı', 'Gece yeşili zemin, kırmızı ve altın vurgular, ışık dizisi ve karlı kart üstleri.'],
+  ['sonbahar', 'Sonbahar', 'Koyu toprak tonları, turuncu ışık ve yaprak biçimli köşeler.'],
   ['koyu', 'Koyu', 'Göz yormayan, sakin koyu görünüm.'],
   ['acik', 'Açık', 'Gündüz için ferah ve net görünüm. Sistem seçeneği Windows temanı izler.'],
 ];
@@ -102,7 +103,7 @@ export default ({ site, copypaste: cp }) => {
         <ul class="ticks">${['1, 3, 7, 30 gün, süresiz ya da özel süre', 'Türlere göre kullanım dökümü', 'Silmeden önce öğe sayısı ve boyut önizlemesi'].map((t) => `<li>${icon('check')}${t}</li>`).join('')}</ul>
       </div>
       <div class="show-media" data-reveal style="--d:120ms">
-        <div class="window"><div class="window-bar"><span></span><span></span><span></span></div><img src="/img/copypaste/ayarlar.webp" alt="Depolama ve temizlik ayarları" width="1000" height="1159" loading="lazy" decoding="async"></div>
+        <div class="window"><div class="window-bar"><span></span><span></span><span></span></div><img src="/img/copypaste/ayarlar.webp" alt="Depolama ve temizlik ayarları" width="1000" height="1132" loading="lazy" decoding="async"></div>
       </div>
     </div>
   </div>
@@ -128,7 +129,7 @@ export default ({ site, copypaste: cp }) => {
         <ol>
           <li>CopyPaste'te <strong>Ayarlar → Bağlı eklentiler → Eklentiyi indir</strong>'e tıkla ve yeri seç. Ya da <a href="${cp.extUrl}" rel="nofollow">zip olarak indir</a> ve bir klasöre çıkar.</li>
           <li><code>chrome://extensions</code> sayfasında <strong>Geliştirici modu</strong>'nu aç, <strong>Paketlenmemiş öğe yükle</strong>'ye tıkla ve bu klasörü seç. Klasörü sonradan silme.</li>
-          <li>Eklentide <strong>Bağlan</strong>'a bas, uygulamadaki onayı kabul et ve açık sekmeleri yenile.</li>
+          <li>Eklentide <strong>Bağlan</strong>'a bas, uygulamadaki onayı kabul et.</li>
         </ol>
       </div>
     </div>
