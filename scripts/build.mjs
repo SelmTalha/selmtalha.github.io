@@ -217,6 +217,7 @@ async function fetchCopypaste() {
   const base = `https://github.com/${f.repo}/releases`;
   f.tag = 'v' + f.version;
   f.setupName = `CopyPaste-Setup-${f.version}.exe`;
+  f.extUrl = `${base}/download/${f.tag}/CopyPaste-Eklenti-${f.version}.zip`;
   f.setupUrl = `${base}/download/${f.tag}/${f.setupName}`;
   f.sumsUrl = `${base}/latest/download/SHA256SUMS.txt`;
   f.releasesUrl = `${base}/latest`;

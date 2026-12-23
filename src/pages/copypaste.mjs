@@ -51,7 +51,7 @@ export default ({ site, copypaste: cp }) => {
     </div>
     <div class="dl-alt" data-reveal style="--d:360ms">
       <a href="${cp.releasesUrl}" target="_blank" rel="noopener">${icon('list')}Tüm sürümler</a>
-      <a href="#eklenti">${icon('puzzle')}Chrome eklentisi</a>
+      <a href="${cp.extUrl}" rel="nofollow">${icon('puzzle')}Chrome eklentisini indir (.zip)</a>
     </div>
     <div class="fidm-shot">
       <div class="window">
@@ -126,8 +126,8 @@ export default ({ site, copypaste: cp }) => {
       <div id="eklenti" data-reveal style="--d:80ms">
         <h3 class="h-sm">Chrome eklentisi</h3>
         <ol>
-          <li>CopyPaste'te <strong>Ayarlar → Bağlı eklentiler → Yolu kopyala</strong>'ya tıkla.</li>
-          <li><code>chrome://extensions</code> sayfasında <strong>Geliştirici modu</strong>'nu aç, <strong>Paketlenmemiş öğe yükle</strong>'ye tıkla, yolu yapıştır ve klasörü seç.</li>
+          <li>CopyPaste'te <strong>Ayarlar → Bağlı eklentiler → Eklentiyi indir</strong>'e tıkla ve yeri seç. Ya da <a href="${cp.extUrl}" rel="nofollow">zip olarak indir</a> ve bir klasöre çıkar.</li>
+          <li><code>chrome://extensions</code> sayfasında <strong>Geliştirici modu</strong>'nu aç, <strong>Paketlenmemiş öğe yükle</strong>'ye tıkla ve bu klasörü seç. Klasörü sonradan silme.</li>
           <li>Eklentide <strong>Bağlan</strong>'a bas, uygulamadaki onayı kabul et ve açık sekmeleri yenile.</li>
         </ol>
       </div>
