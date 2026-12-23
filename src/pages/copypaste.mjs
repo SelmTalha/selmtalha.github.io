@@ -9,7 +9,8 @@ const features = [
   ['puzzle', 'Chrome eklentisi', 'Kopyaladığını sayfa adresiyle kaydeder; sağ tıkla görsel ve video ekler. Uygulama kapalıysa bekletir, açılınca gönderir.'],
   ['calendar', 'Kendini temizler', 'Varsayılan 3 gün saklar. Süreyi ve günlük temizlik saatini sen seçersin; sabitlediklerin silinmez.'],
   ['gauge', 'Boyut uyarısı', 'Depo sınırı aşınca haber verir, neyin ne kadar yer tuttuğunu gösterir ve yer açmayı önerir.'],
-  ['lock', 'Yerel kalır', 'Hesap yok, telemetri yok. Eklentiyle konuşan sunucu yalnızca kendi bilgisayarından erişilebilir ve onayını ister.', true],
+  ['lock', 'Yerel kalır', 'Hesap yok, telemetri yok. Eklentiyle konuşan sunucu yalnızca kendi bilgisayarından erişilebilir ve onayını ister.'],
+  ['download', 'Kendini günceller', 'Yeni sürüm çıkınca haber verir; Güncelleme sekmesinden indirip kurarsın. Geçmişin ve ayarların korunur.'],
 ];
 
 const themes = [
@@ -23,6 +24,7 @@ const faq = [
   ['Parolalarımı da kaydeder mi?', '<p>Parola yöneticilerinin “geçmişe alma” işaretiyle kopyaladıkları kaydedilmez. Bu işareti koymayan programlardan kopyaladığın parolalar <strong>kaydedilir</strong>; öyle anlarda yakalamayı tek tıkla duraklatabilirsin. Depo şifreli değildir, Windows hesabına erişen biri okuyabilir.</p>'],
   ['Windows SmartScreen uyarı veriyor, neden?', '<p>Kurulum dosyası kod imzalı değil. <strong>Ek bilgi → Yine de çalıştır</strong> ile devam edebilir, dosyanın SHA-256 değerini yukarıdaki değerle karşılaştırabilirsin.</p>'],
   ['Ne kadar yer kaplar?', '<p>İçerik hem dosya hem git nesnesi olarak durduğu için görsel ve videolar yaklaşık iki kat yer tutar. Otomatik temizlik ikisini de siler. 200 MB\'tan (ayarlanabilir) büyük dosyaların yalnızca konumu kaydedilir.</p>'],
+  ['Nasıl güncellerim?', '<p>1.2 ve sonrasında uygulamadaki <strong>Güncelleme</strong> sekmesinden. 1.0 ya da 1.1 kuruluysa yeni kurulum dosyasını bir kez üzerine kurman yeterli; geçmişin korunur.</p>'],
   ['YouTube videolarını kaydeder mi?', '<p>Hayır. Akış videoları bağlantı olarak kaydedilir. Doğrudan dosya olarak sunulan videolar sağ tıkla eklenebilir.</p>'],
   ['Kaldırınca geçmişim silinir mi?', '<p>Hayır. Uygulamayı <strong>Ayarlar → Uygulamalar</strong>\'dan kaldırınca geçmişin <code>%APPDATA%\\CopyPaste</code> klasöründe kalır; istemiyorsan klasörü sil.</p>'],
 ];
@@ -124,8 +126,8 @@ export default ({ site, copypaste: cp }) => {
       <div id="eklenti" data-reveal style="--d:80ms">
         <h3 class="h-sm">Chrome eklentisi</h3>
         <ol>
-          <li>CopyPaste'te <strong>Ayarlar → Bağlı eklentiler → Eklenti klasörünü aç</strong>'a tıkla ve klasörün yolunu kopyala.</li>
-          <li><code>chrome://extensions</code> sayfasında <strong>Geliştirici modu</strong>'nu aç, <strong>Paketlenmemiş öğe yükle</strong> ile bu klasörü seç.</li>
+          <li>CopyPaste'te <strong>Ayarlar → Bağlı eklentiler → Yolu kopyala</strong>'ya tıkla.</li>
+          <li><code>chrome://extensions</code> sayfasında <strong>Geliştirici modu</strong>'nu aç, <strong>Paketlenmemiş öğe yükle</strong>'ye tıkla, yolu yapıştır ve klasörü seç.</li>
           <li>Eklentide <strong>Bağlan</strong>'a bas, uygulamadaki onayı kabul et ve açık sekmeleri yenile.</li>
         </ol>
       </div>
