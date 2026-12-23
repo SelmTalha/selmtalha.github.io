@@ -22,7 +22,7 @@ export default (ctx) => {
     <div class="announce-stack">
       <a class="announce announce-cpaste" href="/copypaste/" data-reveal>
         <span class="announce-tag">Yeni</span>
-        <span>CopyPaste ${copypaste.tag} yayında — kopyaladığın her şeyin geri alınabilir geçmişi</span>
+        <span>CopyPaste ${copypaste.label} yayında — kopyalama geçmişi ve Site Galerisi</span>
         ${icon('arrowRight')}
       </a>
       <a class="announce announce-pai" href="/photoai/" data-reveal>

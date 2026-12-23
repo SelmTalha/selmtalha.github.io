@@ -216,6 +216,7 @@ async function fetchCopypaste() {
   }
   const base = `https://github.com/${f.repo}/releases`;
   f.tag = 'v' + f.version;
+  f.label = f.tag + (/^1\.5\./.test(f.version) ? ' LTS' : ''); // uzun süre desteklenen seri
   f.setupName = `CopyPaste-Setup-${f.version}.exe`;
   f.extUrl = `${base}/download/${f.tag}/CopyPaste-Eklenti-${f.version}.zip`;
   f.setupUrl = `${base}/download/${f.tag}/${f.setupName}`;

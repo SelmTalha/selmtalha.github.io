@@ -56,9 +56,9 @@ export default {
   // CopyPaste: derleme sırasında GitHub'dan son sürüm okunur; okunamazsa bu değerler kullanılır.
   copypaste: {
     repo: 'SelmTalha/CopyPaste',
-    version: '1.3.0',
-    setupSize: 114553328,
-    setupSha256: '14af30eba22f6db8e30341ddfb508a1f21c3fbd2bbda5cb22b0e23c61b62ad3f',
+    version: '1.5.0',
+    setupSize: 113782360,
+    setupSha256: 'aed289d6cd812324fa3a2c6ae60220662ce54ce48177e33a0da693c7313a170f',
     publishedAt: '2026-12-23',
   },
 
