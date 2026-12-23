@@ -10,7 +10,7 @@ const stack = [
 ];
 
 export default (ctx) => {
-  const { site, posts, fidm, photoai } = ctx;
+  const { site, posts, fidm, photoai, copypaste } = ctx;
   const latest = posts.slice(0, 3);
   const chips = (list) => list.map(([n, i]) => `<span class="stack-chip">${icon(i)}${esc(n)}</span>`).join('');
   const half = Math.ceil(stack.length / 2);
@@ -20,6 +20,11 @@ export default (ctx) => {
   <canvas class="hero-canvas" aria-hidden="true"></canvas>
   <div class="container hero-inner">
     <div class="announce-stack">
+      <a class="announce announce-cpaste" href="/copypaste/" data-reveal>
+        <span class="announce-tag">Yeni</span>
+        <span>CopyPaste ${copypaste.tag} yayında — kopyaladığın her şeyin geri alınabilir geçmişi</span>
+        ${icon('arrowRight')}
+      </a>
       <a class="announce announce-pai" href="/photoai/" data-reveal>
         <span class="announce-tag">Yeni</span>
         <span>Photo AI <span data-pai-version>v${photoai.version}</span> yayında — kendi ekran kartında çalışan yapay zekâ fotoğraf stüdyosu</span>
@@ -39,7 +44,7 @@ export default (ctx) => {
     <p class="hero-role" data-reveal style="--d:200ms">
       <span class="mono hero-prompt">~/</span><span class="typed" data-typed='["Yazılım geliştirici.","Masaüstü uygulamalar yapıyorum.","Açık kaynağa katkı veriyorum.","Python · Qt · Web · Linux.","Satranç oynuyorum ♞"]'>Yazılım geliştirici.</span><span class="caret" aria-hidden="true"></span>
     </p>
-    <p class="hero-lead" data-reveal style="--d:280ms">Sade, hızlı ve işe yarayan yazılımlar geliştiriyorum. Son projem: <a href="/fidm/">FIDM</a>.</p>
+    <p class="hero-lead" data-reveal style="--d:280ms">Sade, hızlı ve işe yarayan yazılımlar geliştiriyorum. Son projem: <a href="/copypaste/">CopyPaste</a>.</p>
     <div class="hero-cta" data-reveal style="--d:360ms">
       <a class="btn btn-primary magnetic" href="/fidm/">${icon('download')}<span>FIDM'i indir</span></a>
       <a class="btn btn-ghost magnetic" href="/blog/"><span>Yazılarımı oku</span>${icon('arrowRight')}</a>

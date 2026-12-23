@@ -192,6 +192,39 @@ async function fetchPhotoai() {
   return f;
 }
 
+// ── GitHub'dan CopyPaste sürümü ─────────────────────────────────
+async function fetchCopypaste() {
+  const f = { ...site.copypaste, stars: null, live: false };
+  const headers = { 'User-Agent': 'selmtalha-site-build', Accept: 'application/vnd.github+json' };
+  if (process.env.GITHUB_TOKEN) headers.Authorization = 'Bearer ' + process.env.GITHUB_TOKEN;
+  try {
+    const ctl = AbortSignal.timeout(8000);
+    const [rel, repo] = await Promise.all([
+      fetch(`https://api.github.com/repos/${f.repo}/releases/latest`, { headers, signal: ctl }).then((r) => (r.ok ? r.json() : null)),
+      fetch(`https://api.github.com/repos/${f.repo}`, { headers, signal: ctl }).then((r) => (r.ok ? r.json() : null)),
+    ]);
+    if (rel?.tag_name) {
+      f.version = rel.tag_name.replace(/^v/, '');
+      f.publishedAt = rel.published_at.slice(0, 10);
+      const setup = rel.assets.find((a) => /^CopyPaste-Setup-.*\.exe$/i.test(a.name));
+      if (setup) { f.setupSize = setup.size; f.setupSha256 = (setup.digest || '').replace(/^sha256:/, '') || f.setupSha256; }
+      f.live = true;
+    }
+    if (repo) f.stars = repo.stargazers_count;
+  } catch (e) {
+    console.warn('  ! GitHub API (CopyPaste) okunamadı, config değerleri kullanılıyor:', e.message);
+  }
+  const base = `https://github.com/${f.repo}/releases`;
+  f.tag = 'v' + f.version;
+  f.setupName = `CopyPaste-Setup-${f.version}.exe`;
+  f.setupUrl = `${base}/download/${f.tag}/${f.setupName}`;
+  f.sumsUrl = `${base}/latest/download/SHA256SUMS.txt`;
+  f.releasesUrl = `${base}/latest`;
+  f.repoUrl = `https://github.com/${f.repo}`;
+  f.mb = (n) => (n / 1048576).toFixed(0) + ' MB';
+  return f;
+}
+
 // ── derleme ────────────────────────────────────────────────────
 async function build() {
   fs.rmSync(OUT, { recursive: true, force: true });
@@ -208,6 +241,7 @@ async function build() {
     buildTime: now.toISOString().slice(0, 16).replace('T', ' ') + ' UTC',
     fidm: await fetchFidm(),
     photoai: await fetchPhotoai(),
+    copypaste: await fetchCopypaste(),
     projects: JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/projects.json'), 'utf8')),
   };
 
@@ -272,6 +306,7 @@ async function build() {
     { k: 'Bölüm', t: 'Hakkımda', u: '/#hakkimda' }, { k: 'Bölüm', t: 'İletişim', u: '/#iletisim' },
     { k: 'İndir', t: `FIDM ${ctx.fidm.version} — Setup (.exe)`, u: ctx.fidm.setupUrl },
     { k: 'İndir', t: `Photo AI ${ctx.photoai.version} — Setup (.exe)`, u: ctx.photoai.setupUrl },
+    { k: 'İndir', t: `CopyPaste ${ctx.copypaste.version} — Setup (.exe)`, u: ctx.copypaste.setupUrl },
     ...posts.map((p) => ({ k: p.category, t: p.title, u: p.url, d: p.description, g: p.tags.join(' ') })),
   ]));
 

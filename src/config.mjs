@@ -16,7 +16,7 @@ export default {
     "Selim Talha Çağlar'ın kişisel sitesi. Yazılım geliştirici; açık kaynak FIDM indirme yöneticisinin geliştiricisi. Python, masaüstü uygulamalar, web, Linux ve satranç üzerine yazılar.",
   keywords: [
     'Selim Talha Çağlar', 'Selim Talha Caglar', 'Selim Talha', 'SelmTalha',
-    'yazılım geliştirici', 'FIDM', 'Photo AI', 'Free Internet Download Manager', 'Python', 'blog', 'Linux', 'satranç',
+    'yazılım geliştirici', 'FIDM', 'Photo AI', 'CopyPaste', 'Free Internet Download Manager', 'Python', 'blog', 'Linux', 'satranç',
   ],
   ogImage: '/og.png',
   themeColor: '#08090b',
@@ -35,6 +35,7 @@ export default {
     { id: 'home',     label: 'Ana Sayfa', href: '/' },
     { id: 'fidm',     label: 'FIDM',      href: '/fidm/', badge: true },
     { id: 'photoai',  label: 'Photo AI',  href: '/photoai/', badge: true },
+    { id: 'copypaste', label: 'CopyPaste', href: '/copypaste/', badge: true },
     { id: 'projects', label: 'Projeler',  href: '/projeler/' },
     { id: 'blog',     label: 'Blog',      href: '/blog/' },
     { id: 'about',    label: 'Hakkımda',  href: '/#hakkimda' },
@@ -50,6 +51,15 @@ export default {
     zipSize: 82485242,
     setupSha256: 'c1b55070f7dda778a2cb4f504ed106fb3196de13dcdc569543e10807de5ddbb2',
     publishedAt: '2026-12-17',
+  },
+
+  // CopyPaste: derleme sırasında GitHub'dan son sürüm okunur; okunamazsa bu değerler kullanılır.
+  copypaste: {
+    repo: 'SelmTalha/CopyPaste',
+    version: '1.1.0',
+    setupSize: 114200868,
+    setupSha256: '5e118fffb7fedc1b6225721ac4e6e29dc14896e0684cd03e95fa578fb9fb327a',
+    publishedAt: '2026-12-23',
   },
 
   // Photo AI: derleme sırasında GitHub'dan son sürüm okunur; okunamazsa bu değerler kullanılır.
