@@ -72,32 +72,20 @@
       "href": "/"
     },
     {
-      "id": "fidm",
-      "label": "FIDM",
-      "href": "/fidm/",
-      "badge": true
-    },
-    {
-      "id": "photoai",
-      "label": "Photo AI",
-      "href": "/photoai/",
-      "badge": true
-    },
-    {
-      "id": "copypaste",
-      "label": "CopyPaste",
-      "href": "/copypaste/",
-      "badge": true
-    },
-    {
       "id": "projects",
       "label": "Projeler",
-      "href": "/projeler/"
+      "href": "/projeler/",
+      "badge": true
     },
     {
       "id": "blog",
       "label": "Blog",
       "href": "/blog/"
+    },
+    {
+      "id": "galeri",
+      "label": "Galeri",
+      "href": "/galeri/"
     },
     {
       "id": "about",
