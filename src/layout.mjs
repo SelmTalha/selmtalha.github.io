@@ -1,5 +1,6 @@
 // Tüm sayfaların ortak iskeleti: <head>, SEO, menü, alt bilgi, komut paleti.
 import site from './config.mjs';
+import { temaCss } from './ortak.mjs';
 import { icon } from './icons.mjs';
 
 export const esc = (s = '') =>
@@ -24,7 +25,9 @@ export const personLd = () => ({
   sameAs: site.socials.map((s) => s.url).concat(['https://github.com/SelmTalha/FIDM']),
 });
 
-function navHtml(active) {
+function navHtml(active, path) {
+  // kendi menü kimliği olmayan sayfa, adresinden bulunur
+  active ||= site.nav.find((n) => n.href === path)?.id;
   const links = site.nav
     .map(
       (n) =>
@@ -34,7 +37,7 @@ function navHtml(active) {
   const mobile = site.nav
     .map(
       (n, i) =>
-        `<a href="${n.href}" class="m-link" style="--i:${i}"><span class="m-idx">0${i + 1}</span>${esc(n.label)}${icon('arrowUpRight', 'i m-arrow')}</a>`
+        `<a href="${n.href}" class="m-link" style="--i:${i}"><span class="m-idx">${String(i + 1).padStart(2, '0')}</span>${esc(n.label)}${icon('arrowUpRight', 'i m-arrow')}</a>`
     )
     .join('');
   return `
@@ -75,7 +78,7 @@ function footerHtml(buildTime) {
     <div class="footer-top">
       <div class="footer-brand">
         <a href="/" class="brand" aria-label="Ana sayfa"><span class="brand-mark" aria-hidden="true"><span>s</span><span>t</span><span class="brand-c">ç</span></span></a>
-        <p class="footer-sub">Sade, hızlı, sağlam yazılım.</p>
+        <p class="footer-sub">${esc(site.footerSub)}</p>
       </div>
       <div class="footer-cols">
         <div>
@@ -185,7 +188,7 @@ ${(o.tags || []).map((t) => `<meta property="article:tag" content="${esc(t)}">`)
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400..600&display=swap">
 <link rel="stylesheet" href="/assets/css/main.css?v=${ctx.hash}">
-${o.head || ''}
+${ctx.themeCss ? `<style id="site-tema">${ctx.themeCss}</style>\n` : ''}${o.theme ? `<style id="sayfa-tema">${temaCss(o.theme, true)}</style>\n` : ''}${o.head || ''}
 <script>document.documentElement.classList.replace('no-js','js')</script>
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })}</script>
 </head>
@@ -193,7 +196,7 @@ ${o.head || ''}
 <a class="skip" href="#main">İçeriğe geç</a>
 <div class="bg-layers" aria-hidden="true"><div class="bg-grid"></div><div class="bg-glow"></div><div class="grain"></div></div>
 <div class="cursor-glow" aria-hidden="true"></div>
-${navHtml(o.active)}
+${navHtml(o.active, o.path)}
 <main id="main">
 ${o.body}
 </main>

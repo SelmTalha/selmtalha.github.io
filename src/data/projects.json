@@ -1,1 +1,60 @@
-[]
+[
+  {
+    "description": "Ücretsiz ve açık kaynak indirme yöneticisi. Dosyaları çok bağlantıyla hızlı indirir, tarayıcı eklentisiyle YouTube ve HLS/DASH videolarını 4K'ya kadar yakalar.",
+    "title": "FIDM",
+    "badge": "v{{fidm.version}} {{fidm.label}} · Windows",
+    "tags": [
+      "Çok bağlantılı indirme",
+      "Tarayıcı eklentisi",
+      "4K video",
+      "Zamanlayıcı"
+    ],
+    "url": "/fidm/",
+    "button": "İncele",
+    "url2": "{{fidm.setupUrl}}",
+    "button2": "İndir · {{fidm.setupMb}}",
+    "logo": "/img/fidm/fidm.svg",
+    "image": "/img/fidm/downloads.png",
+    "color": "#a6ff4d",
+    "color2": "#34e3a1",
+    "wide": true
+  },
+  {
+    "description": "Kendi ekran kartında çalışan, katmanlı yapay zekâ fotoğraf düzenleyici. İstemden görsel üret, yüz değiştir, arka planı kaldır.",
+    "title": "Photo AI",
+    "badge": "v{{photoai.version}} · Windows",
+    "tags": [
+      "SDXL",
+      "Yüz değiştirme",
+      "Katmanlar",
+      "Çevrimdışı"
+    ],
+    "url": "/photoai/",
+    "button": "İncele",
+    "url2": "{{photoai.setupUrl}}",
+    "button2": "İndir · {{photoai.setupMb}}",
+    "logo": "/img/photoai/photoai.svg",
+    "image": "/img/photoai/generate.jpg",
+    "color": "#b3a4ff",
+    "color2": "#ffcf6b"
+  },
+  {
+    "description": "Kopyaladığın her şeyin yerel geçmişi. Metin, bağlantı, görsel ve dosyaları bilgisayarında saklar, web sayfalarını arşivler.",
+    "title": "CopyPaste",
+    "badge": "{{copypaste.label}} · Windows",
+    "tags": [
+      "Kopyalama geçmişi",
+      "Site arşivi",
+      "Chrome eklentisi",
+      "Temalar"
+    ],
+    "url": "/copypaste/",
+    "button": "İncele",
+    "url2": "{{copypaste.setupUrl}}",
+    "button2": "İndir · {{copypaste.setupMb}}",
+    "logo": "/img/copypaste/copypaste.svg",
+    "image": "/img/copypaste/ana.webp",
+    "color": "#6fb1ff",
+    "color2": "#a08bff"
+  }
+]

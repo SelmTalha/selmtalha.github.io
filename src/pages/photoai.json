@@ -1,0 +1,93 @@
+{
+  "path": "/photoai/",
+  "title": "Photo AI — Yerel Yapay Zekâ Fotoğraf Stüdyosu (Windows) | Selim Talha Çağlar",
+  "ogTitle": "Photo AI — katmanlı yapay zekâ fotoğraf stüdyosu",
+  "description": "Photo AI: Windows için ücretsiz, açık kaynak, katmanlı yapay zekâ fotoğraf düzenleyici. Kendi ekran kartında SDXL (Fooocus) ile görsel üretimi, FaceFusion ile yüz değiştirme, arka plan kaldırma, LoRA, galeri ve Model Yöneticisi.",
+  "keywords": [
+    "Photo AI",
+    "yapay zekâ fotoğraf",
+    "SDXL",
+    "Fooocus",
+    "FaceFusion",
+    "yüz değiştirme",
+    "yerel yapay zekâ",
+    "görsel üretme",
+    "Windows",
+    "açık kaynak",
+    "Selim Talha Çağlar"
+  ],
+  "image": "/img/photoai/generate.jpg",
+  "active": "photoai",
+  "bodyClass": "page-fidm page-pai",
+  "wrap": "fidm pai",
+  "priority": "0.9",
+  "jsonld": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "{{site.url}}/photoai/#app",
+      "name": "Photo AI",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Windows 10, Windows 11",
+      "softwareVersion": "{{photoai.version}}",
+      "datePublished": "{{photoai.publishedAt}}",
+      "fileSize": "{{photoai.setupMb}}",
+      "downloadUrl": "{{photoai.setupUrl}}",
+      "installUrl": "{{photoai.releasesUrl}}",
+      "url": "{{site.url}}/photoai/",
+      "sameAs": "{{photoai.repoUrl}}",
+      "license": "https://opensource.org/licenses/MIT",
+      "inLanguage": "tr",
+      "image": "{{site.url}}/img/photoai/generate.jpg",
+      "screenshot": [
+        "{{site.url}}/img/photoai/generate.jpg",
+        "{{site.url}}/img/photoai/edit.jpg",
+        "{{site.url}}/img/photoai/faceswap.jpg",
+        "{{site.url}}/img/photoai/gallery.jpg"
+      ],
+      "description": "Windows için ücretsiz ve açık kaynak, katmanlı yapay zekâ fotoğraf düzenleyici: yerel SDXL üretimi, yüz değiştirme, arka plan kaldırma ve Model Yöneticisi.",
+      "featureList": [
+        "Yerel SDXL üretimi",
+        "Türkçe istem",
+        "Kalite profilleri",
+        "LoRA stüdyosu",
+        "Katmanlı üretim",
+        "Yapay zekâ araçları",
+        "Yüz değiştirme",
+        "Elle düzenleme",
+        "Renk ve ışık",
+        "Galeri stüdyosu",
+        "Görselden istem",
+        "İsteğe bağlı Gemini",
+        "Kullanım ve maliyet",
+        "MCP sunucusu",
+        ".pai projeleri",
+        "Model Yöneticisi"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "TRY"
+      },
+      "author": {
+        "@id": "{{site.url}}/#person"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Ana Sayfa",
+          "item": "{{site.url}}/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Photo AI",
+          "item": "{{site.url}}/photoai/"
+        }
+      ]
+    }
+  ]
+}

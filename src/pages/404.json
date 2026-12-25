@@ -1,0 +1,7 @@
+{
+  "path": "/404.html",
+  "out": "404.html",
+  "title": "Sayfa bulunamadı — {{site.name}}",
+  "description": "Aradığın sayfa taşınmış ya da hiç var olmamış olabilir.",
+  "noindex": true
+}

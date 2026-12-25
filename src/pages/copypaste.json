@@ -1,0 +1,82 @@
+{
+  "path": "/copypaste/",
+  "title": "CopyPaste — Kopyalama Geçmişi (Windows) | Selim Talha Çağlar",
+  "ogTitle": "CopyPaste — Kopyalama geçmişi ve site arşivi",
+  "description": "CopyPaste: Windows için ücretsiz, açık kaynak kopyalama geçmişi. Metin, bağlantı, görsel, video ve dosyaları kendi bilgisayarında saklar, web sayfalarını arşivler; Chrome eklentisi, otomatik temizlik ve temalar.",
+  "keywords": [
+    "CopyPaste",
+    "kopyalama geçmişi",
+    "pano yöneticisi",
+    "clipboard manager",
+    "Chrome eklentisi",
+    "site arşivi",
+    "web sayfası kaydetme",
+    "Windows",
+    "açık kaynak",
+    "Selim Talha Çağlar"
+  ],
+  "image": "/img/copypaste/og.png",
+  "active": "copypaste",
+  "bodyClass": "page-fidm page-cpaste",
+  "wrap": "fidm cpaste",
+  "priority": "0.9",
+  "jsonld": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "{{site.url}}/copypaste/#app",
+      "name": "CopyPaste",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 10, Windows 11",
+      "softwareVersion": "{{copypaste.version}}",
+      "datePublished": "{{copypaste.publishedAt}}",
+      "fileSize": "{{copypaste.setupMb}}",
+      "downloadUrl": "{{copypaste.setupUrl}}",
+      "url": "{{site.url}}/copypaste/",
+      "sameAs": "{{copypaste.repoUrl}}",
+      "license": "https://opensource.org/licenses/MIT",
+      "inLanguage": "tr",
+      "image": "{{site.url}}/img/copypaste/og.png",
+      "description": "Windows için yerel kopyalama geçmişi, site arşivi ve Chrome eklentisi.",
+      "featureList": [
+        "Her kopyayı yakalar",
+        "Orijinalini geri verir",
+        "Site Galerisi",
+        "Chrome eklentisi",
+        "Kendini temizler",
+        "Boyut uyarısı",
+        "Yerel kalır",
+        "Kendini günceller"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "TRY"
+      },
+      "author": {
+        "@id": "{{site.url}}/#person"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Ana Sayfa",
+          "item": "{{site.url}}/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CopyPaste",
+          "item": "{{site.url}}/copypaste/"
+        }
+      ]
+    }
+  ],
+  "theme": {
+    "accent": "#7fd6ff",
+    "accent2": "#6a8dff",
+    "ink": "#04121c"
+  }
+}

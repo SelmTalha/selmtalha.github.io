@@ -1,0 +1,95 @@
+{
+  "path": "/fidm/",
+  "title": "FIDM — Ücretsiz İndirme Yöneticisi (Windows) | Selim Talha Çağlar",
+  "ogTitle": "FIDM — Free Internet Download Manager",
+  "description": "FIDM: Windows için ücretsiz, açık kaynak indirme yöneticisi. Çok bağlantılı hızlı indirme, Chrome/Brave/Edge/Firefox eklentisi, 4K YouTube ve HLS/DASH video, zamanlayıcı, hız sınırı. Selim Talha Çağlar tarafından geliştirildi.",
+  "keywords": [
+    "FIDM",
+    "Free Internet Download Manager",
+    "indirme yöneticisi",
+    "ücretsiz indirme yöneticisi",
+    "download manager",
+    "YouTube indirme",
+    "Windows",
+    "açık kaynak",
+    "Selim Talha Çağlar"
+  ],
+  "image": "/img/fidm/downloads.png",
+  "active": "fidm",
+  "bodyClass": "page-fidm",
+  "wrap": "fidm",
+  "priority": "0.9",
+  "jsonld": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "{{site.url}}/fidm/#app",
+      "name": "FIDM — Free Internet Download Manager",
+      "alternateName": "FIDM",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 10, Windows 11",
+      "softwareVersion": "{{fidm.version}}",
+      "datePublished": "{{fidm.publishedAt}}",
+      "fileSize": "{{fidm.setupMb}}",
+      "downloadUrl": "{{fidm.setupUrl}}",
+      "installUrl": "{{fidm.releasesUrl}}",
+      "url": "{{site.url}}/fidm/",
+      "sameAs": "{{fidm.repoUrl}}",
+      "license": "https://opensource.org/licenses/MIT",
+      "inLanguage": [
+        "tr",
+        "en"
+      ],
+      "image": "{{site.url}}/img/fidm/downloads.png",
+      "screenshot": [
+        "{{site.url}}/img/fidm/downloads.png",
+        "{{site.url}}/img/fidm/extension-menu.png",
+        "{{site.url}}/img/fidm/add-youtube.png",
+        "{{site.url}}/img/fidm/scheduler.png",
+        "{{site.url}}/img/fidm/dashboard.png"
+      ],
+      "description": "Windows için ücretsiz ve açık kaynak indirme yöneticisi: çok bağlantılı indirme, tarayıcı eklentisi, YouTube ve HLS/DASH video, zamanlayıcı ve hız sınırı.",
+      "featureList": [
+        "Hızlı indirme",
+        "Tarayıcı eklentisi",
+        "YouTube",
+        "HLS ve DASH akışları",
+        "Zamanlayıcı",
+        "Hız sınırı",
+        "Düzenli",
+        "Arka planda çalışır",
+        "Türkçe ve İngilizce",
+        "Gizlilik önce"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "TRY"
+      },
+      "author": {
+        "@id": "{{site.url}}/#person"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Ana Sayfa",
+          "item": "{{site.url}}/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "FIDM",
+          "item": "{{site.url}}/fidm/"
+        }
+      ]
+    }
+  ],
+  "theme": {
+    "accent": "#a6ff4d",
+    "accent2": "#34e3a1",
+    "ink": "#081203"
+  }
+}

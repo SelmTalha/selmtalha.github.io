@@ -1,0 +1,361 @@
+<section class="fidm-hero pai-hero">
+  <div class="pai-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="container">
+    <div class="fidm-logo pai-logo" data-reveal=""><img src="/img/photoai/photoai.svg" alt="Photo AI logosu" width="112" height="112"></div>
+    <h1 class="fidm-title" data-reveal="" style="--d:60ms">Photo <span class="grad">AI</span></h1>
+    <p class="fidm-sub" data-reveal="" style="--d:120ms">Kendi ekran kartında çalışan, <span class="grad">katmanlı yapay zekâ fotoğraf stüdyosu.</span></p>
+    <p class="lead" data-reveal="" style="--d:180ms">SDXL ile istemden görsel üret, katmanlarla düzenle, yüz değiştir, arka planı kaldır. Hepsi bilgisayarında, çevrimdışı ve sınırsız. Ücretsiz ve açık kaynak.</p>
+    <div class="fidm-badges" data-reveal="" style="--d:240ms">
+      <span class="badge badge-live"><span class="status-dot"></span><span data-pai-version="">v{{photoai.version}}</span></span>
+      <span class="badge">{{icon:windows}}Windows 10 · 11 (64-bit)</span>
+      <span class="badge">{{icon:cpu}}NVIDIA ekran kartı</span>
+      <span class="badge">{{icon:shield}}MIT Lisansı</span>
+    </div>
+    <div class="dl-group" data-reveal="" style="--d:300ms">
+      <a class="btn btn-primary btn-lg magnetic" href="{{photoai.setupUrl}}" data-pai-setup="" rel="nofollow">
+        {{icon:download}}<span class="btn-sub">Photo AI'ı indir (.exe)<small><span data-pai-file="">{{photoai.setupName}}</span> · <span data-pai-size="">{{photoai.setupMb}}</span></small></span>
+      </a>
+      <a class="btn btn-ghost btn-lg magnetic" href="{{photoai.repoUrl}}" target="_blank" rel="noopener">
+        {{icon:github}}<span>GitHub'da incele</span><span class="gh-stars mono" data-pai-stars="">{{photoai.stars}}</span>
+      </a>
+    </div>
+    <div class="dl-alt" data-reveal="" style="--d:360ms">
+      <a href="#kurulum">{{icon:package}}Kurulum ve bileşenler</a>
+      <a href="{{photoai.sumsUrl}}" rel="nofollow">{{icon:shield}}SHA256SUMS.txt</a>
+      <a href="{{photoai.releasesUrl}}" target="_blank" rel="noopener">{{icon:list}}Tüm sürümler</a>
+    </div>
+    <div class="fidm-shot pai-shot" data-reveal="">
+      
+        <div class="window pai-video">
+          <div class="window-bar"><span></span><span></span><span></span><p class="mono">Photo AI — Çalışma Alanı 1</p><em class="rec mono"><i></i>gerçek kayıt</em></div>
+          <video data-pai-video="" muted="" loop="" playsinline="" preload="auto" poster="/img/photoai/generate.jpg" width="1280" height="768" autoplay="">
+            <source src="/img/photoai/generate.mp4" type="video/mp4">
+          </video>
+        </div>
+      <div class="shot-glow" aria-hidden="true"></div>
+      <div class="pai-float pai-float-a" aria-hidden="true"><img src="/img/photoai/art-library.webp" alt="" width="180" height="180" loading="lazy"><span class="mono">kütüphane · 30 adım</span></div>
+      <div class="pai-float pai-float-b" aria-hidden="true"><img src="/img/photoai/art-city.webp" alt="" width="180" height="180" loading="lazy"><span class="mono">neon yağmur · SDXL</span></div>
+    </div>
+    <div class="stats-band" data-reveal="">
+      <div><strong data-count="0">0</strong><span>bulut, hesap ya da telemetri</span></div>
+      <div><strong>SDXL</strong><span>yerel üretim, sınırsız</span></div>
+      <div><strong>~60 sn</strong><span>30 adım, RTX 3060 Ti</span></div>
+      <div><strong data-pai-size="">{{photoai.setupMb}}</strong><span>kurulum dosyası; modeller resmi kaynaktan</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="pai-marquee" aria-label="Photo AI ile üretilmiş örnek görseller">
+  <div class="pai-track"><site-repeat><figure><img src="/img/photoai/art-lake.webp" alt="Photo AI ile üretilmiş örnek görsel" width="320" height="320" loading="lazy" decoding="async"></figure><figure><img src="/img/photoai/art-portrait_a.webp" alt="Photo AI ile üretilmiş örnek görsel" width="320" height="320" loading="lazy" decoding="async"></figure><figure><img src="/img/photoai/art-library.webp" alt="Photo AI ile üretilmiş örnek görsel" width="320" height="320" loading="lazy" decoding="async"></figure><figure><img src="/img/photoai/art-perfume.webp" alt="Photo AI ile üretilmiş örnek görsel" width="320" height="320" loading="lazy" decoding="async"></figure><figure><img src="/img/photoai/art-city.webp" alt="Photo AI ile üretilmiş örnek görsel" width="320" height="320" loading="lazy" decoding="async"></figure><figure><img src="/img/photoai/art-portrait_b.webp" alt="Photo AI ile üretilmiş örnek görsel" width="320" height="320" loading="lazy" decoding="async"></figure></site-repeat></div>
+  <p class="pai-marquee-note mono">Bu sayfadaki tüm görseller Photo AI ile, varsayılan Juggernaut XL modeliyle üretildi.</p>
+</section>
+
+<section class="section" id="nasil-uretir">
+  <div class="container">
+    <header class="section-head" data-reveal="">
+      <p class="eyebrow mono"><span>01</span> Kaputun altı</p>
+      <h2 class="h-lg">Gürültüden <span class="grad">görsele.</span></h2>
+      <p class="lead" style="margin-top:18px">Difüzyon modeli rastgele gürültüyle başlar ve her adımda istemine biraz daha benzeyen bir görsel çıkarır. Photo AI bu adımları üretim sürerken tuvalde gösterir. Aşağıdaki canlı simülasyon bunu canlandırıyor.</p>
+    </header>
+    <div class="diffuse card" data-diffuse="" data-src="/img/photoai/art-lake.webp" data-reveal="">
+      <div class="diffuse-stage">
+        <canvas width="512" height="512" aria-label="Gürültüden göl manzarasına dönüşen görsel simülasyonu"></canvas>
+        <div class="diffuse-scan" aria-hidden="true"></div>
+      </div>
+      <div class="diffuse-side">
+        <p class="diffuse-label mono">İstem</p>
+        <p class="diffuse-prompt mono" data-d="prompt"></p>
+        <div class="diffuse-meta">
+          <span>Adım <strong data-d="step">0/30</strong></span>
+          <span>Gürültü <strong data-d="noise">100%</strong></span>
+          <span>Örnekleyici <strong>dpmpp_2m_sde</strong></span>
+          <span>CFG <strong>4</strong></span>
+        </div>
+        <div class="diffuse-bar"><i data-d="bar"></i></div>
+        <ol class="diffuse-steps">
+          <li><b>Çevir</b> Türkçe istem İngilizceye çevrilir.</li>
+          <li><b>Kodla</b> Metin, modelin anlayacağı vektörlere dönüşür.</li>
+          <li><b>Arındır</b> Gürültü adım adım çözülür; her adım önizlenir.</li>
+          <li><b>Katman</b> Sonuç tuvale yeni bir katman olarak eklenir.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="ozellikler" style="padding-top:0">
+  <div class="container">
+    <header class="section-head" data-reveal="">
+      <p class="eyebrow mono"><span>02</span> Özellikler</p>
+      <h2 class="h-lg">Bir fotoğraf stüdyosu, <span class="grad">içinde yapay zekâ.</span></h2>
+    </header>
+    <div class="feat-grid">
+      <article class="feat card feat-wide" data-reveal="" style="--d:0ms"><h3><span class="pillar-icon">{{icon:cpu}}</span>Yerel SDXL üretimi</h3><p>Fooocus motoru kendi ekran kartında çalışır: internet gerekmez, sınır yok, istem başına ücret yok. Üretim sürerken her adım tuvalde canlı önizlenir.</p></article><article class="feat card" data-reveal="" style="--d:70ms"><h3><span class="pillar-icon">{{icon:languages}}</span>Türkçe istem</h3><p><em>TR · Oto</em> modunda Türkçe yazdığın istem İngilizceye çevrilip modele gönderilir; istersen doğrudan İngilizce yaz.</p></article><article class="feat card" data-reveal="" style="--d:140ms"><h3><span class="pillar-icon">{{icon:gauge}}</span>Kalite profilleri</h3><p>Hızlı taslaktan 30 adımlık "en iyi kalite"ye kadar hazır profiller; model, örnekleyici ve CFG önerileri tek tıkta.</p></article><article class="feat card" data-reveal="" style="--d:0ms"><h3><span class="pillar-icon">{{icon:sparkles}}</span>LoRA stüdyosu</h3><p>LoRA'ları ağırlıklarıyla birleştir, kombinasyon olarak kaydet; uyumsuz dosyaları uygulama kendisi ayırır.</p></article><article class="feat card feat-wide" data-reveal="" style="--d:70ms"><h3><span class="pillar-icon">{{icon:layers}}</span>Katmanlı üretim</h3><p>Tek istemden arka plan, gölge ve özne ayrı katmanlar halinde gelir; arka plansız (şeffaf) obje de üretilebilir.</p></article><article class="feat card" data-reveal="" style="--d:140ms"><h3><span class="pillar-icon">{{icon:wand}}</span>Yapay zekâ araçları</h3><p>Arka planı kaldır, nesneyi ayır, seçili alanı istemle yeniden üret, nesneyi sil ve doldur, büyüt, tuvali genişlet.</p></article><article class="feat card" data-reveal="" style="--d:0ms"><h3><span class="pillar-icon">{{icon:user}}</span>Yüz değiştirme</h3><p>FaceFusion 3.9: yüzleri bul, birini seç, kaynak fotoğrafı ver. Sonuç ayrı bir yama katmanıdır; orijinal bozulmaz.</p></article><article class="feat card" data-reveal="" style="--d:70ms"><h3><span class="pillar-icon">{{icon:brush}}</span>Elle düzenleme</h3><p>Taşı, ölçekle, döndür, kement, fırça, silgi, maske. Bunlar için hiçbir motor ya da anahtar gerekmez.</p></article><article class="feat card" data-reveal="" style="--d:140ms"><h3><span class="pillar-icon">{{icon:sliders}}</span>Renk ve ışık</h3><p>Katman başına pozlama, parlaklık, kontrast, doygunluk, sıcaklık ve renk tonu; opaklık ve karışım modları.</p></article><article class="feat card" data-reveal="" style="--d:0ms"><h3><span class="pillar-icon">{{icon:image}}</span>Galeri stüdyosu</h3><p>Üretilen her görsel modele göre klasörlenir; favoriler, arama, tek tıkla tuvale ya da istemine geri dön.</p></article><article class="feat card" data-reveal="" style="--d:70ms"><h3><span class="pillar-icon">{{icon:eye}}</span>Görselden istem</h3><p>Bir fotoğrafı bırak, uygulama onu anlatan istemi ve uygun model ayarlarını çıkarsın.</p></article><article class="feat card" data-reveal="" style="--d:140ms"><h3><span class="pillar-icon">{{icon:globe}}</span>İsteğe bağlı Gemini</h3><p>Kendi Google anahtarınla Nano Banana modelleri: katmanlara ayırma, şeffaf nesne, 8K'ya kadar çıktı.</p></article><article class="feat card" data-reveal="" style="--d:0ms"><h3><span class="pillar-icon">{{icon:chart}}</span>Kullanım ve maliyet</h3><p>API kullanırsan token, başarı oranı, tahmini maliyet ve bütçe çubuğu tek panelde.</p></article><article class="feat card" data-reveal="" style="--d:70ms"><h3><span class="pillar-icon">{{icon:plug}}</span>MCP sunucusu</h3><p>Aynı araçlar bir MCP sunucusu olarak da çalışır; Claude gibi istemciler katman üretip düzenleyebilir.</p></article><article class="feat card" data-reveal="" style="--d:140ms"><h3><span class="pillar-icon">{{icon:folders}}</span>.pai projeleri</h3><p>Çalışma alanları, katmanlar ve son istem tek dosyada; yarım kalan oturum açılışta geri gelir.</p></article><article class="feat card feat-wide" data-reveal="" style="--d:0ms"><h3><span class="pillar-icon">{{icon:package}}</span>Model Yöneticisi</h3><p>İndir, sürükle-bırak ile içe aktar, güncelle, sorunları tek tıkla onar. Kendi modellerini de getirebilirsin.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="yakindan" style="padding-top:0">
+  <div class="container">
+    <header class="section-head" data-reveal="">
+      <p class="eyebrow mono"><span>03</span> Uygulamada</p>
+      <h2 class="h-lg">Gerçek kayıtlar, <span class="grad">kurgu yok.</span></h2>
+      <p class="lead" style="margin-top:18px">Aşağıdaki videolar uygulamanın kendisinden kaydedildi; yalnızca bekleme süreleri hızlandırıldı.</p>
+    </header>
+    
+    <div class="show-row">
+      <div class="show-copy" data-reveal="">
+        <p class="num-tag">01 · Üret</p>
+        <h3 class="h-md">Yaz, Oluştur'a bas, izle.</h3>
+        <p>İstemi yaz ya da Türkçe bırak; <strong>Oluştur</strong> dediğinde Fooocus her adımı tuvale çizer. Video gerçek hızın 12 katı: RTX 3060 Ti'de 1152×896, 30 adım ≈ 60 saniye.</p>
+        <ul class="ticks"><li>{{icon:check}}Canlı adım önizlemesi ve kalan süre</li><li>{{icon:check}}Model, kalite ve boyut seçimi</li><li>{{icon:check}}Sonuç yeni bir katman olarak eklenir</li></ul>
+      </div>
+      <div class="show-media" data-reveal="" style="--d:120ms">
+        <div class="window pai-video">
+          <div class="window-bar"><span></span><span></span><span></span><p class="mono">Photo AI — Üret</p><em class="rec mono"><i></i>gerçek kayıt</em></div>
+          <video data-pai-video="" muted="" loop="" playsinline="" preload="none" poster="/img/photoai/generate.jpg" width="1280" height="768">
+            <source src="/img/photoai/generate.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </div>
+    <div class="show-row flip">
+      <div class="show-copy" data-reveal="">
+        <p class="num-tag">02 · Düzenle</p>
+        <h3 class="h-md">Kaydırıcılarla ışığı ve rengi ayarla.</h3>
+        <p>Her katmanın kendi pozlama, kontrast, doygunluk ve sıcaklık ayarı var. Değişiklikler anında görünür, çift tıklamak sıfırlar; geri al / yinele her zaman elinin altında.</p>
+        <ul class="ticks"><li>{{icon:check}}Opaklık ve karışım modları</li><li>{{icon:check}}Katman listesinde sürükle-bırak sıralama</li><li>{{icon:check}}PNG, JPEG, WEBP dışa aktarma</li></ul>
+      </div>
+      <div class="show-media" data-reveal="" style="--d:120ms">
+        <div class="window pai-video">
+          <div class="window-bar"><span></span><span></span><span></span><p class="mono">Photo AI — Düzenle</p><em class="rec mono"><i></i>gerçek kayıt</em></div>
+          <video data-pai-video="" muted="" loop="" playsinline="" preload="none" poster="/img/photoai/edit.jpg" width="1280" height="768">
+            <source src="/img/photoai/edit.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </div>
+    <div class="show-row">
+      <div class="show-copy" data-reveal="">
+        <p class="num-tag">03 · Yüz değiştir</p>
+        <h3 class="h-md">Yüzü bul, kaynağı ver, karşılaştır.</h3>
+        <p>FaceFusion görseldeki yüzleri bulur, yaşını ve cinsiyetini tahmin eder. Bir kaynak seçip <strong>Yüzü değiştir</strong> dediğinde sonuç önce/sonra sürgüsüyle gelir; beğenmezsen tek tıkla vazgeç.</p>
+        <ul class="ticks"><li>{{icon:check}}HyperSwap, InSwapper ve diğer modeller</li><li>{{icon:check}}GFPGAN / CodeFormer yüz iyileştirme</li><li>{{icon:check}}Engel algılama ve yumuşak kenarlı maske</li></ul>
+      </div>
+      <div class="show-media" data-reveal="" style="--d:120ms">
+        <div class="window pai-video">
+          <div class="window-bar"><span></span><span></span><span></span><p class="mono">Photo AI — Yüz değiştir</p><em class="rec mono"><i></i>gerçek kayıt</em></div>
+          <video data-pai-video="" muted="" loop="" playsinline="" preload="none" poster="/img/photoai/faceswap.jpg" width="1280" height="768">
+            <source src="/img/photoai/faceswap.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </div>
+    <div class="show-row flip">
+      <div class="show-copy" data-reveal="">
+        <p class="num-tag">04 · Galeri</p>
+        <h3 class="h-md">Her şey düzenli, hiçbir şey kaybolmaz.</h3>
+        <p>Üretilen görseller <code>Resimler\PhotoAI</code> altında modele göre klasörlenir. Galeri stüdyosunda ara, favorile, tuvale geri al ya da görselin istemiyle yeniden başla.</p>
+        <ul class="ticks"><li>{{icon:check}}Modellere göre otomatik düzen</li><li>{{icon:check}}Dışarıdan görsel içe aktarma</li><li>{{icon:check}}Görselden istem çıkarma</li></ul>
+      </div>
+      <div class="show-media" data-reveal="" style="--d:120ms">
+        <div class="window pai-video">
+          <div class="window-bar"><span></span><span></span><span></span><p class="mono">Photo AI — Galeri</p><em class="rec mono"><i></i>gerçek kayıt</em></div>
+          <video data-pai-video="" muted="" loop="" playsinline="" preload="none" poster="/img/photoai/gallery.jpg" width="1280" height="768">
+            <source src="/img/photoai/gallery.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="yuz-degistirme" style="padding-top:0">
+  <div class="container">
+    <div class="pai-ba-wrap">
+      <header class="section-head" data-reveal="">
+        <p class="eyebrow mono"><span>04</span> Önce / sonra</p>
+        <h2 class="h-lg">Sürgüyü <span class="grad">çek.</span></h2>
+        <p class="lead" style="margin-top:18px">Soldaki portre Photo AI ile üretildi; sağdaki, aynı görselde yalnızca yüzün başka bir üretilmiş portreyle değiştirilmiş hâli. Saç, kıyafet, ışık ve arka plan olduğu gibi kalır.</p>
+        <ul class="ticks" style="margin-top:20px">
+          <li>{{icon:check}}Sonuç ayrı bir yama katmanıdır; orijinal katman değişmez</li>
+          <li>{{icon:check}}Kaynağa benzerlik, piksel artırma ve iyileştirme gücü ayarlanabilir</li>
+          <li>{{icon:shield}}FaceFusion'ın içerik güvenlik denetimi açıktır</li>
+        </ul>
+        <div class="pai-src"><img src="/img/photoai/art-portrait_b.webp" alt="Kaynak yüz olarak kullanılan üretilmiş portre" width="72" height="72" loading="lazy"><span><strong>Kaynak yüz</strong><small>Bu da Photo AI ile üretildi; gerçek bir kişi değil.</small></span></div>
+      </header>
+      <div class="ba card" data-ba="" data-reveal="" style="--d:100ms">
+        <img src="/img/photoai/swap-before.webp" alt="Yüz değiştirmeden önce: kızıl saçlı, hardal kazaklı üretilmiş portre" width="900" height="900" loading="lazy" decoding="async">
+        <div class="ba-after"><img src="/img/photoai/swap-after.webp" alt="Yüz değiştirdikten sonra: aynı portrede farklı bir yüz" width="900" height="900" loading="lazy" decoding="async"></div>
+        <span class="ba-tag ba-l mono">Önce</span><span class="ba-tag ba-r mono">Sonra</span>
+        <input type="range" min="0" max="100" value="50" aria-label="Önce ve sonra arasında karşılaştırma sürgüsü">
+        <div class="ba-handle" aria-hidden="true"><span>{{icon:arrowLeft}}{{icon:arrowRight}}</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="model-yoneticisi" style="padding-top:0">
+  <div class="container">
+    <header class="section-head" data-reveal="">
+      <p class="eyebrow mono"><span>05</span> Model Yöneticisi</p>
+      <h2 class="h-lg">Modellerin, <span class="grad">tek bir yerde.</span></h2>
+      <p class="lead" style="margin-top:18px">Masaüstündeki ikinci kısayol. Hiçbir model bu depoda ya da kurulum dosyasında yok: her şey resmi kaynağından indirilir, istersen kendi modelini getirirsin.</p>
+    </header>
+    <div class="tabs" role="tablist" aria-label="Model Yöneticisi sekmeleri" data-reveal="">
+      <button class="tab" role="tab" id="t-mm-overview" aria-controls="p-mm-overview" aria-selected="true">Genel bakış</button><button class="tab" role="tab" id="t-mm-models" aria-controls="p-mm-models" aria-selected="false" tabindex="-1">Modeller</button><button class="tab" role="tab" id="t-mm-import" aria-controls="p-mm-import" aria-selected="false" tabindex="-1">İçe aktar</button><button class="tab" role="tab" id="t-mm-updates" aria-controls="p-mm-updates" aria-selected="false" tabindex="-1">Güncellemeler</button><button class="tab" role="tab" id="t-mm-health" aria-controls="p-mm-health" aria-selected="false" tabindex="-1">Sağlık</button>
+    </div>
+    
+    <div class="tab-panel" role="tabpanel" id="p-mm-overview" aria-labelledby="t-mm-overview">
+      <div class="mm-panel">
+        <p class="mm-caption">{{icon:check}}<span><strong>Genel bakış.</strong> Kurulu bileşenler, sürümler ve disk kullanımı tek ekranda.</span></p>
+        <div class="window"><div class="window-bar"><span></span><span></span><span></span><p class="mono">PhotoAI Model Yöneticisi — Genel bakış</p></div><img src="/img/photoai/mm-overview.webp" alt="Model Yöneticisi, Genel bakış sekmesi" width="1200" height="831" loading="lazy" decoding="async"></div>
+      </div>
+    </div>
+    <div class="tab-panel" role="tabpanel" id="p-mm-models" aria-labelledby="t-mm-models" hidden="">
+      <div class="mm-panel">
+        <p class="mm-caption">{{icon:check}}<span><strong>Modeller.</strong> Katalogdan resmi kaynaklarından indir ya da bir Hugging Face bağlantısı yapıştır.</span></p>
+        <div class="window"><div class="window-bar"><span></span><span></span><span></span><p class="mono">PhotoAI Model Yöneticisi — Modeller</p></div><img src="/img/photoai/mm-models.webp" alt="Model Yöneticisi, Modeller sekmesi" width="1200" height="831" loading="lazy" decoding="async"></div>
+      </div>
+    </div>
+    <div class="tab-panel" role="tabpanel" id="p-mm-import" aria-labelledby="t-mm-import" hidden="">
+      <div class="mm-panel">
+        <p class="mm-caption">{{icon:check}}<span><strong>İçe aktar.</strong> Kendi dosyalarını sürükle-bırak: türü dosyanın içinden okunur, doğru klasöre gider.</span></p>
+        <div class="window"><div class="window-bar"><span></span><span></span><span></span><p class="mono">PhotoAI Model Yöneticisi — İçe aktar</p></div><img src="/img/photoai/mm-import.webp" alt="Model Yöneticisi, İçe aktar sekmesi" width="1200" height="831" loading="lazy" decoding="async"></div>
+      </div>
+    </div>
+    <div class="tab-panel" role="tabpanel" id="p-mm-updates" aria-labelledby="t-mm-updates" hidden="">
+      <div class="mm-panel">
+        <p class="mm-caption">{{icon:check}}<span><strong>Güncellemeler.</strong> Photo AI ile denenmiş sürümler; deneysel olanlar ayrıca işaretlenir.</span></p>
+        <div class="window"><div class="window-bar"><span></span><span></span><span></span><p class="mono">PhotoAI Model Yöneticisi — Güncellemeler</p></div><img src="/img/photoai/mm-updates.webp" alt="Model Yöneticisi, Güncellemeler sekmesi" width="1200" height="831" loading="lazy" decoding="async"></div>
+      </div>
+    </div>
+    <div class="tab-panel" role="tabpanel" id="p-mm-health" aria-labelledby="t-mm-health" hidden="">
+      <div class="mm-panel">
+        <p class="mm-caption">{{icon:check}}<span><strong>Sağlık.</strong> Eksik, bozuk ya da yanlış yerdeki dosyalar ve sürüm uyumsuzlukları: Tümünü düzelt.</span></p>
+        <div class="window"><div class="window-bar"><span></span><span></span><span></span><p class="mono">PhotoAI Model Yöneticisi — Sağlık</p></div><img src="/img/photoai/mm-health.webp" alt="Model Yöneticisi, Sağlık sekmesi" width="1200" height="831" loading="lazy" decoding="async"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="kurulum" style="padding-top:0">
+  <div class="container">
+    <header class="section-head" data-reveal="">
+      <p class="eyebrow mono"><span>06</span> Kurulum</p>
+      <h2 class="h-lg">Tek dosya indir, <span class="grad">gerisini sihirbaz halletsin.</span></h2>
+    </header>
+    <div class="install">
+      <div data-reveal="">
+        <ol>
+          <li><a href="{{photoai.setupUrl}}" data-pai-setup="" rel="nofollow"><strong data-pai-file="">{{photoai.setupName}}</strong></a> dosyasını indir ve çalıştır. Yönetici izni gerekmez.</li>
+          <li>Konumu seç: modeller büyük olduğundan başka bir diske de kurabilirsin.</li>
+          <li><strong>Tam kurulum</strong> her şeyi seçer; istemediğin bileşenin işaretini kaldır.</li>
+          <li><strong>Kur</strong> dediğinde seçilenler resmi kaynaklarından iner; hız, kalan süre ve günlük ayrı bir pencerede görünür. <strong>Durdur / Devam et</strong> her an elinde; kapatırsan kaldığı yerden sürer.</li>
+          <li>Masaüstünde iki kısayol: <strong>Photo AI</strong> ve <strong>PhotoAI Model Yöneticisi</strong>.</li>
+        </ol>
+        <p class="note">{{icon:refresh}}<span>Kaldırırken indirilen motorlar silinir; modellerin ve ayarların için kaldırıcı ayrıca sorar.</span></p>
+      </div>
+      <div class="wizard" data-wizard="" data-reveal="" style="--d:100ms">
+        <div class="wizard-frame">
+          <img src="/img/photoai/wiz-welcome.webp" alt="Kurulum sihirbazı: Hoş geldin sayfası" width="748" height="574" loading="lazy" decoding="async" class="is-on"><img src="/img/photoai/wiz-license.webp" alt="Kurulum sihirbazı: Lisans sayfası" width="748" height="574" loading="lazy" decoding="async"><img src="/img/photoai/wiz-dir.webp" alt="Kurulum sihirbazı: Konum sayfası" width="748" height="574" loading="lazy" decoding="async"><img src="/img/photoai/wiz-components.webp" alt="Kurulum sihirbazı: Bileşenler sayfası" width="748" height="574" loading="lazy" decoding="async"><img src="/img/photoai/wiz-tasks.webp" alt="Kurulum sihirbazı: Kısayollar sayfası" width="748" height="574" loading="lazy" decoding="async"><img src="/img/photoai/wiz-ready.webp" alt="Kurulum sihirbazı: Hazır sayfası" width="748" height="574" loading="lazy" decoding="async">
+        </div>
+        <div class="wizard-dots" aria-label="Sihirbaz sayfaları">
+          <button type="button" aria-pressed="true" aria-label="Hoş geldin sayfası"><span>01</span>Hoş geldin</button><button type="button" aria-pressed="false" aria-label="Lisans sayfası"><span>02</span>Lisans</button><button type="button" aria-pressed="false" aria-label="Konum sayfası"><span>03</span>Konum</button><button type="button" aria-pressed="false" aria-label="Bileşenler sayfası"><span>04</span>Bileşenler</button><button type="button" aria-pressed="false" aria-label="Kısayollar sayfası"><span>05</span>Kısayollar</button><button type="button" aria-pressed="false" aria-label="Hazır sayfası"><span>06</span>Hazır</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="comp card" data-reveal="">
+      <table>
+        <thead><tr><th>Bileşen</th><th>İndirme</th><th>Kaynak</th></tr></thead>
+        <tbody>
+          <tr><td>Photo AI uygulaması + Model Yöneticisi</td><td class="mono">kurulum dosyasında</td><td><a href="https://github.com/SelmTalha/PhotoAI" target="_blank" rel="noopener">bu depo{{icon:arrowUpRight}}</a></td></tr><tr><td>Fooocus 2.5.5 — SDXL motoru, gömülü Python + PyTorch CUDA</td><td class="mono">~2 GB</td><td><a href="https://github.com/lllyasviel/Fooocus" target="_blank" rel="noopener">lllyasviel/Fooocus{{icon:arrowUpRight}}</a></td></tr><tr><td>Varsayılan model: Juggernaut XL v8</td><td class="mono">6,6 GB</td><td><a href="https://huggingface.co/lllyasviel/fav_models" target="_blank" rel="noopener">Hugging Face{{icon:arrowUpRight}}</a></td></tr><tr><td>Standart LoRA'lar: SDXL Offset, LCM, Lightning, Hyper-SD</td><td class="mono">1,6 GB</td><td><a href="https://huggingface.co/lllyasviel/misc" target="_blank" rel="noopener">Stability AI · lllyasviel · mashb1t{{icon:arrowUpRight}}</a></td></tr><tr><td>FaceFusion 3.9.2 + varsayılan modeller</td><td class="mono">~4 GB</td><td><a href="https://github.com/facefusion/facefusion" target="_blank" rel="noopener">facefusion/facefusion{{icon:arrowUpRight}}</a></td></tr><tr><td>Node.js 22 LTS · Python 3.13 · FFmpeg · 7-Zip</td><td class="mono">~150 MB</td><td><a href="https://nodejs.org" target="_blank" rel="noopener">resmi siteleri{{icon:arrowUpRight}}</a></td></tr>
+        </tbody>
+      </table>
+      <p class="comp-note">{{icon:shield}}<span>Hugging Face dosyaları SHA-256 ile, Node.js <code>SHASUMS256.txt</code> ile, FaceFusion modelleri FaceFusion'ın kendi hash denetimiyle doğrulanır. Tam kurulum yaklaşık 12 GB indirir ve ~21 GB yer kaplar.</span></p>
+    </div>
+
+    <div class="req-grid" data-reveal="">
+      <div>{{icon:windows}}<strong>Windows 10 · 11</strong><span>64-bit</span></div>
+      <div>{{icon:cpu}}<strong>NVIDIA RTX</strong><span>8 GB VRAM önerilir</span></div>
+      <div>{{icon:hardDrive}}<strong>~21 GB</strong><span>tam kurulum için boş alan</span></div>
+      <div>{{icon:globe}}<strong>İnternet</strong><span>yalnızca kurulumda ve çeviride</span></div>
+    </div>
+
+    <div class="checksum" data-reveal="">
+      {{icon:shield}}<span>SHA-256 (<span data-pai-file="">{{photoai.setupName}}</span>):</span>
+      <code data-pai-sha="">{{photoai.setupSha256}}</code>
+      <button class="copy" type="button">Kopyala</button>
+      <a class="link-arrow" href="{{photoai.sumsUrl}}" rel="nofollow">SHA256SUMS.txt {{icon:arrowUpRight}}</a>
+    </div>
+
+    <details class="src-build" data-reveal="">
+      <summary>{{icon:code}}Kaynak koddan derlemek ister misin?{{icon:chevronDown}}</summary>
+      <div>
+        <p>Gerekenler: Windows 10/11, Python 3.11+, Node.js 20+ ve Inno Setup 6.6+.</p>
+        <div class="cmd"><code>git clone https://github.com/{{photoai.repo}}.git</code><button class="copy" type="button">Kopyala</button></div>
+        <div class="cmd"><code>packaging\build_release.bat</code><button class="copy" type="button">Kopyala</button></div>
+        <div class="cmd"><code>python -m manager --cli setup --root D:\PhotoAI</code><button class="copy" type="button">Kopyala</button></div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section class="section" id="kisayollar" style="padding-top:0">
+  <div class="container">
+    <header class="section-head" data-reveal="">
+      <p class="eyebrow mono"><span>07</span> Kısayollar</p>
+      <h2 class="h-lg">Elin <span class="grad">klavyede kalsın.</span></h2>
+    </header>
+    <div class="keys">
+      <div class="key-row" data-reveal="" style="--d:0ms"><span class="kbds"><kbd>V</kbd></span><span>Taşı / dönüştür</span></div><div class="key-row" data-reveal="" style="--d:50ms"><span class="kbds"><kbd>L</kbd></span><span>Kement seçimi</span></div><div class="key-row" data-reveal="" style="--d:100ms"><span class="kbds"><kbd>B</kbd></span><span>Fırça</span></div><div class="key-row" data-reveal="" style="--d:150ms"><span class="kbds"><kbd>E</kbd></span><span>Silgi</span></div><div class="key-row" data-reveal="" style="--d:0ms"><span class="kbds"><kbd>H</kbd></span><span>El (kaydır)</span></div><div class="key-row" data-reveal="" style="--d:50ms"><span class="kbds"><kbd>[</kbd><i>+</i><kbd>]</kbd></span><span>Fırça boyutu</span></div><div class="key-row" data-reveal="" style="--d:100ms"><span class="kbds"><kbd>Ctrl</kbd><i>+</i><kbd>Z</kbd></span><span>Geri al</span></div><div class="key-row" data-reveal="" style="--d:150ms"><span class="kbds"><kbd>Ctrl</kbd><i>+</i><kbd>Y</kbd></span><span>Yinele</span></div><div class="key-row" data-reveal="" style="--d:0ms"><span class="kbds"><kbd>Ctrl</kbd><i>+</i><kbd>J</kbd></span><span>Katmanı çoğalt</span></div><div class="key-row" data-reveal="" style="--d:50ms"><span class="kbds"><kbd>Ctrl</kbd><i>+</i><kbd>V</kbd></span><span>Görseli katman olarak yapıştır</span></div><div class="key-row" data-reveal="" style="--d:100ms"><span class="kbds"><kbd>Ctrl</kbd><i>+</i><kbd>0</kbd></span><span>Tuvali sığdır</span></div><div class="key-row" data-reveal="" style="--d:150ms"><span class="kbds"><kbd>Ctrl</kbd><i>+</i><kbd>S</kbd></span><span>PNG olarak dışa aktar</span></div><div class="key-row" data-reveal="" style="--d:0ms"><span class="kbds"><kbd>Delete</kbd></span><span>Katmanı ya da seçimi sil</span></div><div class="key-row" data-reveal="" style="--d:50ms"><span class="kbds"><kbd>Shift</kbd><i>+</i><kbd>sürükle</kbd></span><span>Serbest ölçek · 15° adım döndürme</span></div><div class="key-row" data-reveal="" style="--d:100ms"><span class="kbds"><kbd>Boşluk</kbd><i>+</i><kbd>sürükle</kbd></span><span>Tuvali kaydır</span></div><div class="key-row" data-reveal="" style="--d:150ms"><span class="kbds"><kbd>←↑→↓</kbd></span><span>1 px kaydır (Shift: 10 px)</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="gizlilik" style="padding-top:0">
+  <div class="container">
+    <div class="callouts">
+      <div class="callout card" data-reveal="">
+        <h3>{{icon:lock}} Gizlilik</h3>
+        <p>Hesap yok, telemetri yok. Görsellerin, projelerin ve ayarların yalnızca bilgisayarında durur. İnternete yalnızca kurulum ve güncellemelerde, istem çevirisinde ve kendi anahtarınla Gemini'yi seçersen çıkılır. API anahtarı yerel sunucuda kalır, tarayıcıya geri gönderilmez.</p>
+      </div>
+      <div class="callout card warn" data-reveal="" style="--d:80ms">
+        <h3>{{icon:shield}} Sorumlu kullanım</h3>
+        <ul>
+          <li>Yüz değiştirmede yalnızca <strong>kendi fotoğraflarını</strong> ya da izni olan kişilerin yüzlerini kullan.</li>
+          <li>FaceFusion'ın içerik güvenlik filtresi açıktır; uygunsuz içerikte işlem yapılmaz.</li>
+          <li>Modeller kendi lisanslarıyla gelir; ticari kullanımdan önce model kartına bak.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="sss" style="padding-top:0">
+  <div class="container">
+    <header class="section-head" data-reveal="">
+      <p class="eyebrow mono"><span>08</span> Sık sorulanlar</p>
+      <h2 class="h-lg">Aklına takılanlar.</h2>
+    </header>
+    <div class="faq">
+      <details data-reveal=""><summary>Photo AI ücretsiz mi?{{icon:chevronDown}}</summary><div class="faq-body"><p>Evet. Photo AI'ın kendi kodu MIT lisanslıdır ve tamamen açık kaynaktır. Yerel üretim için hiçbir ücret ya da hesap gerekmez. Yalnızca isteğe bağlı Gemini motorunu kendi Google anahtarınla kullanırsan Google ücretlendirir.</p></div></details><details data-reveal=""><summary>Hangi ekran kartı gerekli?{{icon:chevronDown}}</summary><div class="faq-body"><p>Yerel üretim ve yüz değiştirme için NVIDIA ekran kartı gerekir; 8 GB VRAM rahat çalışır. Daha zayıf kartlarda daha küçük boyut ya da hızlı profiller seçilebilir. Elle düzenleme ve Gemini motoru ekran kartı istemez.</p></div></details><details data-reveal=""><summary>Neden kurulum dosyası bu kadar küçük?{{icon:chevronDown}}</summary><div class="faq-body"><p>Modeller ve motorlar kurulum dosyasında değil; seçtiğin bileşenler kurulumun sonunda resmi kaynaklarından (GitHub, Hugging Face, nodejs.org…) indirilir ve doğrulanır. Böylece hem lisanslara uyulur hem de her zaman doğru dosya gelir.</p></div></details><details data-reveal=""><summary>Kendi modelimi ya da LoRA'mı kullanabilir miyim?{{icon:chevronDown}}</summary><div class="faq-body"><p>Evet. Model Yöneticisi'nin <strong>İçe aktar</strong> sekmesine sürükle-bırak: dosyanın türü (SDXL modeli, LoRA, embedding, VAE, FLUX, FaceFusion ONNX) içinden okunur ve doğru klasöre kopyalanır ya da taşınır. SD 1.5 gibi uyumsuz dosyalar ayrılır.</p></div></details><details data-reveal=""><summary>Kurulum yarıda kalırsa ne olur?{{icon:chevronDown}}</summary><div class="faq-body"><p>Sorun değil. Kurulum penceresindeki <strong>Durdur</strong> ile ara verebilir, pencereyi kapatabilirsin. Photo AI'ı açtığında yarım kalan kurulumu sürdürmeyi önerir; inen dosyalar baştan inmez, kaldığı yerden devam eder.</p></div></details><details data-reveal=""><summary>Türkçe istem neden bazen yanlış sonuç veriyor?{{icon:chevronDown}}</summary><div class="faq-body"><p>Model İngilizce eğitildiği için Türkçe istem önce çevrilir. Çeviri servisine ulaşılamazsa istem olduğu gibi gönderilir ve sonuç istemle uyuşmayabilir. Böyle bir durumda <strong>EN</strong> moduna geçip İngilizce yazmak en garantili yoldur.</p></div></details><details data-reveal=""><summary>Windows SmartScreen uyarı veriyor, güvenli mi?{{icon:chevronDown}}</summary><div class="faq-body"><p>Kurulum dosyası henüz kod imzalı değil, bu yüzden SmartScreen <em>tanınmayan uygulama</em> uyarısı gösterebilir: <strong>Ek bilgi → Yine de çalıştır</strong>. Dosyanın SHA-256 değerini yukarıdaki değerle ya da sürümdeki <code>SHA256SUMS.txt</code> ile karşılaştırabilirsin.</p></div></details><details data-reveal=""><summary>Claude ya da başka bir yapay zekâ asistanıyla kullanabilir miyim?{{icon:chevronDown}}</summary><div class="faq-body"><p>Evet. Photo AI'ın arka ucu bir MCP sunucusu olarak da çalışır: <code>generate_layer</code>, <code>edit_layer</code>, <code>segment_object</code>, <code>remove_background</code>, <code>decompose_layers</code>, <code>get_usage</code>. Kurulum adımları depodaki README'de.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="cta-final pai-cta card" data-reveal="">
+      <div class="pai-cta-art" aria-hidden="true"><img src="/img/photoai/art-lake.webp" alt="" width="160" height="160" loading="lazy"><img src="/img/photoai/art-portrait_a.webp" alt="" width="160" height="160" loading="lazy"><img src="/img/photoai/art-library.webp" alt="" width="160" height="160" loading="lazy"><img src="/img/photoai/art-perfume.webp" alt="" width="160" height="160" loading="lazy"></div>
+      <img src="/img/photoai/photoai.svg" alt="" width="64" height="64" style="margin:0 auto 24px;filter:drop-shadow(0 10px 30px rgba(139,124,255,.5))">
+      <h2 class="h-xl">Hayal et, <span class="grad">katman katman.</span></h2>
+      <p class="lead">Ücretsiz, açık kaynak ve tamamen senin bilgisayarında. <span data-pai-version="">v{{photoai.version}}</span> · <span data-pai-date="">{{photoai.publishedAtTr}}</span></p>
+      <div class="dl-group">
+        <a class="btn btn-primary btn-lg magnetic" href="{{photoai.setupUrl}}" data-pai-setup="" rel="nofollow">{{icon:download}}<span class="btn-sub">Windows için indir<small><span data-pai-size="">{{photoai.setupMb}}</span> · .exe</small></span></a>
+        <a class="btn btn-ghost btn-lg" href="{{photoai.repoUrl}}" target="_blank" rel="noopener">{{icon:star}}<span>GitHub'da yıldızla</span></a>
+      </div>
+    </div>
+  </div>
+</section>

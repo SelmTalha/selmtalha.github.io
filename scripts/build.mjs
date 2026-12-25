@@ -1,25 +1,30 @@
 // ─────────────────────────────────────────────────────────────
-//  Site derleyici.  node scripts/build.mjs [--serve] [--drafts]
+//  Site derleyici.  node scripts/build.mjs [--serve] [--drafts] [--out=klasör] [--panel=dosya.json]
 //  posts/*.md  ──▶  _site/blog/<dosya-adı>/index.html
-//  src/pages/*.mjs ─▶ _site/<yol>/index.html
+//  src/pages/*.html + *.json ─▶ _site/<yol>/index.html   (jetonlar: src/render.mjs)
 //  public/**   ──▶  _site/** (olduğu gibi kopyalanır)
 // ─────────────────────────────────────────────────────────────
 import fs from 'node:fs';
 import path from 'node:path';
 import http from 'node:http';
 import crypto from 'node:crypto';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 import { Marked } from 'marked';
 import { markedHighlight } from 'marked-highlight';
 import hljs from 'highlight.js';
 
 import site from '../src/config.mjs';
 import { layout, esc, abs } from '../src/layout.mjs';
-import { renderPost } from '../src/post.mjs';
+import { renderPost, postCard } from '../src/post.mjs';
+import { icon, iconNames } from '../src/icons.mjs';
+import { tokens, renderHtml, fillDeep, socialsHtml, projectsHtml, blogHtml } from '../src/render.mjs';
+import { temaCss } from '../src/ortak.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const OUT = path.join(ROOT, '_site');
 const args = new Set(process.argv.slice(2));
+const opt = (n) => process.argv.slice(2).find((a) => a.startsWith(`--${n}=`))?.slice(n.length + 3);
+const OUT = path.resolve(opt('out') || path.join(ROOT, '_site'));
+const PANEL = opt('panel'); // Site Paneli için jeton/ikon/bileşen dökümü
 const t0 = Date.now();
 
 // ── yardımcılar ────────────────────────────────────────────────
@@ -31,17 +36,32 @@ export const slugify = (s) =>
     .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 
 const trDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+// Çıktı yerinde güncellenir: değişmeyen dosyaya dokunulmaz, artık üretilmeyenler sonda silinir.
+const written = new Set();
+const mark = (file) => written.add(path.resolve(file).toLowerCase());
 const write = (rel, content) => {
   const file = path.join(OUT, rel);
+  mark(file);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, content);
+};
+const prune = (dir) => {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) { prune(p); if (!fs.readdirSync(p).length) fs.rmdirSync(p); }
+    else if (!written.has(path.resolve(p).toLowerCase())) fs.unlinkSync(p);
+  }
 };
 const copyDir = (from, to) => {
   if (!fs.existsSync(from)) return;
   for (const e of fs.readdirSync(from, { withFileTypes: true })) {
     const a = path.join(from, e.name), b = path.join(to, e.name);
     if (e.isDirectory()) { fs.mkdirSync(b, { recursive: true }); copyDir(a, b); }
-    else fs.copyFileSync(a, b);
+    else {
+      mark(b);
+      const s = fs.statSync(a), d = fs.statSync(b, { throwIfNoEntry: false });
+      if (!d || d.size !== s.size || d.mtimeMs < s.mtimeMs) fs.copyFileSync(a, b);
+    }
   }
 };
 
@@ -54,7 +74,8 @@ export function frontmatter(src) {
   for (const line of m[1].split('\n')) {
     const kv = line.match(/^([A-Za-z_][\w-]*)\s*:\s*(.*)$/);
     if (!kv) continue;
-    let v = kv[2].trim().replace(/\s+#.*$/, '');
+    let v = kv[2].trim();
+    if (!/^["'[]/.test(v)) v = v.replace(/\s+#.*$/, ''); // tırnaklı değerlerde # metnin parçasıdır
     if (v.startsWith('[') && v.endsWith(']')) v = v.slice(1, -1).split(',').map((x) => x.trim().replace(/^["']|["']$/g, '')).filter(Boolean);
     else if (/^".*"$/.test(v)) v = JSON.parse(v);
     else if (/^'.*'$/.test(v)) v = v.slice(1, -1);
@@ -120,6 +141,19 @@ function wrapEmbeds(html) {
   });
 }
 
+// GitHub API; --panel ile çalışırken yanıtlar 1 saat önbellekte tutulur.
+const CACHE = PANEL && path.join(path.dirname(path.resolve(PANEL)), 'github.json');
+const cache = CACHE && fs.existsSync(CACHE) ? JSON.parse(fs.readFileSync(CACHE, 'utf8')) : {};
+async function ghJson(api, headers, signal) {
+  const hit = cache[api];
+  if (CACHE && hit && Date.now() - hit.t < 3600e3) return hit.v;
+  let v = null;
+  try { const r = await fetch('https://api.github.com/' + api, { headers, signal }); if (r.ok) v = await r.json(); }
+  catch (e) { if (!CACHE) throw e; }
+  if (CACHE) { v = v || hit?.v || null; cache[api] = { t: Date.now(), v }; }
+  return v;
+}
+
 // ── GitHub'dan FIDM sürümü ─────────────────────────────────────
 async function fetchFidm() {
   const f = { ...site.fidm, stars: null, live: false };
@@ -128,8 +162,8 @@ async function fetchFidm() {
   try {
     const ctl = AbortSignal.timeout(8000);
     const [rel, repo] = await Promise.all([
-      fetch(`https://api.github.com/repos/${f.repo}/releases/latest`, { headers, signal: ctl }).then((r) => (r.ok ? r.json() : null)),
-      fetch(`https://api.github.com/repos/${f.repo}`, { headers, signal: ctl }).then((r) => (r.ok ? r.json() : null)),
+      ghJson(`repos/${f.repo}/releases/latest`, headers, ctl),
+      ghJson(`repos/${f.repo}`, headers, ctl),
     ]);
     if (rel?.tag_name) {
       f.version = rel.tag_name.replace(/^v/, '');
@@ -167,8 +201,8 @@ async function fetchPhotoai() {
   try {
     const ctl = AbortSignal.timeout(8000);
     const [rel, repo] = await Promise.all([
-      fetch(`https://api.github.com/repos/${f.repo}/releases/latest`, { headers, signal: ctl }).then((r) => (r.ok ? r.json() : null)),
-      fetch(`https://api.github.com/repos/${f.repo}`, { headers, signal: ctl }).then((r) => (r.ok ? r.json() : null)),
+      ghJson(`repos/${f.repo}/releases/latest`, headers, ctl),
+      ghJson(`repos/${f.repo}`, headers, ctl),
     ]);
     if (rel?.tag_name) {
       f.version = rel.tag_name.replace(/^v/, '');
@@ -200,8 +234,8 @@ async function fetchCopypaste() {
   try {
     const ctl = AbortSignal.timeout(8000);
     const [rel, repo] = await Promise.all([
-      fetch(`https://api.github.com/repos/${f.repo}/releases/latest`, { headers, signal: ctl }).then((r) => (r.ok ? r.json() : null)),
-      fetch(`https://api.github.com/repos/${f.repo}`, { headers, signal: ctl }).then((r) => (r.ok ? r.json() : null)),
+      ghJson(`repos/${f.repo}/releases/latest`, headers, ctl),
+      ghJson(`repos/${f.repo}`, headers, ctl),
     ]);
     if (rel?.tag_name) {
       f.version = rel.tag_name.replace(/^v/, '');
@@ -229,7 +263,6 @@ async function fetchCopypaste() {
 
 // ── derleme ────────────────────────────────────────────────────
 async function build() {
-  fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
   copyDir(path.join(ROOT, 'public'), OUT);
 
@@ -245,6 +278,7 @@ async function build() {
     photoai: await fetchPhotoai(),
     copypaste: await fetchCopypaste(),
     projects: JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/projects.json'), 'utf8')),
+    themeCss: temaCss(JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/theme.json'), 'utf8'))),
   };
 
   // Yazılar
@@ -283,20 +317,25 @@ async function build() {
   });
 
   // Sayfalar
+  ctx.tokens = tokens(ctx);
   const pagesDir = path.join(ROOT, 'src/pages');
   const pages = [];
-  for (const file of fs.readdirSync(pagesDir).filter((f) => f.endsWith('.mjs'))) {
-    const mod = await import(pathToFileURL(path.join(pagesDir, file)).href + '?t=' + Date.now());
-    const page = await mod.default(ctx);
+  for (const file of fs.readdirSync(pagesDir).filter((f) => f.endsWith('.json')).sort()) {
+    const id = file.replace(/\.json$/, '');
+    const page = fillDeep(JSON.parse(fs.readFileSync(path.join(pagesDir, file), 'utf8')), ctx, file);
+    if (page.draft && !args.has('--drafts')) continue;
+    let body = renderHtml(fs.readFileSync(path.join(pagesDir, id + '.html'), 'utf8'), ctx, id + '.html').trimEnd();
+    if (page.wrap) body = `<div class="${esc(page.wrap)}">\n${body}\n</div>`;
+    if (body.includes('class="post-list"')) body += '\n<div class="hover-preview" aria-hidden="true"><img alt=""></div>';
     const out = page.out || (page.path === '/' ? 'index.html' : page.path.replace(/^\//, '') + 'index.html');
-    write(out, layout(page, ctx));
+    write(out, layout({ active: id, ...page, body }, ctx));
     if (!page.noindex) pages.push(page);
   }
 
   // Eski adreslerden yönlendirmeler (Google'daki eski linkler kırılmasın)
   const redirects = {
     'about.html': '/#hakkimda', 'contact.html': '/#iletisim', 'projects.html': '/projeler/',
-    'yazilim-blog.html': '/blog/', 'chess-blog.html': '/blog/', 'photograph-gallery.html': '/', 'fittracker.html': '/',
+    'yazilim-blog.html': '/blog/', 'chess-blog.html': '/blog/', 'photograph-gallery.html': pages.some((p) => p.path === '/galeri/') ? '/galeri/' : '/', 'fittracker.html': '/',
   };
   const stub = (to, script = '') => `<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>Yönlendiriliyor…</title><meta name="robots" content="noindex"><link rel="canonical" href="${abs(to)}"><meta http-equiv="refresh" content="0; url=${to}">${script}</head><body><a href="${to}">${esc(site.name)}</a></body></html>`;
   for (const [from, to] of Object.entries(redirects)) write(from, stub(to));
@@ -305,6 +344,7 @@ async function build() {
   // Arama dizini (Ctrl+K)
   write('search.json', JSON.stringify([
     ...site.nav.filter((n) => !n.href.includes('#')).map((n) => ({ k: 'Sayfa', t: n.label, u: n.href })),
+    ...pages.filter((p) => !site.nav.some((n) => n.href === p.path)).map((p) => ({ k: 'Sayfa', t: p.ogTitle || p.title, u: p.path })),
     { k: 'Bölüm', t: 'Hakkımda', u: '/#hakkimda' }, { k: 'Bölüm', t: 'İletişim', u: '/#iletisim' },
     { k: 'İndir', t: `FIDM ${ctx.fidm.version} — Setup (.exe)`, u: ctx.fidm.setupUrl },
     { k: 'İndir', t: `Photo AI ${ctx.photoai.version} — Setup (.exe)`, u: ctx.photoai.setupUrl },
@@ -349,6 +389,16 @@ ${posts.map((p) => `<item>
     background_color: site.themeColor, theme_color: site.themeColor,
     icons: [{ src: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }, { src: '/favicon.svg', sizes: 'any', type: 'image/svg+xml' }],
   }, null, 2));
+
+  prune(OUT);
+  if (PANEL) {
+    fs.writeFileSync(CACHE, JSON.stringify(cache));
+    fs.writeFileSync(PANEL, JSON.stringify({
+      tokens: ctx.tokens, icons: Object.fromEntries(iconNames.map((n) => [n, icon(n)])),
+      cards: posts.map((p) => ({ category: p.category, html: postCard(p) })), categories: ctx.categories,
+      socials: socialsHtml(site), projects: ctx.projects.length ? projectsHtml(ctx.projects) : '', blog: blogHtml(ctx),
+    }));
+  }
 
   console.log(`✓ ${posts.length} yazı, ${pages.length} sayfa → _site/  (${Date.now() - t0} ms, FIDM v${ctx.fidm.version}${ctx.fidm.live ? ' canlı' : ' config'}, Photo AI v${ctx.photoai.version}${ctx.photoai.live ? ' canlı' : ' config'})`);
 }

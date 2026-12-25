@@ -1,0 +1,22 @@
+{
+  "path": "/blog/",
+  "title": "Blog — {{site.name}}",
+  "description": "{{site.name}}'ın blogu: yazılım geliştirme, Linux hata çözümleri, proje hikâyeleri ve satranç üzerine yazılar.",
+  "active": "blog",
+  "bodyClass": "page-blog",
+  "priority": "0.8",
+  "lastmod": "{{posts.latest}}",
+  "jsonld": [
+    {
+      "@type": "Blog",
+      "@id": "{{site.url}}/blog/#blog",
+      "url": "{{site.url}}/blog/",
+      "name": "{{site.name}} — Blog",
+      "inLanguage": "tr-TR",
+      "author": {
+        "@id": "{{site.url}}/#person"
+      },
+      "blogPost": "{{@posts}}"
+    }
+  ]
+}

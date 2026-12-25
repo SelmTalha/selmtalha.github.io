@@ -1,0 +1,17 @@
+{
+  "path": "/galeri/",
+  "title": "Galeri — {{site.name}}",
+  "description": "{{site.name}}'ın fotoğraf galerisi.",
+  "bodyClass": "page-custom",
+  "priority": "0.6",
+  "draft": true,
+  "theme": {
+    "accent": "#5f6f91",
+    "accent2": "#9aa3b2",
+    "ink": "#0a0b0d",
+    "text": "#194ea4",
+    "muted": "#ffffff",
+    "radius": 22,
+    "bg": "#020203"
+  }
+}

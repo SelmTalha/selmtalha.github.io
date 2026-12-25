@@ -1,0 +1,23 @@
+{
+  "path": "/",
+  "title": "{{site.title}}",
+  "description": "{{site.description}}",
+  "active": "home",
+  "bodyClass": "page-home",
+  "priority": "1.0",
+  "jsonld": [
+    {
+      "@type": "ProfilePage",
+      "@id": "{{site.url}}/#profile",
+      "url": "{{site.url}}/",
+      "name": "{{site.title}}",
+      "inLanguage": "tr-TR",
+      "mainEntity": {
+        "@id": "{{site.url}}/#person"
+      },
+      "isPartOf": {
+        "@id": "{{site.url}}/#website"
+      }
+    }
+  ]
+}

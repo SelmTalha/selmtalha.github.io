@@ -56,6 +56,15 @@
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
+  // Menü sığmıyorsa önce sıkışır, yine sığmazsa menü düğmesine iner
+  const inner = $('.nav-inner'), son = $('.nav-actions');
+  const sigdir = () => {
+    nav.classList.remove('nav-sik', 'nav-dar');
+    const tasti = () => son.getBoundingClientRect().right > inner.getBoundingClientRect().right - 8;
+    if (tasti()) { nav.classList.add('nav-sik'); if (tasti()) nav.classList.add('nav-dar'); }
+  };
+  sigdir(); addEventListener('resize', sigdir); document.fonts?.ready.then(sigdir);
+
   const pill = $('.nav-pill'), links = $$('.nav-link');
   const movePill = (el) => {
     if (!pill) return;
@@ -166,7 +175,7 @@
   if (canvas && !reduce) {
     const ctx = canvas.getContext('2d');
     let W = 0, H = 0, dpr = 1, dots = [], mx = -1e4, my = -1e4, visible = true, t = 0;
-    const GAP = 30;
+    const GAP = 30, dotRgb = getComputedStyle(canvas).getPropertyValue('--accent-rgb') || '166,255,77';
     const resize = () => {
       const r = canvas.getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, 2);
       W = r.width; H = r.height; canvas.width = W * dpr; canvas.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -184,7 +193,7 @@
         const wave = (Math.sin(d.ox * 0.008 + t) + Math.cos(d.oy * 0.01 - t * 0.8)) * 0.5;
         const near = Math.max(0, 1 - Math.hypot(d.x - mx, d.y - my) / 220);
         const a = 0.07 + (wave + 1) * 0.045 + near * 0.6;
-        ctx.fillStyle = near > 0.05 ? `rgba(166,255,77,${a})` : `rgba(255,255,255,${a})`;
+        ctx.fillStyle = near > 0.05 ? `rgba(${dotRgb},${a})` : `rgba(255,255,255,${a})`;
         const s = 1 + near * 1.4;
         ctx.fillRect(d.x - s / 2, d.y - s / 2, s, s);
       }
@@ -373,6 +382,32 @@
       else if (!visible) { clearInterval(timer); timer = 0; }
     }, { threshold: 0.4 }).observe(wz);
   });
+
+  /* ── Panel blokları: ışık kutusu ve paralaks ─────────────────── */
+  const shots = $$('.gallery img, .slider img');
+  if (shots.length) {
+    let box, cur = 0, group = [];
+    const show = (i) => {
+      cur = (i + group.length) % group.length; const im = group[cur];
+      $('img', box).src = im.currentSrc || im.src; $('img', box).alt = im.alt;
+      $('p', box).textContent = im.closest('figure')?.querySelector('figcaption')?.textContent || '';
+    };
+    const close = () => { const b = box; if (!b) return; box = null; b.classList.remove('is-on'); body.style.overflow = ''; setTimeout(() => b.remove(), 300); group[cur]?.focus?.(); };
+    const open = (im) => {
+      group = $$('img', im.closest('.gallery, .slider'));
+      box = document.createElement('div'); box.className = 'lightbox'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Fotoğraf');
+      box.innerHTML = '<img alt=""><p></p><button class="lb-close" type="button" aria-label="Kapat">✕</button>' + (group.length > 1 ? '<button class="lb-prev" type="button" aria-label="Önceki">←</button><button class="lb-next" type="button" aria-label="Sonraki">→</button>' : '');
+      box.addEventListener('click', (e) => { if (e.target.closest('.lb-prev')) show(cur - 1); else if (e.target.closest('.lb-next')) show(cur + 1); else if (e.target.tagName !== 'IMG') close(); });
+      body.appendChild(box); body.style.overflow = 'hidden'; show(group.indexOf(im)); void box.offsetWidth; box.classList.add('is-on'); $('.lb-close', box).focus();
+    };
+    shots.forEach((im) => { im.tabIndex = 0; im.addEventListener('click', () => open(im)); im.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.stopPropagation(); open(im); } }); });
+    document.addEventListener('keydown', (e) => { if (!box) return; if (e.key === 'Escape') close(); else if (e.key === 'ArrowLeft') show(cur - 1); else if (e.key === 'ArrowRight') show(cur + 1); });
+  }
+  const para = $$('[data-parallax]');
+  if (para.length && !reduce) {
+    const run = () => para.forEach((el) => { const r = el.getBoundingClientRect(); el.style.translate = `0 ${((r.top + r.height / 2 - innerHeight / 2) * -0.01 * (+el.dataset.parallax || 8)).toFixed(1)}px`; });
+    let q = 0; addEventListener('scroll', () => { if (!q) q = requestAnimationFrame(() => { q = 0; run(); }); }, { passive: true }); run();
+  }
 
   /* ── Kopyalama düğmeleri ─────────────────────────────────────── */
   document.addEventListener('click', async (e) => {
