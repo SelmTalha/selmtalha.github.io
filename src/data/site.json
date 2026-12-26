@@ -116,10 +116,10 @@
   },
   "photoai": {
     "repo": "SelmTalha/PhotoAI",
-    "version": "1.0.0",
-    "setupSize": 23828562,
-    "setupSha256": "d18642be1bbfc51b3e5a8d2b82d7c6e48c8614ea0890c70d0342609461bd8e77",
-    "publishedAt": "2026-12-17"
+    "version": "1.1.0",
+    "setupSize": 23837533,
+    "setupSha256": "463655894cfe244e2d25d3add7150b4506cb5ce05d1aa9eb5e918a895345f8ca",
+    "publishedAt": "2026-12-26"
   },
   "slmediaplayer": {
     "repo": "SelmTalha/SLMediaPlayer",
