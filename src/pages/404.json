@@ -3,5 +3,12 @@
   "out": "404.html",
   "title": "Sayfa bulunamadı — {{site.name}}",
   "description": "Aradığın sayfa taşınmış ya da hiç var olmamış olabilir.",
-  "noindex": true
+  "noindex": true,
+  "theme": {
+    "accent": "#c9230d",
+    "accent2": "#f11e1e",
+    "ink": "#ffffff",
+    "text": "#ffffff",
+    "muted": "#ffffff"
+  }
 }

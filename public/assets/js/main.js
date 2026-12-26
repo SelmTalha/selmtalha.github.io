@@ -436,7 +436,7 @@
   /* ── Blog: filtre, arama, kapak önizleme ─────────────────────── */
   const list = $('.post-list');
   if (list) {
-    const rows = $$('.post-row', list), input = $('.search input'), filters = $$('.filter'), empty = $('.empty-msg');
+    const rows = $$('.post-list .post-row'), input = $('.search input'), filters = $$('.filter'), empty = $('.empty-msg');
     const norm = (s) => s.toLocaleLowerCase('tr').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ı/g, 'i');
     let cat = decodeURIComponent(location.hash.slice(1)) || '';
     const apply = () => {
@@ -458,8 +458,10 @@
         r.addEventListener('pointerenter', () => { if (!r.dataset.cover) return; img.src = r.dataset.cover; prev.classList.add('is-on'); if (!raf) raf = requestAnimationFrame(loop); });
         r.addEventListener('pointerleave', () => prev.classList.remove('is-on'));
       });
-      list.addEventListener('pointermove', (e) => { px = e.clientX + 28; py = e.clientY - 100; });
-      list.addEventListener('pointerleave', () => { cancelAnimationFrame(raf); raf = 0; });
+      $$('.post-list').forEach((l) => {
+        l.addEventListener('pointermove', (e) => { px = e.clientX + 28; py = e.clientY - 100; });
+        l.addEventListener('pointerleave', () => { cancelAnimationFrame(raf); raf = 0; });
+      });
     }
   }
 

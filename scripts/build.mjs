@@ -17,8 +17,8 @@ import site from '../src/config.mjs';
 import { layout, esc, abs } from '../src/layout.mjs';
 import { renderPost, postCard } from '../src/post.mjs';
 import { icon, iconNames } from '../src/icons.mjs';
-import { tokens, renderHtml, fillDeep, socialsHtml, projectsHtml, blogHtml } from '../src/render.mjs';
-import { temaCss } from '../src/ortak.mjs';
+import { tokens, renderHtml, fillDeep, projectsHtml, blogHtml } from '../src/render.mjs';
+import { genelCss, temaCss } from '../src/ortak.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = new Set(process.argv.slice(2));
@@ -278,6 +278,7 @@ async function build() {
     photoai: await fetchPhotoai(),
     copypaste: await fetchCopypaste(),
     projects: JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/projects.json'), 'utf8')),
+    genelCss: genelCss(fs.existsSync(path.join(ROOT, 'src/data/genel.json')) ? JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/genel.json'), 'utf8')) : {}),
     themeCss: temaCss(JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/theme.json'), 'utf8'))),
   };
 
@@ -295,7 +296,7 @@ async function build() {
     const text = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
     const date = String(data.date).slice(0, 10);
     posts.push({
-      slug, toc, html, words,
+      slug, toc, html, words, dosya: file.replace(/\.md$/, ''),
       title: data.title,
       description: data.description || text.slice(0, 155).replace(/\s\S*$/, '') + '…',
       date, dateTr: trDate(date),
@@ -311,13 +312,14 @@ async function build() {
   ctx.posts = posts;
   ctx.categories = [...posts.reduce((m, p) => m.set(p.category, (m.get(p.category) || 0) + 1), new Map())];
 
+  ctx.tokens = tokens(ctx);
+
   posts.forEach((p, i) => {
     const { body, ...meta } = renderPost(p, { prev: posts[i + 1], next: posts[i - 1], related: posts.filter((q) => q !== p && q.category === p.category).slice(0, 2) }, ctx);
     write(`blog/${p.slug}/index.html`, layout({ ...meta, body }, ctx));
   });
 
   // Sayfalar
-  ctx.tokens = tokens(ctx);
   const pagesDir = path.join(ROOT, 'src/pages');
   const pages = [];
   for (const file of fs.readdirSync(pagesDir).filter((f) => f.endsWith('.json')).sort()) {
@@ -395,8 +397,8 @@ ${posts.map((p) => `<item>
     fs.writeFileSync(CACHE, JSON.stringify(cache));
     fs.writeFileSync(PANEL, JSON.stringify({
       tokens: ctx.tokens, icons: Object.fromEntries(iconNames.map((n) => [n, icon(n)])),
-      cards: posts.map((p) => ({ category: p.category, html: postCard(p) })), categories: ctx.categories,
-      socials: socialsHtml(site), projects: ctx.projects.length ? projectsHtml(ctx.projects) : '', blog: blogHtml(ctx),
+      cards: posts.map((p) => ({ slug: p.slug, dosya: p.dosya, title: p.title, description: p.description, category: p.category, cover: p.cover, html: postCard(p) })), categories: ctx.categories,
+      projects: ctx.projects.length ? projectsHtml(ctx.projects) : '', blog: blogHtml(ctx),
     }));
   }
 

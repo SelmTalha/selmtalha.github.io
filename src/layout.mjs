@@ -1,7 +1,9 @@
 // Tüm sayfaların ortak iskeleti: <head>, SEO, menü, alt bilgi, komut paleti.
+import fs from 'node:fs';
 import site from './config.mjs';
-import { temaCss } from './ortak.mjs';
+import { genelCss, menuBagi, temaCss } from './ortak.mjs';
 import { icon } from './icons.mjs';
+import { renderHtml } from './render.mjs';
 
 export const esc = (s = '') =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -28,12 +30,7 @@ export const personLd = () => ({
 function navHtml(active, path) {
   // kendi menü kimliği olmayan sayfa, adresinden bulunur
   active ||= site.nav.find((n) => n.href === path)?.id;
-  const links = site.nav
-    .map(
-      (n) =>
-        `<a href="${n.href}" class="nav-link${n.id === active ? ' is-active' : ''}" data-nav="${n.id}"${n.id === active ? ' aria-current="page"' : ''}>${esc(n.label)}${n.badge ? '<span class="nav-dot" aria-hidden="true"></span>' : ''}</a>`
-    )
-    .join('');
+  const links = site.nav.map((n) => menuBagi(n, n.id === active)).join('');
   const mobile = site.nav
     .map(
       (n, i) =>
@@ -70,41 +67,11 @@ function navHtml(active, path) {
 </div>`;
 }
 
-function footerHtml(buildTime) {
-  const year = new Date().getFullYear();
-  return `
+const altbilgi = fs.readFileSync(new URL('./data/altbilgi.html', import.meta.url), 'utf8').trim();
+const footerHtml = (ctx) => `
 <footer class="footer">
-  <div class="container">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <a href="/" class="brand" aria-label="Ana sayfa"><span class="brand-mark" aria-hidden="true"><span>s</span><span>t</span><span class="brand-c">ç</span></span></a>
-        <p class="footer-sub">${esc(site.footerSub)}</p>
-      </div>
-      <div class="footer-cols">
-        <div>
-          <p class="footer-h">Site</p>
-          ${site.nav.map((n) => `<a href="${n.href}">${esc(n.label)}</a>`).join('')}
-        </div>
-        <div>
-          <p class="footer-h">Sosyal</p>
-          ${site.socials.map((s) => `<a href="${s.url}" target="_blank" rel="noopener me">${esc(s.label)}</a>`).join('')}
-        </div>
-        <div>
-          <p class="footer-h">Diğer</p>
-          <a href="/feed.xml">RSS</a>
-          <a href="/sitemap.xml">Site haritası</a>
-          <a href="https://github.com/SelmTalha/selmtalha.github.io" target="_blank" rel="noopener">Kaynak kod</a>
-        </div>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>© ${year} ${esc(site.name)}. Tüm hakları saklıdır.</p>
-      <p class="mono footer-build"><span class="status-dot"></span>build ${buildTime} · statik · elle yazıldı</p>
-      <button class="to-top" type="button" data-to-top aria-label="Yukarı çık">${icon('arrowUp')}</button>
-    </div>
-  </div>
+  ${renderHtml(altbilgi, ctx, 'altbilgi.html')}
 </footer>`;
-}
 
 const palette = `
 <div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Site içi arama" hidden>
@@ -188,7 +155,7 @@ ${(o.tags || []).map((t) => `<meta property="article:tag" content="${esc(t)}">`)
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400..600&display=swap">
 <link rel="stylesheet" href="/assets/css/main.css?v=${ctx.hash}">
-${ctx.themeCss ? `<style id="site-tema">${ctx.themeCss}</style>\n` : ''}${o.theme ? `<style id="sayfa-tema">${temaCss(o.theme, true)}</style>\n` : ''}${o.head || ''}
+${ctx.themeCss ? `<style id="site-tema">${ctx.themeCss}</style>\n` : ''}${ctx.genelCss ? `<style id="site-genel">${ctx.genelCss}</style>\n` : ''}${o.genel ? `<style id="sayfa-genel">${genelCss(o.genel, true)}</style>\n` : ''}${o.theme ? `<style id="sayfa-tema">${temaCss(o.theme, true)}</style>\n` : ''}${o.head || ''}
 <script>document.documentElement.classList.replace('no-js','js')</script>
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })}</script>
 </head>
@@ -200,7 +167,7 @@ ${navHtml(o.active, o.path)}
 <main id="main">
 ${o.body}
 </main>
-${footerHtml(ctx.buildTime)}
+${footerHtml(ctx)}
 ${palette}
 <script src="/assets/js/main.js?v=${ctx.hash}" defer></script>
 ${o.scripts || ''}

@@ -18,5 +18,10 @@
       },
       "blogPost": "{{@posts}}"
     }
-  ]
+  ],
+  "theme": {
+    "accent": "#ffc857",
+    "accent2": "#ff7a45",
+    "ink": "#1c1002"
+  }
 }

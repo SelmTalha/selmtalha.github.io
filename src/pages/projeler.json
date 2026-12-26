@@ -6,8 +6,8 @@
   "bodyClass": "page-projects",
   "priority": "0.6",
   "theme": {
-    "accent": "#ff7eb6",
-    "accent2": "#b48cff",
-    "ink": "#22061a"
+    "accent": "#a6ff4d",
+    "accent2": "#34e3a1",
+    "ink": "#081203"
   }
 }
