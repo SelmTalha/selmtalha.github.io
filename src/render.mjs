@@ -19,7 +19,7 @@ const trDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('tr-TR', { d
 export function tokens(ctx) {
   const t = {};
   for (const k of ['name', 'title', 'description', 'url', 'role', 'github', 'shortName']) t['site.' + k] = ctx.site[k];
-  for (const id of ['fidm', 'photoai', 'copypaste']) {
+  for (const id of ['fidm', 'photoai', 'copypaste', 'slmediaplayer']) {
     const p = ctx[id];
     for (const [k, v] of Object.entries(p)) if (typeof v === 'string' || typeof v === 'number') t[`${id}.${k}`] = String(v);
     t[`${id}.stars`] = p.stars == null ? '' : String(p.stars);

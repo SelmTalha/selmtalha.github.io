@@ -120,5 +120,12 @@
     "setupSize": 23828562,
     "setupSha256": "d18642be1bbfc51b3e5a8d2b82d7c6e48c8614ea0890c70d0342609461bd8e77",
     "publishedAt": "2026-12-17"
+  },
+  "slmediaplayer": {
+    "repo": "SelmTalha/SLMediaPlayer",
+    "version": "1.0.0",
+    "setupSize": 48633856,
+    "setupSha256": "52d835936a19a04e540aed292a1807fb26d521464a836546d6dfbb77aedda9b3",
+    "publishedAt": "2026-12-26"
   }
 }

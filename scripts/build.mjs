@@ -261,6 +261,45 @@ async function fetchCopypaste() {
   return f;
 }
 
+// ── GitHub'dan SLMediaPlayer sürümü ─────────────────────────────
+async function fetchSlmediaplayer() {
+  const f = { ...site.slmediaplayer, stars: null, live: false };
+  const headers = { 'User-Agent': 'selmtalha-site-build', Accept: 'application/vnd.github+json' };
+  if (process.env.GITHUB_TOKEN) headers.Authorization = 'Bearer ' + process.env.GITHUB_TOKEN;
+  try {
+    const rel = await ghJson(`repos/${f.repo}/releases/latest`, headers, AbortSignal.timeout(8000));
+    if (rel?.tag_name) {
+      f.version = rel.tag_name.replace(/^v/, '');
+      f.publishedAt = rel.published_at.slice(0, 10);
+      const setup = rel.assets.find((a) => /^SLMediaPlayer-Setup-.*\.exe$/i.test(a.name));
+      if (setup) { f.setupSize = setup.size; f.setupSha256 = (setup.digest || '').replace(/^sha256:/, '') || f.setupSha256; }
+      f.live = true;
+    }
+  } catch (e) {
+    console.warn('  ! GitHub API (SLMediaPlayer) okunamadı, config değerleri kullanılıyor:', e.message);
+  }
+  const base = `https://github.com/${f.repo}/releases`;
+  f.tag = 'v' + f.version;
+  f.setupName = `SLMediaPlayer-Setup-${f.version}.exe`;
+  f.setupUrl = `${base}/download/${f.tag}/${f.setupName}`;
+  f.sumsUrl = `${base}/latest/download/SHA256SUMS.txt`;
+  f.releasesUrl = `${base}/latest`;
+  f.repoUrl = `https://github.com/${f.repo}`;
+  f.mb = (n) => (n / 1048576).toFixed(0) + ' MB';
+  return f;
+}
+
+// Taslak sayfaya giden proje kartı yayında görünmez (kırık bağlantı olmasın)
+function yayindaMi(url) {
+  if (args.has('--drafts')) return true;
+  const dir = path.join(ROOT, 'src/pages');
+  return !fs.readdirSync(dir).some((d) => {
+    if (!d.endsWith('.json')) return false;
+    const s = JSON.parse(fs.readFileSync(path.join(dir, d), 'utf8'));
+    return s.draft && s.path === url;
+  });
+}
+
 // ── derleme ────────────────────────────────────────────────────
 async function build() {
   fs.mkdirSync(OUT, { recursive: true });
@@ -277,7 +316,8 @@ async function build() {
     fidm: await fetchFidm(),
     photoai: await fetchPhotoai(),
     copypaste: await fetchCopypaste(),
-    projects: JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/projects.json'), 'utf8')),
+    slmediaplayer: await fetchSlmediaplayer(),
+    projects: JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/projects.json'), 'utf8')).filter((p) => yayindaMi(p.url)),
     genelCss: genelCss(fs.existsSync(path.join(ROOT, 'src/data/genel.json')) ? JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/genel.json'), 'utf8')) : {}),
     themeCss: temaCss(JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/theme.json'), 'utf8'))),
   };
@@ -351,6 +391,7 @@ async function build() {
     { k: 'İndir', t: `FIDM ${ctx.fidm.version} — Setup (.exe)`, u: ctx.fidm.setupUrl },
     { k: 'İndir', t: `Photo AI ${ctx.photoai.version} — Setup (.exe)`, u: ctx.photoai.setupUrl },
     { k: 'İndir', t: `CopyPaste ${ctx.copypaste.version} — Setup (.exe)`, u: ctx.copypaste.setupUrl },
+    ...(yayindaMi('/slmediaplayer/') ? [{ k: 'İndir', t: `SLMediaPlayer ${ctx.slmediaplayer.version} — Setup (.exe)`, u: ctx.slmediaplayer.setupUrl }] : []),
     ...posts.map((p) => ({ k: p.category, t: p.title, u: p.url, d: p.description, g: p.tags.join(' ') })),
   ]));
 

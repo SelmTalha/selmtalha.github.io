@@ -56,5 +56,25 @@
     "image": "/img/copypaste/ana.webp",
     "color": "#6fb1ff",
     "color2": "#a08bff"
+  },
+  {
+    "description": "Videonun sesini dinleyip 59 dilde altyazı yazan video oynatıcı. VLC'nin motoruyla oynatır, ne izleyeceğine karar veremezsen senin yerine seçer.",
+    "title": "SLMediaPlayer",
+    "badge": "v{{slmediaplayer.version}} · Windows",
+    "tags": [
+      "Sesten altyazı",
+      "59 dil",
+      "Bana video seç",
+      "4K 120 fps"
+    ],
+    "url": "/slmediaplayer/",
+    "button": "İncele",
+    "url2": "{{slmediaplayer.setupUrl}}",
+    "button2": "İndir · {{slmediaplayer.setupMb}}",
+    "logo": "/img/slmediaplayer/slmediaplayer.svg",
+    "image": "/img/slmediaplayer/altyazi-tr.webp",
+    "color": "#5cc8aa",
+    "color2": "#ffd08a",
+    "wide": true
   }
 ]

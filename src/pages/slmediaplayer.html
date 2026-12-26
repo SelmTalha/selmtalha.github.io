@@ -1,0 +1,147 @@
+<section class="fidm-hero">
+  <div class="container">
+    <div class="fidm-logo" data-reveal=""><img src="/img/slmediaplayer/slmediaplayer.svg" alt="SLMediaPlayer logosu" width="112" height="112"></div>
+    <h1 class="fidm-title" data-reveal="" style="--d:60ms">SLMediaPlayer</h1>
+    <p class="fidm-sub" data-reveal="" style="--d:120ms">Altyazısı yok mu? <span class="grad">Dinler ve yazar.</span></p>
+    <p class="lead" data-reveal="" style="--d:180ms">Videodaki konuşmayı kendi bilgisayarında dinler, seçtiğin dile çevirir ve altyazıyı ekrana getirir. Altyazı sitesi aramak, dosya eşleştirmek, kayan zamanı düzeltmek yok.</p>
+    <div class="fidm-badges" data-reveal="" style="--d:240ms">
+      <span class="badge badge-live"><span class="status-dot"></span>v{{slmediaplayer.version}}</span>
+      <span class="badge">{{icon:windows}}Windows 10 · 11 (64-bit)</span>
+      <span class="badge">{{icon:play}}VLC motoru</span>
+      <span class="badge">{{icon:heart}}Ücretsiz</span>
+    </div>
+    <div class="dl-group" data-reveal="" style="--d:300ms">
+      <a class="btn btn-primary btn-lg magnetic" href="{{slmediaplayer.setupUrl}}" rel="nofollow">{{icon:download}}<span class="btn-sub">SLMediaPlayer'ı indir (.exe)<small>{{slmediaplayer.setupName}} · {{slmediaplayer.setupMb}}</small></span></a>
+      <a class="btn btn-ghost btn-lg magnetic" href="#altyazi">{{icon:languages}}<span>Altyazıyı gör</span></a>
+    </div>
+    <div class="fidm-shot">
+      <div class="window"><div class="window-bar"><span></span><span></span><span></span><p class="mono">SLMediaPlayer</p></div><img src="/img/slmediaplayer/altyazi-tr.webp" alt="SLMediaPlayer penceresi: göl manzaralı video ve altında programın sesten ürettiği Türkçe altyazı" width="1584" height="961" fetchpriority="high"></div>
+      <div class="shot-glow" aria-hidden="true"></div>
+    </div>
+    <div class="stats-band" data-reveal="">
+      <div><strong>59</strong><span>altyazı dili</span></div>
+      <div><strong>20 sn</strong><span>20 dakikalık videonun Türkçe altyazısı (RTX 3060 Ti)</span></div>
+      <div><strong>4K 120</strong><span>fps, kare atlamadan</span></div>
+      <div><strong>0</strong><span>hesap, reklam, telemetri</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="altyazi">
+  <div class="container">
+    <header class="section-head" data-reveal="">
+      <p class="eyebrow mono"><span>01</span> Sesten altyazı</p>
+      <h2 class="h-lg">Tek video, <span class="grad">istediğin dil.</span></h2>
+    </header>
+    <p class="lead" data-reveal="" style="margin-bottom:26px">Bu videoda konuşma İngilizce, altyazı dosyası yok. Aşağıdaki dört altyazıyı da program yazdı, elle düzeltilmedi.</p>
+    <div class="tabs" role="tablist" aria-label="Altyazı dili" data-reveal=""><button class="tab" role="tab" id="t-tr" aria-controls="p-tr" aria-selected="true">Türkçe</button><button class="tab" role="tab" id="t-de" aria-controls="p-de" aria-selected="false" tabindex="-1">Almanca</button><button class="tab" role="tab" id="t-es" aria-controls="p-es" aria-selected="false" tabindex="-1">İspanyolca</button><button class="tab" role="tab" id="t-ja" aria-controls="p-ja" aria-selected="false" tabindex="-1">Japonca</button></div>
+    <div class="tab-panel" role="tabpanel" id="p-tr" aria-labelledby="t-tr">
+      <div class="window"><div class="window-bar"><span></span><span></span><span></span><p class="mono">Gölün Kıyısında</p></div><img src="/img/slmediaplayer/altyazi-tr.webp" alt="Aynı video karesi, Türkçe altyazı: Büyükbabam sessiz bir yerin dinlemeyi öğrettiğini söylerdi." width="1584" height="961" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="tab-panel" role="tabpanel" id="p-de" aria-labelledby="t-de" hidden="">
+      <div class="window"><div class="window-bar"><span></span><span></span><span></span><p class="mono">Gölün Kıyısında</p></div><img src="/img/slmediaplayer/altyazi-de.webp" alt="Aynı video karesi, Almanca altyazı: Mein Großvater sagte immer, dass ein ruhiger Ort dich lehrt zu hören." width="1584" height="961" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="tab-panel" role="tabpanel" id="p-es" aria-labelledby="t-es" hidden="">
+      <div class="window"><div class="window-bar"><span></span><span></span><span></span><p class="mono">Gölün Kıyısında</p></div><img src="/img/slmediaplayer/altyazi-es.webp" alt="Aynı video karesi, İspanyolca altyazı: Mi abuelo solía decir que un lugar tranquilo te enseña a escuchar." width="1584" height="961" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="tab-panel" role="tabpanel" id="p-ja" aria-labelledby="t-ja" hidden="">
+      <div class="window"><div class="window-bar"><span></span><span></span><span></span><p class="mono">Gölün Kıyısında</p></div><img src="/img/slmediaplayer/altyazi-ja.webp" alt="Aynı video karesi, Japonca altyazı: おじいちゃんは 静かな場所が 聞く方法を教えてくれると言っていた" width="1584" height="961" loading="lazy" decoding="async"></div>
+    </div>
+    <ol class="steps">
+      <li data-reveal=""><h4>Dili seç</h4><p>Altyazı düğmesinden dili seç. Türkçe için <code>U</code> tuşu yeter.</p></li>
+      <li data-reveal="" style="--d:70ms"><h4>Dinler</h4><p>Whisper large-v3-turbo konuşmayı ve videonun dilini kendisi tanır.</p></li>
+      <li data-reveal="" style="--d:140ms"><h4>Çevirir</h4><p>Dil farklıysa NLLB-200 cümleleri çevirir. Sen izlemeye devam edersin.</p></li>
+      <li data-reveal="" style="--d:210ms"><h4>Gömer</h4><p>Altyazı ekrana gelir, içine gömülmüş bir kopya da videonun yanına yazılır.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="devam" style="padding-top:0">
+  <div class="container">
+    <div class="show-row">
+      <div class="show-copy" data-reveal="">
+        <p class="num-tag">02 · Kaldığı yerden</p>
+        <h3 class="h-md">Kapat, sonra aç. Altyazı kaldığı yerden sürer.</h3>
+        <p>Dolan halka yüzde kaçta olduğunu gösterir. Üstüne gelince kalan süreyi okursun. Oynatıcıyı yarıda kapatırsan yapılan iş saklanır, videoyu yeniden açınca devam eder.</p>
+        <ul class="ticks"><li>{{icon:check}}Orijinal videoya dokunmaz</li><li>{{icon:check}}Kopyada görüntü ve ses aynen kalır, kalite düşmez</li><li>{{icon:check}}Üretim internetsizdir, videon bilgisayarından çıkmaz</li></ul>
+      </div>
+      <div class="show-media" data-reveal="" style="--d:120ms"><div class="window"><div class="window-bar"><span></span><span></span><span></span></div><img src="/img/slmediaplayer/devam.webp" alt="Altyazı hazırlanırken alt çubuktaki yeşil halka ve yüzde 25 yazısı, sağda bölüm listesi" width="620" height="352" loading="lazy" decoding="async"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="sec" style="padding-top:0">
+  <div class="container">
+    <div class="show-row">
+      <div class="show-copy" data-reveal="">
+        <p class="num-tag">03 · Bana video seç</p>
+        <h3 class="h-md">Ne izlesem diye düşünme.</h3>
+        <p>İzlediklerinden birini senin yerine seçip açar. Seçimi, beğenilerinle gerçekten izlediğin süreyi birleştiren puana göre yapar.</p>
+        <ul class="ticks"><li>{{icon:check}}En çok beğenilenler, tamamen rastgele ya da en kötüler</li><li>{{icon:check}}Uzun video (45 dakika ve üstü) ya da kısa video</li><li>{{icon:check}}<span><strong>N</strong> seçer, <strong>Shift+N</strong> uzun, <strong>Ctrl+N</strong> kısa getirir</span></li></ul>
+      </div>
+      <div class="show-media" data-reveal="" style="--d:120ms"><div class="window"><div class="window-bar"><span></span><span></span><span></span></div><img src="/img/slmediaplayer/sec.webp" alt="Ayarlarda Bana video seç bölümü: sıra ve uzunluk seçenekleri" width="604" height="136" loading="lazy" decoding="async"></div></div>
+    </div>
+    <div class="show-row">
+      <div class="show-copy" data-reveal="">
+        <p class="num-tag">04 · İstatistik</p>
+        <h3 class="h-md">En çok neyi izlediğini gör.</h3>
+        <p>İzlerken <strong>+</strong> beğenir, <strong>−</strong> beğenmez. Bir dakikadan kısa bakışın beğenisi yarım, on dakikalık izlemeninki dört kat sayılır.</p>
+        <ul class="ticks"><li>{{icon:check}}Bugün, bu hafta, bu ay, bu yıl, tüm zamanlar</li><li>{{icon:check}}Gizli favoriler ve yarım kalanlar</li><li>{{icon:check}}Yalnızca sen açınca hesaplanır, oynatmayı yavaşlatmaz</li></ul>
+      </div>
+      <div class="show-media" data-reveal="" style="--d:120ms"><div class="window"><div class="window-bar"><span></span><span></span><span></span><p class="mono">İstatistik (örnek veri)</p></div><img src="/img/slmediaplayer/istatistik.webp" alt="Örnek verilerle istatistik ekranı: günlere göre izleme grafiği ve en çok izlenen videolar" width="884" height="741" loading="lazy" decoding="async"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="motor" style="padding-top:0">
+  <div class="container">
+    <header class="section-head" data-reveal="">
+      <p class="eyebrow mono"><span>05</span> Oynatıcı</p>
+      <h2 class="h-lg">VLC ile aynı motor, <span class="grad">sade bir pencere.</span></h2>
+    </header>
+    <div class="feat-grid"><article class="feat card feat-wide" data-reveal="" style="--d:0ms"><h3><span class="pillar-icon">{{icon:play}}</span>VLC'nin açık kaynak motoru</h3><p>Görüntüyü, VLC'nin de kullandığı libVLC oynatır; VLC'nin tanıdığı biçimleri bu yüzden tanır. Motor kurulumla gelir, ayrıca VLC kurman gerekmez. Bağımsız bir projedir, VideoLAN ile bağlantısı yoktur.</p></article><article class="feat card" data-reveal="" style="--d:70ms"><h3><span class="pillar-icon">{{icon:gauge}}</span>4K 120 fps</h3><p>Kare hızı sınırı yok. Tam ekranda masaüstünün Hz değerini izler, istersen ekranı videoya uydurur.</p></article><article class="feat card" data-reveal="" style="--d:140ms"><h3><span class="pillar-icon">{{icon:expand}}</span>Tam ekranda yalnız video</h3><p>Düğme yok, animasyon yok. Beğeni, ses ve sarma tuşlarla.</p></article><article class="feat card" data-reveal="" style="--d:0ms"><h3><span class="pillar-icon">{{icon:film}}</span>Gömülü altyazı</h3><p>Videonun içindeki altyazı açık gelir, Türkçe varsa önce o seçilir. Kapalı da başlatabilirsin.</p></article><article class="feat card" data-reveal="" style="--d:70ms"><h3><span class="pillar-icon">{{icon:chart}}</span>Tekrar izleme haritası</h3><p>Zaman çubuğunda en çok izlediğin yerleri görürsün.</p></article><article class="feat card" data-reveal="" style="--d:140ms"><h3><span class="pillar-icon">{{icon:brush}}</span>Temalar</h3><p>Koyu, siyah ve açık tema, altı vurgu rengi.</p></article><article class="feat card feat-wide" data-reveal="" style="--d:0ms"><h3><span class="pillar-icon">{{icon:lock}}</span>Yerel kalır</h3><p>İzleme geçmişin yalnızca bilgisayarında durur. Gizli mod hiç kayıt tutmaz.</p></article></div>
+  </div>
+</section>
+
+<section class="section" id="kurulum" style="padding-top:0">
+  <div class="container">
+    <header class="section-head" data-reveal="">
+      <p class="eyebrow mono"><span>06</span> Kurulum</p>
+      <h2 class="h-lg">Küçük kurulum, <span class="grad">gerisi isteğe bağlı.</span></h2>
+    </header>
+    <div class="install">
+      <div data-reveal="">
+        <h3 class="h-sm" style="margin-bottom:14px">Oynatıcı</h3>
+        <ol>
+          <li><a href="{{slmediaplayer.setupUrl}}" rel="nofollow"><strong>{{slmediaplayer.setupName}}</strong></a> dosyasını indir ve çalıştır. Yönetici izni gerekmez.</li>
+          <li>SmartScreen uyarırsa <strong>Ek bilgi → Yine de çalıştır</strong>.</li>
+          <li>Bir videoya sağ tıkla, <strong>Birlikte aç → SLMediaPlayer</strong>.</li>
+        </ol>
+      </div>
+      <div data-reveal="" style="--d:80ms">
+        <h3 class="h-sm" style="margin-bottom:14px">Sesten altyazı</h3>
+        <ol>
+          <li>Altyazıyı ilk istediğinde program indirme için onayını sorar.</li>
+          <li>NVIDIA kartta yaklaşık <strong>3,4 GB</strong>, diğerlerinde <strong>2,3 GB</strong> bir kez iner. Yarıda kalırsa sürer.</li>
+          <li>Sonrasında internet gerekmez.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="checksum" data-reveal="">
+      {{icon:shield}}<span>SHA-256 ({{slmediaplayer.setupName}}):</span>
+      <code>{{slmediaplayer.setupSha256}}</code>
+      <button class="copy" type="button">Kopyala</button>
+      <a class="link-arrow" href="{{slmediaplayer.sumsUrl}}" rel="nofollow">SHA256SUMS.txt {{icon:arrowUpRight}}</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="sss" style="padding-top:0">
+  <div class="container">
+    <header class="section-head" data-reveal="">
+      <p class="eyebrow mono"><span>07</span> Sık sorulanlar</p>
+      <h2 class="h-lg">Bilmen gerekenler.</h2>
+    </header>
+    <div class="faq"><details data-reveal=""><summary>Altyazılar ne kadar doğru?{{icon:chevronDown}}</summary><div class="faq-body"><p>Temiz konuşmada çoğunlukla anlaşılır ve zamanı tutar. Gürültü, argo ve özel adlarda hata yapabilir; çeviri bir insan çevirmenin yerini tutmaz.</p></div></details><details data-reveal=""><summary>NVIDIA kartım yok, çalışır mı?{{icon:chevronDown}}</summary><div class="faq-body"><p>Oynatıcı çalışır. Altyazı da üretilir ama işlemciyle çok daha uzun sürer. Yarım kalırsa sonraki açılışta kaldığı yerden devam eder.</p></div></details><details data-reveal=""><summary>VLC kurmam gerekir mi?{{icon:chevronDown}}</summary><div class="faq-body"><p>Hayır. Açık kaynak libVLC motoru kurulumun içinde gelir. Bilgisayarında VLC varsa ona dokunmaz.</p></div></details><details data-reveal=""><summary>Videom internete gönderiliyor mu?{{icon:chevronDown}}</summary><div class="faq-body"><p>Hayır. Konuşma tanıma ve çeviri bilgisayarında yapılır. Program yalnızca altyazı bileşenlerini indirirken, senin onayınla internete bağlanır.</p></div></details><details data-reveal=""><summary>Altyazılı kopya ne kadar yer kaplar?{{icon:chevronDown}}</summary><div class="faq-body"><p>Video kadar. Görüntü yeniden sıkıştırılmaz. İstemezsen Ayarlar'dan kapat; altyazı yine <code>SRT</code> klasöründe durur ve video açılınca yüklenir.</p></div></details><details data-reveal=""><summary>Ticari işte kullanabilir miyim?{{icon:chevronDown}}</summary><div class="faq-body"><p>Çeviri modeli Meta NLLB-200, CC-BY-NC 4.0 lisanslıdır ve ticari kullanıma kapalıdır. Bileşenlerin lisansları kurulum klasöründeki <code>LISANSLAR.txt</code> dosyasındadır.</p></div></details><details data-reveal=""><summary>Windows SmartScreen uyarı veriyor, neden?{{icon:chevronDown}}</summary><div class="faq-body"><p>Kurulum dosyası kod imzalı değil. <strong>Ek bilgi → Yine de çalıştır</strong> ile devam edebilir, dosyanın SHA-256 değerini yukarıdakiyle karşılaştırabilirsin.</p></div></details><details data-reveal=""><summary>Kaldırınca izleme geçmişim silinir mi?{{icon:chevronDown}}</summary><div class="faq-body"><p>Kaldırırken sorulur. Hayır dersen geçmişin ve indirilen modeller kalır.</p></div></details></div>
+  </div>
+</section>
