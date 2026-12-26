@@ -123,9 +123,9 @@
   },
   "slmediaplayer": {
     "repo": "SelmTalha/SLMediaPlayer",
-    "version": "1.0.0",
-    "setupSize": 48633856,
-    "setupSha256": "52d835936a19a04e540aed292a1807fb26d521464a836546d6dfbb77aedda9b3",
+    "version": "1.0.1",
+    "setupSize": 48646144,
+    "setupSha256": "e8dd078582db5bf973e9549b6543c70be99f3e994a5bcfe02504453695a68920",
     "publishedAt": "2026-12-26"
   }
 }
